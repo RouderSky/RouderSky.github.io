@@ -812,6 +812,141 @@ decltype 保留了不同类型</h2>
       </tags>
   </entry>
   <entry>
+    <title>我所理解的C++ 02-1｜C++的基本内置类型和变量</title>
+    <url>/posts/2eedda69.html</url>
+    <content><![CDATA[<p><a href="https://zhuanlan.zhihu.com/p/481055995" class="internal" data-draft-node="block" data-draft-type="link-card" data-draft-title="关于该系列文章" data-draft-cover="https://picx.zhimg.com/v2-3a5e160d8218fea55e57f71f304d50da.jpg?source=7e7ef6e2&amp;needBackground=1">关于该系列文章</a></p>
+<h2 id="算术类型">1. 算术类型</h2>
+<figure data-size="normal">
+<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-1.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="1213" data-rawheight="734" data-original-token="v2-77dfdfc7ea49d63e5b7574ce732d9dbd" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-1.webp" width="1213" />
+</figure>
+<p>算术类型的尺寸在不同机器上有所差别</p>
+<p>允许编译器设置更大的尺寸，但是要保证short &lt;= int &lt;= long &lt;=
+long long</p>
+<p>在以上类型前加上unsigned得到无符号版本，在以上类型前加上signed得到有符号版本</p>
+<p>需要注意的是，单独使用unsigned代表unsigned int</p>
+<h3 id="类型转换">1.1 类型转换</h3>
+<p>从bool变量转换成其它算术类型变量时，true转换成1，false转换成0</p>
+<p>从其它算术类型变量转换成bool变量时，非0值转换成true，0转换成false</p>
+<p>ps：从指针转换成bool变量时，非0值转换成true，0转换成false</p>
+<p>当给一个变量赋上一个超出它所能表示范围的值时，将会发生数据溢出。例如，8bit的无符号类型
+赋上 -1，结果得到 255</p>
+<h3 id="字面值">1.2 字面值</h3>
+<blockquote>
+<p>又叫字面值常量(literal)</p>
+</blockquote>
+<h3 id="整型字面值">1.2.1 整型字面值</h3>
+<figure data-size="normal">
+<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-2.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="1202" data-rawheight="221" data-original-token="v2-3250caa52a5cf99bcd9ba1318e716120" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-2.webp" width="1202" />
+</figure>
+<p>无符号数的类型为unsigned int、unsigned long、unsigned long
+long中能表示字面值的尺寸最小的那个</p>
+<p>十进制字面值不会是负数，例如<code>-42</code>的字面值其实是<code>42</code></p>
+<p>short类型没有字面值</p>
+<h3 id="浮点字面值">1.2.2 浮点字面值</h3>
+<p>浮点数字面值的默认类型是double</p>
+<ul>
+<li>浮点数字面值的例子
+<ul>
+<li>3.14</li>
+<li>3.14E1</li>
+<li>1.</li>
+<li>- 0e0</li>
+<li>- .001</li>
+</ul></li>
+</ul>
+<h3 id="字符字面值">1.2.3 <strong>字符字面值</strong></h3>
+<p>字符字面值使用单引号来定义，例如<code>'a'</code></p>
+<h3 id="字符串字面值"><strong>1.2.4 字符串字面值</strong></h3>
+<p>字符串字面值使用双引号来定义，例如<code>"ab"</code>
+。需要注意的是，结尾处隐含了一个空字符<code>'\0'</code>。也就是说，字符串字面值的长度总是比内容多一个单位</p>
+<p>如果两个字符串字面值之间只有空格、缩进、换行符，则可以将它们看成一个字符串，例如</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-string">&quot;string1&quot;</span> <span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br><br><span class="hljs-string">&quot;string1&quot;</span>    <span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br><br><span class="hljs-string">&quot;string1&quot;</span><br><span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br></code></pre></td></tr></table></figure>
+<h3 id="转义字符">转义字符</h3>
+<blockquote>
+<p>字符(特别是不可打印的字符)的另一种表示形式</p>
+</blockquote>
+<ul>
+<li>C++中的转义字符有：
+<ul>
+<li><code>\n</code>：换行符</li>
+<li><code>\t</code>：横向制表符</li>
+<li><code>\a</code>：报警(响铃)符</li>
+<li><code>\v</code>：纵向制表符</li>
+<li><code>\b</code>：退格符</li>
+<li><code>\"</code>：双引号</li>
+<li><code>\\</code>：反斜线</li>
+<li><code>\?</code>：问好</li>
+<li><code>\'</code>：单引号</li>
+<li><code>\r</code>：回车符</li>
+<li><code>\f</code>：进纸符</li>
+</ul></li>
+<li>可以用以下两种形式来表示转义字符
+<ul>
+<li><code>\x无限个十六进制数</code></li>
+<li><code>\1到3个八进制数</code></li>
+</ul></li>
+<li>后面的数字是ASCII编码</li>
+</ul>
+<h3 id="指定字面值的类型">1.2.5 指定字面值的类型</h3>
+<figure data-size="normal">
+<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-3.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="613" data-rawheight="403" data-original-token="v2-b6e85c9bcd015789cd604c79755cecb3" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-3.webp" width="613" />
+</figure>
+<h2 id="变量">2. 变量</h2>
+<h3 id="变量定义">2.1 变量定义</h3>
+<p>类型修饰符<code>&amp;</code>和<code>*</code>只从属于某个变量</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a, *b;    <span class="hljs-comment">//a的类型为int，b的类型为int指针</span><br></code></pre></td></tr></table></figure>
+<p>初始化和赋值都使用<code>=</code>来完成，但是这是两个不同的概念。初始化的含义是在创建变量时使用<code>=</code>赋上一个初始值。赋值的含义是将已创建好的变量中的值擦除，赋上一个新的值。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;    <span class="hljs-comment">//初始化</span><br>i = <span class="hljs-number">2</span>;        <span class="hljs-comment">//赋值</span><br></code></pre></td></tr></table></figure>
+<h3 id="列表初始化">2.1.1 列表初始化</h3>
+<p>使用<code>&#123;&#125;</code>来进行初始化的形式称为列表初始化</p>
+<p>对内置类型进行列表初始化时，如果初始化存在丢失信息(例如小数部分丢失)的风险，则编译器会报错</p>
+<p>对内置数组或标准库容器(除了array)进行列表初始化时，如果没有显式给出长度，那么编译器将会根据列表中元素的数量来推断出长度</p>
+<h3 id="默认初始化">2.1.2 默认初始化</h3>
+<ul>
+<li>当出现以下情况时，将会触发默认初始化：
+<ul>
+<li>在任意函数体之外的地方定内置类型变量但是不给初始值时，变量会被默认初始化为0</li>
+<li>执行合成默认构造函数时，类类型成员被默认初始化</li>
+<li>执行自定义的构造函数时，如果类类型成员没有在构造函数初始化列表中显式初始化，那么该类类型成员被默认初始化</li>
+</ul></li>
+</ul>
+<p>类类型变量需要使用默认构造函数进行默认初始化。如果在需要进行默认初始化的时候无法提供默认构造函数，将会编译报错。当用户希望类类型变量进行默认初始化时，容易犯以下错误。</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">People obj1();    //错误：obj1是个函数<br>People obj2;      //正确：obj2是个对象，被默认初始化<br></code></pre></td></tr></table></figure>
+<p>有一点需要特别注意，当用户在块作用域中定义内置类型变量，但不给初始值时，该变量不会被初始化，因此变量的值是未定义的。而且编译器不一定会给出错误提示，有些编译器会提示错误，有些编译器则不会。所以<strong>建议手动初始化每一个内置类型的变量。</strong></p>
+<h3 id="值初始化">2.1.3 值初始化</h3>
+<ul>
+<li>当出现以下情况时，将会触发值初始化
+<ul>
+<li>定义数组时提供的初始值数量小于数组大小时，没有对应初始值的元素被值初始化</li>
+<li>定义局部静态变量，但不给初始值</li>
+<li>通过<code>Type varName = Type()</code>显式进行值初始化</li>
+</ul></li>
+</ul>
+<p>内置类型变量值初始化为0</p>
+<p>类类型变量通过默认构造函数进行值初始化</p>
+<h3 id="变量声明和定义的关系">2.2 变量声明和定义的关系</h3>
+<p>C++支持分离式编译(separate compilation)，声明和定义可以分开进行。</p>
+<p>一个变量只能被定义一次，但可以被声明多次</p>
+<p>声明的作用式让编译器直到可以在某个源文件中链接到定义，需要注意的是，绝对不会去头文件链接定义。</p>
+<p>声明一个变量需要使用<code>extern</code>关键字，且不能初始化例如</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">//test1.h<br>extern int i;     //声明<br><br>//main.cpp<br>int i = 1;        //定义<br><br>//在需要访问全局变量i的地方include头文件test1.h即可<br></code></pre></td></tr></table></figure>
+<p>一般约定用户自定义的标识符前缀不可以是<code>__</code>、<code>_</code>紧接大写字母，函数体外的标识符前缀不可以是<code>_</code></p>
+<p>变量在不同作用域中用不同的方式进行访问。一般一个<code>&#123;&#125;</code>确定一个作用域。最外层的作用域是全局作用域
+，通过<code>::名字</code>来访问其中的内容。块作用域通过
+<code>块作用域名字::名字</code>来访问内容。作用域可以嵌套。</p>
+<h2 id="复合类型">3. 复合类型</h2>
+<p>所谓的复合类型指的是基于其他类型的类型，简单点说就是引用类型和指针类型</p>
+<p>一般我们提到的引用指的是左值引用。左值引用其实只是一个已存在变量的另一个名字，我们说当前这个左值引用绑定了一个已存在变量。一个左值引用只能在定义时被绑定，之后再也无法改变绑定的目标变量，所以在定义左值引用变量时必须初始化。左值引用只能绑定到变量上，无法绑定到字面值或表达式的计算结果上</p>
+<p>指针变量存储着指向特定类型变量的地址。指针不必在定义时初始化，所以可以为空。可以通过nullptr、NULL显式地初始化或赋值为空指针。nullptr是一种特殊类型的字面值。NULL是一个预处理变量，其实就是字面值0。注意，虽然地址可以看成一个整型数字，但是不能给指针赋上整型值，只能赋上通过取址赋得到的值。特别建议对所有的指针进行初始化，访问未初始化的指针会对内存中的造成恶性破坏。</p>
+]]></content>
+      <categories>
+        <category>C++</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>我所理解的C++ 04-3｜赋值表达式与自增自减：左值、结果和副作用</title>
     <url>/posts/7e58a1c2.html</url>
     <content><![CDATA[<p>先看一段看起来无害的代码：</p>
@@ -964,141 +1099,6 @@ id="后置自增的修改没有拖到整条语句之后">后置自增的修改�
         <tag>expression</tag>
         <tag>assignment</tag>
         <tag>increment</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>我所理解的C++ 02-1｜C++的基本内置类型和变量</title>
-    <url>/posts/2eedda69.html</url>
-    <content><![CDATA[<p><a href="https://zhuanlan.zhihu.com/p/481055995" class="internal" data-draft-node="block" data-draft-type="link-card" data-draft-title="关于该系列文章" data-draft-cover="https://picx.zhimg.com/v2-3a5e160d8218fea55e57f71f304d50da.jpg?source=7e7ef6e2&amp;needBackground=1">关于该系列文章</a></p>
-<h2 id="算术类型">1. 算术类型</h2>
-<figure data-size="normal">
-<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-1.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="1213" data-rawheight="734" data-original-token="v2-77dfdfc7ea49d63e5b7574ce732d9dbd" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-1.webp" width="1213" />
-</figure>
-<p>算术类型的尺寸在不同机器上有所差别</p>
-<p>允许编译器设置更大的尺寸，但是要保证short &lt;= int &lt;= long &lt;=
-long long</p>
-<p>在以上类型前加上unsigned得到无符号版本，在以上类型前加上signed得到有符号版本</p>
-<p>需要注意的是，单独使用unsigned代表unsigned int</p>
-<h3 id="类型转换">1.1 类型转换</h3>
-<p>从bool变量转换成其它算术类型变量时，true转换成1，false转换成0</p>
-<p>从其它算术类型变量转换成bool变量时，非0值转换成true，0转换成false</p>
-<p>ps：从指针转换成bool变量时，非0值转换成true，0转换成false</p>
-<p>当给一个变量赋上一个超出它所能表示范围的值时，将会发生数据溢出。例如，8bit的无符号类型
-赋上 -1，结果得到 255</p>
-<h3 id="字面值">1.2 字面值</h3>
-<blockquote>
-<p>又叫字面值常量(literal)</p>
-</blockquote>
-<h3 id="整型字面值">1.2.1 整型字面值</h3>
-<figure data-size="normal">
-<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-2.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="1202" data-rawheight="221" data-original-token="v2-3250caa52a5cf99bcd9ba1318e716120" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-2.webp" width="1202" />
-</figure>
-<p>无符号数的类型为unsigned int、unsigned long、unsigned long
-long中能表示字面值的尺寸最小的那个</p>
-<p>十进制字面值不会是负数，例如<code>-42</code>的字面值其实是<code>42</code></p>
-<p>short类型没有字面值</p>
-<h3 id="浮点字面值">1.2.2 浮点字面值</h3>
-<p>浮点数字面值的默认类型是double</p>
-<ul>
-<li>浮点数字面值的例子
-<ul>
-<li>3.14</li>
-<li>3.14E1</li>
-<li>1.</li>
-<li>- 0e0</li>
-<li>- .001</li>
-</ul></li>
-</ul>
-<h3 id="字符字面值">1.2.3 <strong>字符字面值</strong></h3>
-<p>字符字面值使用单引号来定义，例如<code>'a'</code></p>
-<h3 id="字符串字面值"><strong>1.2.4 字符串字面值</strong></h3>
-<p>字符串字面值使用双引号来定义，例如<code>"ab"</code>
-。需要注意的是，结尾处隐含了一个空字符<code>'\0'</code>。也就是说，字符串字面值的长度总是比内容多一个单位</p>
-<p>如果两个字符串字面值之间只有空格、缩进、换行符，则可以将它们看成一个字符串，例如</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-string">&quot;string1&quot;</span> <span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br><br><span class="hljs-string">&quot;string1&quot;</span>    <span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br><br><span class="hljs-string">&quot;string1&quot;</span><br><span class="hljs-string">&quot;string2&quot;</span> 等价于 <span class="hljs-string">&quot;string1string2&quot;</span><br></code></pre></td></tr></table></figure>
-<h3 id="转义字符">转义字符</h3>
-<blockquote>
-<p>字符(特别是不可打印的字符)的另一种表示形式</p>
-</blockquote>
-<ul>
-<li>C++中的转义字符有：
-<ul>
-<li><code>\n</code>：换行符</li>
-<li><code>\t</code>：横向制表符</li>
-<li><code>\a</code>：报警(响铃)符</li>
-<li><code>\v</code>：纵向制表符</li>
-<li><code>\b</code>：退格符</li>
-<li><code>\"</code>：双引号</li>
-<li><code>\\</code>：反斜线</li>
-<li><code>\?</code>：问好</li>
-<li><code>\'</code>：单引号</li>
-<li><code>\r</code>：回车符</li>
-<li><code>\f</code>：进纸符</li>
-</ul></li>
-<li>可以用以下两种形式来表示转义字符
-<ul>
-<li><code>\x无限个十六进制数</code></li>
-<li><code>\1到3个八进制数</code></li>
-</ul></li>
-<li>后面的数字是ASCII编码</li>
-</ul>
-<h3 id="指定字面值的类型">1.2.5 指定字面值的类型</h3>
-<figure data-size="normal">
-<img src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-3.webp" class="origin_image zh-lightbox-thumb" data-caption="" data-size="normal" data-rawwidth="613" data-rawheight="403" data-original-token="v2-b6e85c9bcd015789cd604c79755cecb3" data-original="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/02-1-3.webp" width="613" />
-</figure>
-<h2 id="变量">2. 变量</h2>
-<h3 id="变量定义">2.1 变量定义</h3>
-<p>类型修饰符<code>&amp;</code>和<code>*</code>只从属于某个变量</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a, *b;    <span class="hljs-comment">//a的类型为int，b的类型为int指针</span><br></code></pre></td></tr></table></figure>
-<p>初始化和赋值都使用<code>=</code>来完成，但是这是两个不同的概念。初始化的含义是在创建变量时使用<code>=</code>赋上一个初始值。赋值的含义是将已创建好的变量中的值擦除，赋上一个新的值。</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;    <span class="hljs-comment">//初始化</span><br>i = <span class="hljs-number">2</span>;        <span class="hljs-comment">//赋值</span><br></code></pre></td></tr></table></figure>
-<h3 id="列表初始化">2.1.1 列表初始化</h3>
-<p>使用<code>&#123;&#125;</code>来进行初始化的形式称为列表初始化</p>
-<p>对内置类型进行列表初始化时，如果初始化存在丢失信息(例如小数部分丢失)的风险，则编译器会报错</p>
-<p>对内置数组或标准库容器(除了array)进行列表初始化时，如果没有显式给出长度，那么编译器将会根据列表中元素的数量来推断出长度</p>
-<h3 id="默认初始化">2.1.2 默认初始化</h3>
-<ul>
-<li>当出现以下情况时，将会触发默认初始化：
-<ul>
-<li>在任意函数体之外的地方定内置类型变量但是不给初始值时，变量会被默认初始化为0</li>
-<li>执行合成默认构造函数时，类类型成员被默认初始化</li>
-<li>执行自定义的构造函数时，如果类类型成员没有在构造函数初始化列表中显式初始化，那么该类类型成员被默认初始化</li>
-</ul></li>
-</ul>
-<p>类类型变量需要使用默认构造函数进行默认初始化。如果在需要进行默认初始化的时候无法提供默认构造函数，将会编译报错。当用户希望类类型变量进行默认初始化时，容易犯以下错误。</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">People obj1();    //错误：obj1是个函数<br>People obj2;      //正确：obj2是个对象，被默认初始化<br></code></pre></td></tr></table></figure>
-<p>有一点需要特别注意，当用户在块作用域中定义内置类型变量，但不给初始值时，该变量不会被初始化，因此变量的值是未定义的。而且编译器不一定会给出错误提示，有些编译器会提示错误，有些编译器则不会。所以<strong>建议手动初始化每一个内置类型的变量。</strong></p>
-<h3 id="值初始化">2.1.3 值初始化</h3>
-<ul>
-<li>当出现以下情况时，将会触发值初始化
-<ul>
-<li>定义数组时提供的初始值数量小于数组大小时，没有对应初始值的元素被值初始化</li>
-<li>定义局部静态变量，但不给初始值</li>
-<li>通过<code>Type varName = Type()</code>显式进行值初始化</li>
-</ul></li>
-</ul>
-<p>内置类型变量值初始化为0</p>
-<p>类类型变量通过默认构造函数进行值初始化</p>
-<h3 id="变量声明和定义的关系">2.2 变量声明和定义的关系</h3>
-<p>C++支持分离式编译(separate compilation)，声明和定义可以分开进行。</p>
-<p>一个变量只能被定义一次，但可以被声明多次</p>
-<p>声明的作用式让编译器直到可以在某个源文件中链接到定义，需要注意的是，绝对不会去头文件链接定义。</p>
-<p>声明一个变量需要使用<code>extern</code>关键字，且不能初始化例如</p>
-<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">//test1.h<br>extern int i;     //声明<br><br>//main.cpp<br>int i = 1;        //定义<br><br>//在需要访问全局变量i的地方include头文件test1.h即可<br></code></pre></td></tr></table></figure>
-<p>一般约定用户自定义的标识符前缀不可以是<code>__</code>、<code>_</code>紧接大写字母，函数体外的标识符前缀不可以是<code>_</code></p>
-<p>变量在不同作用域中用不同的方式进行访问。一般一个<code>&#123;&#125;</code>确定一个作用域。最外层的作用域是全局作用域
-，通过<code>::名字</code>来访问其中的内容。块作用域通过
-<code>块作用域名字::名字</code>来访问内容。作用域可以嵌套。</p>
-<h2 id="复合类型">3. 复合类型</h2>
-<p>所谓的复合类型指的是基于其他类型的类型，简单点说就是引用类型和指针类型</p>
-<p>一般我们提到的引用指的是左值引用。左值引用其实只是一个已存在变量的另一个名字，我们说当前这个左值引用绑定了一个已存在变量。一个左值引用只能在定义时被绑定，之后再也无法改变绑定的目标变量，所以在定义左值引用变量时必须初始化。左值引用只能绑定到变量上，无法绑定到字面值或表达式的计算结果上</p>
-<p>指针变量存储着指向特定类型变量的地址。指针不必在定义时初始化，所以可以为空。可以通过nullptr、NULL显式地初始化或赋值为空指针。nullptr是一种特殊类型的字面值。NULL是一个预处理变量，其实就是字面值0。注意，虽然地址可以看成一个整型数字，但是不能给指针赋上整型值，只能赋上通过取址赋得到的值。特别建议对所有的指针进行初始化，访问未初始化的指针会对内存中的造成恶性破坏。</p>
-]]></content>
-      <categories>
-        <category>C++</category>
-      </categories>
-      <tags>
-        <tag>C++</tag>
       </tags>
   </entry>
   <entry>
@@ -1772,6 +1772,196 @@ id="显式转换只能说明意图不能替你检查范围">显式转换只能�
       </tags>
   </entry>
   <entry>
+    <title>我所理解的C++ 02-3｜类型别名、auto 和 decltype</title>
+    <url>/posts/5f91a4fb.html</url>
+    <content><![CDATA[<h2 id="类型别名">1. 类型别名</h2>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">//使用typedef关键字定义类型别名</span><br><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span> dType, *dTypePtr;    <span class="hljs-comment">//dType是double的同义词，dTypePtr是double*的同义词</span><br><span class="hljs-keyword">typedef</span> dType base, *basePtr;       <span class="hljs-comment">//base是double的同义词，basePtr是double*的同义词</span><br><br><span class="hljs-comment">//使用using关键字定义类型别名</span><br><span class="hljs-keyword">using</span> number = <span class="hljs-type">int</span>;                 <span class="hljs-comment">//number是int的同义词</span><br></code></pre></td></tr></table></figure>
+<p>阅读含有类型别名的代码时不要直接将类型别名替换成原来的类型来阅读，只能将类型别名对应的原来的类型从理解上当作一个整体来看</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">char</span> *pstring;<br><span class="hljs-type">const</span> pstring cstr = <span class="hljs-number">0</span>;     <span class="hljs-comment">//cstr类型是char * cosnt，是顶层const；不能理解成const char *这样的底层const</span><br><span class="hljs-type">const</span> pstring *ps;          <span class="hljs-comment">//ps类型是char *const *</span><br></code></pre></td></tr></table></figure>
+<h2 id="auto关键字">2. auto关键字</h2>
+<p>使用auto关键字修饰变量可以让编译器通过初始值来推断出变量的类型。这也意味着使用auto关键字修饰变量时，必须初始化变量，例如<code>auto i = 1;</code>i的类型为int。</p>
+<p>auto关键字可以在一条语句中定义多个变量，但是所有变量的初始值的<strong>基本</strong>类型必须一致。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> i = <span class="hljs-number">0</span>, *p = &amp;i;        <span class="hljs-comment">//正确：基本类型都是int</span><br><span class="hljs-keyword">auto</span> sz = <span class="hljs-number">0</span>, pi = <span class="hljs-number">3.15</span>;     <span class="hljs-comment">//错误：sz的基本类型是int，pi的基本类型是double</span><br></code></pre></td></tr></table></figure>
+<h3 id="auto与const">auto与const</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> ci = i;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;cr = ci;<br><br><span class="hljs-comment">//编译器推断出的类型不一定和初始值的类型一致，编译器会适当改变推断的类型使其更符合初始化规则</span><br><span class="hljs-keyword">auto</span> b = ci;        <span class="hljs-comment">//类型为int，忽略ci的顶层const</span><br><span class="hljs-keyword">auto</span> c = cr;        <span class="hljs-comment">//类型为int，cr是ci的一个别名，忽略ci的顶层const</span><br><br><span class="hljs-keyword">auto</span> d = &amp;i;        <span class="hljs-comment">//类型为int*</span><br><span class="hljs-keyword">auto</span> e = &amp;ci;       <span class="hljs-comment">//类型为const int *，保留底层const</span><br><span class="hljs-keyword">auto</span> *p2 = &amp;ci;     <span class="hljs-comment">//类型为const int *，保留底层const</span><br><br><span class="hljs-type">const</span> <span class="hljs-keyword">auto</span> f = ci;  <span class="hljs-comment">//类型为const int</span><br><br><span class="hljs-keyword">auto</span> &amp;g = ci;       <span class="hljs-comment">//类型为const int &amp;</span><br><span class="hljs-keyword">auto</span> &amp;h = <span class="hljs-number">42</span>;       <span class="hljs-comment">//错误</span><br><span class="hljs-type">const</span> <span class="hljs-keyword">auto</span> &amp;j = <span class="hljs-number">42</span>; <span class="hljs-comment">//类型为const int &amp;</span><br></code></pre></td></tr></table></figure>
+<h2 id="decltype关键字">3. decltype关键字</h2>
+<p>使用decltype关键字可以让编译器分析并返回表达式运算结果的数值类型</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> ci = i;<br><span class="hljs-type">int</span> &amp;r = i;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;cj = ci;<br><br><span class="hljs-comment">//内容为变量时</span><br><span class="hljs-keyword">decltype</span>(i) o = <span class="hljs-number">0</span>;      <span class="hljs-comment">//int</span><br><span class="hljs-keyword">decltype</span>(ci) x = <span class="hljs-number">0</span>;     <span class="hljs-comment">//类型为const int</span><br><span class="hljs-keyword">decltype</span>(r) m = <span class="hljs-number">0</span>;      <span class="hljs-comment">//类型为int &amp;</span><br><span class="hljs-keyword">decltype</span>(cj) y = x;     <span class="hljs-comment">//类型为const int &amp;</span><br><span class="hljs-keyword">decltype</span>(cj) z;         <span class="hljs-comment">//类型为const int &amp;，但没有初始化，所以报错</span><br><br><span class="hljs-comment">//内容为表达式时</span><br><span class="hljs-type">int</span> *p = &amp;i;<br><span class="hljs-keyword">decltype</span>(r + <span class="hljs-number">0</span>) b;      <span class="hljs-comment">//类型为int</span><br><span class="hljs-keyword">decltype</span>(*p) c;         <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br><span class="hljs-keyword">decltype</span>((i)) d;        <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br>                        <span class="hljs-comment">//    decltype((&lt;变量&gt;))得到的类型永远都是引用</span><br><span class="hljs-keyword">decltype</span>(i=x) e;        <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br></code></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>C++</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我所理解的C++ 04-5｜显式类型转换：四种 cast 各自负责什么</title>
+    <url>/posts/bfbd1161.html</url>
+    <content><![CDATA[<p>隐式转换让代码读起来自然，但它也会把真正发生的事情藏起来。<code>int</code>
+加法里出现
+<code>double</code>，编译器会调整类型；函数传参时类型不匹配，编译器也会调整类型。多数时候这是方便，少数时候则是
+bug 的入口。</p>
+<p>显式强制转换的价值不是“让编译器闭嘴”，而是把意图写出来：这里究竟在改变数值，还是在改变对象访问权限，抑或是在按地址、按位模式重新解释一段存储？四种命名转换分别回答不同问题。</p>
+<p>先记住一个总原则：<strong>cast
+只改变表达式的静态类型或访问方式，不会凭空创建对象，也不会自动延长对象生命周期。</strong>
+目标类型是否真实存在、对象是否仍然活着、存储是否对齐，仍然要由代码自己保证。</p>
+<h2 id="显式转换先分清三个问题">显式转换先分清三个问题</h2>
+<p>看一段类型转换，先问三个问题：</p>
+<ol type="1">
+<li>原来的值是否需要经过数值规则变成目标类型？</li>
+<li>原来的对象本身是否保持不变，只是换一种类型视角访问它？</li>
+<li>目标类型是在表达“这个对象的真实动态类型”，还是只在描述一段地址或位模式？</li>
+</ol>
+<p>最普通的情况是值转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">double</span> ratio = <span class="hljs-number">0.75</span>;<br>    <span class="hljs-type">int</span> sample_count = <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(ratio);<br><br>    std::cout &lt;&lt; sample_count &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这里是浮点值转整数，小数部分会被丢弃。<code>static_cast</code>
+没有做额外检查，也没有把 <code>ratio</code> 改成
+<code>int</code>；它只是明确告诉读者，这里确实要执行一次数值转换。</p>
+<h2 id="static_cast-负责语言规则允许的显式转换">static_cast
+负责语言规则允许的显式转换</h2>
+<p><code>static_cast</code>
+是最常用的命名转换。它可以表达算术类型之间的转换，也可以在明确的类层次或
+<code>void*</code> 边界上工作。</p>
+<h3 id="数值转换不会自动检查范围">数值转换不会自动检查范围</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> packet_size = <span class="hljs-number">300</span>;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> low_byte = <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>&gt;(packet_size);<br><br>    std::cout &lt;&lt; <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span>&gt;(low_byte) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段代码通常输出 <code>44</code>，因为 <code>300</code> 超出 8
+位无符号字符的可表示范围。<code>static_cast</code>
+只表达“我要显式转换”，它不会替我们判断业务上是否允许窄化。</p>
+<p>需要保证范围时，先检查，再转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">try_narrow</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> input, <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>&amp; output)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span> (input &gt; std::numeric_limits&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>&gt;::<span class="hljs-built_in">max</span>()) &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>    &#125;<br><br>    output = <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>&gt;(input);<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> value = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">bool</span> ok = <span class="hljs-built_in">try_narrow</span>(<span class="hljs-number">300</span>, value);<br><br>    std::cout &lt;&lt; std::boolalpha &lt;&lt; ok &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>如果转换本来就不应该失败，业务代码应当让这个前置条件非常显眼；如果输入来自外部，则必须把失败路径写出来。</p>
+<h3 id="枚举和底层类型可以显式往返">枚举和底层类型可以显式往返</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdint&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-keyword">enum class</span> <span class="hljs-title class_">State</span> : std::<span class="hljs-type">uint8_t</span> &#123;<br>    idle = <span class="hljs-number">1</span>,<br>    running = <span class="hljs-number">2</span><br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">auto</span> raw = <span class="hljs-built_in">static_cast</span>&lt;std::<span class="hljs-type">uint8_t</span>&gt;(State::running);<br>    <span class="hljs-keyword">auto</span> state = <span class="hljs-built_in">static_cast</span>&lt;State&gt;(raw);<br><br>    std::cout &lt;&lt; <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(state) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p><code>enum class</code>
+不会随便参与整数运算，因此从枚举到底层类型需要显式转换。反过来从整数构造枚举值也可以，但这不会验证整数是否对应一个真实枚举项。</p>
+<h3
+id="类层次中的静态转换依赖前置条件">类层次中的静态转换依赖前置条件</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Base</span> &#123;<br>    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Base</span>() = <span class="hljs-keyword">default</span>;<br>&#125;;<br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Derived</span> : Base &#123;<br>    <span class="hljs-type">int</span> payload = <span class="hljs-number">42</span>;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">read_payload</span><span class="hljs-params">(Base&amp; base)</span></span><br><span class="hljs-function"></span>&#123;<br>    Derived&amp; derived = <span class="hljs-built_in">static_cast</span>&lt;Derived&amp;&gt;(base);<br>    <span class="hljs-keyword">return</span> derived.payload;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>从基类引用向下转到派生类引用，语法上允许，但
+<code>read_payload</code> 要求调用者保证 <code>base</code> 确实引用一个
+<code>Derived</code> 对象。这个条件无法由 <code>static_cast</code>
+在运行时检查。</p>
+<p>向上转换通常没有这个风险：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Base</span> &#123;<br>    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Base</span>() = <span class="hljs-keyword">default</span>;<br>&#125;;<br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Derived</span> : Base &#123;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    Derived derived;<br>    Base* base = <span class="hljs-built_in">static_cast</span>&lt;Base*&gt;(&amp;derived);<br>    <span class="hljs-keyword">return</span> base == <span class="hljs-literal">nullptr</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这里 <code>static_cast</code>
+只是在明确的派生对象上取得基类子对象地址。真正的危险通常出现在反方向。</p>
+<h2 id="static_cast-也可以恢复-void-指针的类型">static_cast 也可以恢复
+void 指针的类型</h2>
+<p><code>void*</code>
+会暂时擦除指针的静态类型。把它交还回来时，类型必须和最初放进去时匹配：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">7</span>;<br>    <span class="hljs-type">void</span>* erased = &amp;value;<br>    <span class="hljs-type">int</span>* restored = <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">int</span>*&gt;(erased);<br><br>    std::cout &lt;&lt; *restored &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这类代码只有在类型契约清晰时才好读。如果 <code>void*</code>
+还混合了长度、对齐和生命周期管理，最好使用专门的类型，而不是把全部约束藏在注释里。</p>
+<h2 id="const_cast-只处理-const-和-volatile">const_cast 只处理 const 和
+volatile</h2>
+<p><code>const_cast</code> 改变的是表达式的 cv
+限定，不会改变对象本身的类型，也不会改变对象存储中的值。</p>
+<p>如果对象一开始不是常量，先以只读方式引用它，再通过
+<code>const_cast</code> 取回写权限，是合法的：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> balance = <span class="hljs-number">100</span>;<br>    <span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; read_only_view = balance;<br>    <span class="hljs-type">int</span>&amp; writable_view = <span class="hljs-built_in">const_cast</span>&lt;<span class="hljs-type">int</span>&amp;&gt;(read_only_view);<br><br>    writable_view = <span class="hljs-number">120</span>;<br>    std::cout &lt;&lt; balance &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>真正危险的是修改一个本来就定义为常量的对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> maximum = <span class="hljs-number">100</span>;<br><span class="hljs-type">int</span>&amp; unsafe = <span class="hljs-built_in">const_cast</span>&lt;<span class="hljs-type">int</span>&amp;&gt;(maximum);<br><span class="hljs-comment">// unsafe = 200;  // 未定义行为：maximum 本身是 const 对象</span><br></code></pre></td></tr></table></figure>
+<p>编译器可能把 <code>maximum</code>
+当成编译期常量，也可能把它放进只读存储。即使代码侥幸运行，也不能根据一次结果认为写法合法。</p>
+<p><code>const_cast</code> 不能改变底层类型。例如它不能把
+<code>int*</code> 变成
+<code>double*</code>，也不能把普通对象变成多态对象。它只适合处理 cv
+属性。</p>
+<h2 id="const_cast-最常见的合理用途是复用重载实现">const_cast
+最常见的合理用途是复用重载实现</h2>
+<p>一个类同时提供 const 和非 const
+访问器时，两份实现经常几乎相同。可以先用 const 版本写核心逻辑，再在非
+const 版本中安全地去掉 const：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span><br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Buffer</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-keyword">explicit</span> <span class="hljs-title">Buffer</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> size)</span></span><br><span class="hljs-function">        : data_(size, <span class="hljs-string">&#x27;a&#x27;</span>)</span><br><span class="hljs-function">    &#123;</span><br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-type">const</span> <span class="hljs-type">char</span>&amp; <span class="hljs-title">at</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> index)</span> <span class="hljs-type">const</span></span><br><span class="hljs-function">    </span>&#123;<br>        <span class="hljs-keyword">return</span> data_[index];<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-type">char</span>&amp; <span class="hljs-title">at</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> index)</span></span><br><span class="hljs-function">    </span>&#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-built_in">const_cast</span>&lt;<span class="hljs-type">char</span>&amp;&gt;(std::<span class="hljs-built_in">as_const</span>(*<span class="hljs-keyword">this</span>).<span class="hljs-built_in">at</span>(index));<br>    &#125;<br><br><span class="hljs-keyword">private</span>:<br>    std::string data_;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-function">Buffer <span class="hljs-title">buffer</span><span class="hljs-params">(<span class="hljs-number">4</span>)</span></span>;<br>    buffer.<span class="hljs-built_in">at</span>(<span class="hljs-number">1</span>) = <span class="hljs-string">&#x27;b&#x27;</span>;<br>    std::cout &lt;&lt; buffer.<span class="hljs-built_in">at</span>(<span class="hljs-number">1</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这里没有修改真正的 const 对象：非 const 的 <code>Buffer</code>
+对象本身就是可写的，<code>const_cast</code> 只是复用
+<code>const at</code> 返回的只读引用。转换前的 const 限制来自
+<code>std::as_const(*this)</code>，并非来自对象的最初定义。</p>
+<p>这种写法仍然要求调用者理解生命周期。返回引用之后，底层容器若发生重分配，引用依旧会失效；<code>const_cast</code>
+不会解决引用失效问题。</p>
+<h2 id="dynamic_cast-检查的是多态对象的动态类型">dynamic_cast
+检查的是多态对象的动态类型</h2>
+<p><code>dynamic_cast</code>
+面向多态类。它关心对象实际是什么类型，而不是指针或引用声明的静态类型。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Shape</span> &#123;<br>    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Shape</span>() = <span class="hljs-keyword">default</span>;<br>&#125;;<br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Circle</span> : Shape &#123;<br>    <span class="hljs-type">double</span> radius = <span class="hljs-number">2.0</span>;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">circle_radius</span><span class="hljs-params">(Shape* shape)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">auto</span>* circle = <span class="hljs-built_in">dynamic_cast</span>&lt;Circle*&gt;(shape)) &#123;<br>        <span class="hljs-keyword">return</span> circle-&gt;radius;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0.0</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    Shape shape;<br>    Circle circle;<br><br>    std::cout &lt;&lt; <span class="hljs-built_in">circle_radius</span>(&amp;shape) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>    std::cout &lt;&lt; <span class="hljs-built_in">circle_radius</span>(&amp;circle) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>指针形式的转换失败会返回空指针。引用形式没有空引用可用，因此失败时抛出
+<code>std::bad_cast</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;typeinfo&gt;</span></span><br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Base</span> &#123;<br>    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Base</span>() = <span class="hljs-keyword">default</span>;<br>&#125;;<br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Derived</span> : Base &#123;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    Base base;<br><br>    <span class="hljs-keyword">try</span> &#123;<br>        Derived&amp; derived = <span class="hljs-built_in">dynamic_cast</span>&lt;Derived&amp;&gt;(base);<br>        std::cout &lt;&lt; &amp;derived &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>    &#125; <span class="hljs-built_in">catch</span> (<span class="hljs-type">const</span> std::bad_cast&amp;) &#123;<br>        std::cout &lt;&lt; <span class="hljs-string">&quot;not a Derived\n&quot;</span>;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p><code>dynamic_cast</code>
+需要运行时类型信息，并且源类型必须至少有一个虚函数。它也不应该被当成万能分支工具：如果基类本来就有合适的虚函数，直接调用虚函数通常更清楚；<code>dynamic_cast</code>
+更适合确实需要针对某个派生类型执行附加操作的地方。</p>
+<h2
+id="reinterpret_cast-处理地址和位模式不处理对象关系">reinterpret_cast
+处理地址和位模式，不处理对象关系</h2>
+<p><code>reinterpret_cast</code>
+是四种命名转换中最接近机器实现的一种。它不会按普通数值规则转换值，也不会检查目标地址上是否真的存在目标类型的对象。</p>
+<p>指针和足够大的整数之间可以做显式往返：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdint&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">7</span>;<br>    <span class="hljs-keyword">auto</span> address = <span class="hljs-built_in">reinterpret_cast</span>&lt;std::<span class="hljs-type">uintptr_t</span>&gt;(&amp;value);<br>    <span class="hljs-type">int</span>* restored = <span class="hljs-built_in">reinterpret_cast</span>&lt;<span class="hljs-type">int</span>*&gt;(address);<br><br>    std::cout &lt;&lt; std::boolalpha &lt;&lt; (restored == &amp;value) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>如果标准库提供
+<code>std::uintptr_t</code>，它可以保存对象指针转换后的结果，再转换回来仍应得到原指针。但这不是序列化格式：把地址写进文件、发给另一个进程或换一次运行后继续使用，都没有可移植意义。</p>
+<p>检查对象的字节表示可以用字符指针：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> value = <span class="hljs-number">0x01020304</span>u;<br>    <span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>* bytes =<br>        <span class="hljs-built_in">reinterpret_cast</span>&lt;<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>*&gt;(&amp;value);<br><br>    <span class="hljs-keyword">for</span> (std::<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-built_in">sizeof</span>(value); ++i) &#123;<br>        std::cout &lt;&lt; <span class="hljs-built_in">static_cast</span>&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span>&gt;(bytes[i]) &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span>;<br>    &#125;<br>    std::cout &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段代码观察的是对象表示，输出顺序取决于字节序。<code>unsigned char</code>
+可以访问任意对象的字节表示，但这并不意味着任意类型指针都可以互相转换后解引用。</p>
+<p>更常见的错误是把一段网络字节缓冲区直接重解释成结构体：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdint&gt;</span></span><br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Header</span> &#123;<br>    std::<span class="hljs-type">uint32_t</span> length;<br>    std::<span class="hljs-type">uint16_t</span> kind;<br>&#125;;<br><br>std::array&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>, 16&gt; buffer&#123;&#125;;<br>Header* wrong = <span class="hljs-built_in">reinterpret_cast</span>&lt;Header*&gt;(buffer.<span class="hljs-built_in">data</span>());<br></code></pre></td></tr></table></figure>
+<p>这里至少有三个问题：缓冲区是否按 <code>Header</code>
+对齐、其中是否真的存在一个已经开始的 <code>Header</code>
+对象、缓冲区长度是否足够。<code>reinterpret_cast</code>
+不会补齐其中任何一个条件。</p>
+<p>需要复制字节并构造值时，<code>memcpy</code> 往往更诚实：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdint&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    std::array&lt;<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>, 4&gt; bytes&#123;<span class="hljs-number">0x78</span>, <span class="hljs-number">0x56</span>, <span class="hljs-number">0x34</span>, <span class="hljs-number">0x12</span>&#125;;<br>    std::<span class="hljs-type">uint32_t</span> value = <span class="hljs-number">0</span>;<br><br>    std::<span class="hljs-built_in">memcpy</span>(&amp;value, bytes.<span class="hljs-built_in">data</span>(), <span class="hljs-built_in">sizeof</span>(value));<br>    std::cout &lt;&lt; std::hex &lt;&lt; value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>在小端机器上，这段代码通常输出
+<code>12345678</code>。字节序仍然要按协议规定处理，但至少没有制造未对齐访问，也没有假装缓冲区里存在一个
+<code>Header</code> 对象。</p>
+<h2 id="旧式-cast-会隐藏到底执行了哪一种转换">旧式 cast
+会隐藏到底执行了哪一种转换</h2>
+<p>下面两种写法都叫旧式强制转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">double</span> value = <span class="hljs-number">3.5</span>;<br><span class="hljs-type">int</span> first = (<span class="hljs-type">int</span>)value;<br><span class="hljs-type">int</span> second = <span class="hljs-built_in">int</span>(value);<br></code></pre></td></tr></table></figure>
+<p>对于简单数值类型，它们容易理解。但在复杂表达式里，旧式 cast
+可能依次尝试 <code>const_cast</code>、<code>static_cast</code> 或
+<code>reinterpret_cast</code>，读者很难一眼看出实际发生的是哪一种。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">char</span> storage[] = <span class="hljs-string">&quot;hello&quot;</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">char</span>* message = storage;<br><span class="hljs-type">char</span>* old_style = (<span class="hljs-type">char</span>*)message;<br><span class="hljs-type">char</span>* named_style = <span class="hljs-built_in">const_cast</span>&lt;<span class="hljs-type">char</span>*&gt;(message);<br></code></pre></td></tr></table></figure>
+<p>这里两次转换都只去掉了底层 const。命名写法至少明确说出了“这是 const
+属性转换”。如果代码中出现
+<code>(Target*)value</code>，读者还要反推它是在处理类层次、地址还是完全不相关的类型。</p>
+<p>现代 C++ 代码应当优先使用命名
+cast。唯一的例外通常是需要兼容只接受某类旧式写法的工具或第三方代码，而且即使如此，也要让局部原因清楚可见。</p>
+<h2 id="选择-cast-时按问题而不是按手感">选择 cast
+时按问题而不是按手感</h2>
+<p>可以用下面这组判断：</p>
+<ol type="1">
+<li>普通数值转换、枚举底层类型、明确的向上转换，或已知前置条件的向下转换，用
+<code>static_cast</code>。</li>
+<li>只改变 const 或 volatile 访问权限，并且确定原对象不是 const，用
+<code>const_cast</code>。</li>
+<li>需要根据多态对象的动态类型判断能否转换，用
+<code>dynamic_cast</code>。</li>
+<li>确实要处理指针地址、对象表示或底层接口，并且已经理解对齐、生命周期和平台差异，才考虑
+<code>reinterpret_cast</code>。</li>
+<li>只是要在两种对象表示之间搬运字节，优先考虑
+<code>memcpy</code>，不要先把缓冲区重解释成一个不存在的对象。</li>
+</ol>
+<p>最后用一个组合例子收尾：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;typeinfo&gt;</span></span><br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Message</span> &#123;<br>    <span class="hljs-keyword">virtual</span> ~<span class="hljs-built_in">Message</span>() = <span class="hljs-keyword">default</span>;<br>&#125;;<br><br><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Resize</span> : Message &#123;<br>    <span class="hljs-type">int</span> width = <span class="hljs-number">1280</span>;<br>    <span class="hljs-type">int</span> height = <span class="hljs-number">720</span>;<br>&#125;;<br><br><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">print_size</span><span class="hljs-params">(Message&amp; message)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">auto</span>* resize = <span class="hljs-built_in">dynamic_cast</span>&lt;Resize*&gt;(&amp;message)) &#123;<br>        std::cout &lt;&lt; resize-&gt;width &lt;&lt; <span class="hljs-string">&#x27;x&#x27;</span> &lt;&lt; resize-&gt;height &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br>    std::cout &lt;&lt; <span class="hljs-string">&quot;unknown message\n&quot;</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    Resize resize;<br>    Message&amp; message = resize;<br>    <span class="hljs-built_in">print_size</span>(message);<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段代码没有使用 <code>static_cast</code>
+去猜对象的动态类型，也没有用 <code>reinterpret_cast</code>
+把对象当成另一种类。<code>dynamic_cast</code>
+的运行时检查正是这里的意图。</p>
+<p>显式转换写得多，并不代表类型设计更好。真正好的代码通常先消除不必要的转换；剩下必须保留的转换，则让读者清楚知道：转换的是值、访问权限、动态类型，还是对象表示。</p>
+]]></content>
+      <categories>
+        <category>技术</category>
+        <category>C++</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>C++ Primer</tag>
+        <tag>类型系统</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>我所理解的C++ 03-1｜vector 扩容后，引用和迭代器为什么会失效</title>
     <url>/posts/ec9911c0.html</url>
     <content><![CDATA[<p>先看一段很容易写出来的代码：</p>
@@ -1896,30 +2086,6 @@ id="显式转换只能说明意图不能替你检查范围">显式转换只能�
         <tag>C++</tag>
         <tag>STL</tag>
         <tag>vector</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>我所理解的C++ 02-3｜类型别名、auto 和 decltype</title>
-    <url>/posts/5f91a4fb.html</url>
-    <content><![CDATA[<h2 id="类型别名">1. 类型别名</h2>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">//使用typedef关键字定义类型别名</span><br><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span> dType, *dTypePtr;    <span class="hljs-comment">//dType是double的同义词，dTypePtr是double*的同义词</span><br><span class="hljs-keyword">typedef</span> dType base, *basePtr;       <span class="hljs-comment">//base是double的同义词，basePtr是double*的同义词</span><br><br><span class="hljs-comment">//使用using关键字定义类型别名</span><br><span class="hljs-keyword">using</span> number = <span class="hljs-type">int</span>;                 <span class="hljs-comment">//number是int的同义词</span><br></code></pre></td></tr></table></figure>
-<p>阅读含有类型别名的代码时不要直接将类型别名替换成原来的类型来阅读，只能将类型别名对应的原来的类型从理解上当作一个整体来看</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">char</span> *pstring;<br><span class="hljs-type">const</span> pstring cstr = <span class="hljs-number">0</span>;     <span class="hljs-comment">//cstr类型是char * cosnt，是顶层const；不能理解成const char *这样的底层const</span><br><span class="hljs-type">const</span> pstring *ps;          <span class="hljs-comment">//ps类型是char *const *</span><br></code></pre></td></tr></table></figure>
-<h2 id="auto关键字">2. auto关键字</h2>
-<p>使用auto关键字修饰变量可以让编译器通过初始值来推断出变量的类型。这也意味着使用auto关键字修饰变量时，必须初始化变量，例如<code>auto i = 1;</code>i的类型为int。</p>
-<p>auto关键字可以在一条语句中定义多个变量，但是所有变量的初始值的<strong>基本</strong>类型必须一致。</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> i = <span class="hljs-number">0</span>, *p = &amp;i;        <span class="hljs-comment">//正确：基本类型都是int</span><br><span class="hljs-keyword">auto</span> sz = <span class="hljs-number">0</span>, pi = <span class="hljs-number">3.15</span>;     <span class="hljs-comment">//错误：sz的基本类型是int，pi的基本类型是double</span><br></code></pre></td></tr></table></figure>
-<h3 id="auto与const">auto与const</h3>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> ci = i;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;cr = ci;<br><br><span class="hljs-comment">//编译器推断出的类型不一定和初始值的类型一致，编译器会适当改变推断的类型使其更符合初始化规则</span><br><span class="hljs-keyword">auto</span> b = ci;        <span class="hljs-comment">//类型为int，忽略ci的顶层const</span><br><span class="hljs-keyword">auto</span> c = cr;        <span class="hljs-comment">//类型为int，cr是ci的一个别名，忽略ci的顶层const</span><br><br><span class="hljs-keyword">auto</span> d = &amp;i;        <span class="hljs-comment">//类型为int*</span><br><span class="hljs-keyword">auto</span> e = &amp;ci;       <span class="hljs-comment">//类型为const int *，保留底层const</span><br><span class="hljs-keyword">auto</span> *p2 = &amp;ci;     <span class="hljs-comment">//类型为const int *，保留底层const</span><br><br><span class="hljs-type">const</span> <span class="hljs-keyword">auto</span> f = ci;  <span class="hljs-comment">//类型为const int</span><br><br><span class="hljs-keyword">auto</span> &amp;g = ci;       <span class="hljs-comment">//类型为const int &amp;</span><br><span class="hljs-keyword">auto</span> &amp;h = <span class="hljs-number">42</span>;       <span class="hljs-comment">//错误</span><br><span class="hljs-type">const</span> <span class="hljs-keyword">auto</span> &amp;j = <span class="hljs-number">42</span>; <span class="hljs-comment">//类型为const int &amp;</span><br></code></pre></td></tr></table></figure>
-<h2 id="decltype关键字">3. decltype关键字</h2>
-<p>使用decltype关键字可以让编译器分析并返回表达式运算结果的数值类型</p>
-<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> i = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> ci = i;<br><span class="hljs-type">int</span> &amp;r = i;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;cj = ci;<br><br><span class="hljs-comment">//内容为变量时</span><br><span class="hljs-keyword">decltype</span>(i) o = <span class="hljs-number">0</span>;      <span class="hljs-comment">//int</span><br><span class="hljs-keyword">decltype</span>(ci) x = <span class="hljs-number">0</span>;     <span class="hljs-comment">//类型为const int</span><br><span class="hljs-keyword">decltype</span>(r) m = <span class="hljs-number">0</span>;      <span class="hljs-comment">//类型为int &amp;</span><br><span class="hljs-keyword">decltype</span>(cj) y = x;     <span class="hljs-comment">//类型为const int &amp;</span><br><span class="hljs-keyword">decltype</span>(cj) z;         <span class="hljs-comment">//类型为const int &amp;，但没有初始化，所以报错</span><br><br><span class="hljs-comment">//内容为表达式时</span><br><span class="hljs-type">int</span> *p = &amp;i;<br><span class="hljs-keyword">decltype</span>(r + <span class="hljs-number">0</span>) b;      <span class="hljs-comment">//类型为int</span><br><span class="hljs-keyword">decltype</span>(*p) c;         <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br><span class="hljs-keyword">decltype</span>((i)) d;        <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br>                        <span class="hljs-comment">//    decltype((&lt;变量&gt;))得到的类型永远都是引用</span><br><span class="hljs-keyword">decltype</span>(i=x) e;        <span class="hljs-comment">//类型为int &amp;，但没有初始化，所以报错</span><br></code></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>C++</category>
-      </categories>
-      <tags>
-        <tag>C++</tag>
       </tags>
   </entry>
   <entry>
@@ -2116,6 +2282,163 @@ alt="4个点光源、1个平行光" />
         <tag>图形学</tag>
         <tag>光照</tag>
       </tags>
+  </entry>
+  <entry>
+    <title>可编程渲染管线(Scriptable Render Pipeline, SRP)</title>
+    <url>/posts/e35daff.html</url>
+    <content><![CDATA[<p><img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105002824.png?x-oss-process=style/WaterMask" /></p>
+<p>可编程渲染管线处理数据的流程可分为以下3大阶段</p>
+<h1 id="应用阶段">1. 应用阶段</h1>
+<p>这个阶段大概会由CPU处理4件事情。首先会对模型数据进行可见性判断。模型数据由顶点位置、法线方向、顶点颜色、纹理坐标等构成。然后会将模型数据加载到显存以提高读取速度。再为每个图元设置常数寄存器和渲染状态。最后为一个渲染图元列表调用DrawCall指令。</p>
+<p>图元可以是点、线、三角形。</p>
+<h1 id="几何阶段">2. 几何阶段</h1>
+<p>这个阶段由GPU进行处理，会对每一个需要渲染的图元进行逐顶点、逐多边形处理，最根本的任务是将顶点的模型坐标转换到屏幕空间。</p>
+<h2 id="顶点着色器">2.1 顶点着色器</h2>
+<p>顶点着色器的基本任务是将顶点转换到齐次裁剪空间，还可以进行的其他任务有：</p>
+<ul>
+<li>逐顶点着色操作，如逐顶点光照</li>
+<li>纹理计算</li>
+<li>逐顶点蒙皮</li>
+<li>逐顶点程序式动画(procedural animation)</li>
+</ul>
+<p><strong>2.1.1 投影变换</strong></p>
+<p><span
+class="math display">\[Aspect=\frac{近裁剪平面宽度}{近裁剪平面高度}=\frac{远裁剪平面宽度}{远裁剪平面高度}\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011112.png) -->
+<p><strong>透视投影</strong></p>
+<p>在摄像机使用透视投影的时候，为了呈现出近大远小的透视收缩(perspective
+foreshortening)效果，需要对顶点进行透视投影变换。使用透视投影矩阵进行变换后，并没有进行裁剪，只是使得w值有了意义，为后面的裁剪做准备。</p>
+<p><img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001504.png?x-oss-process=style/WaterMask" /></p>
+<p><span class="math inline">\(透视投影近裁剪平面高度=2 \cdot Near \cdot
+tan\frac{FOV}{2}\)</span></p>
+<p><span class="math inline">\(透视投影远裁剪平面高度=2 \cdot Far \cdot
+tan\frac{FOV}{2}\)</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011200.png) -->
+<p>Unity透视投影矩阵(右乘)</p>
+<p><span class="math display">\[\begin{vmatrix}
+  \frac{cot\frac{FOV}{2}}{Aspect} &amp; 0 &amp; 0 &amp; 0 \\
+  0 &amp; cot\frac{FOV}{2} &amp; 0 &amp; 0 \\
+  0 &amp; 0 &amp; -\frac{Far+Near}{Far-Near} &amp; -\frac{2 \cdot Near
+\cdot Far}{Far-Near} \\
+  0 &amp; 0 &amp; -1 &amp; 0
+\end{vmatrix}\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011212.png) -->
+<p>会改变空间手系，从右手系变成了左手系，因为Unity的观察空间是右手系，NDC空间是左手系</p>
+<p>观察空间中的顶点(x,y,z)透视投影到齐次裁剪空间后变为</p>
+<p><span class="math display">\[(x \cdot
+\frac{cot\frac{FOV}{2}}{Aspect}, y \cdot cot\frac{FOV}{2}, -z \cdot
+\frac{Far+Near}{Far-Near}-\frac{2 \cdot Near \cdot Far}{Far-Near},
+-z)\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011223.png) -->
+<p>透视投影齐次裁剪空间中坐标的w值为 <span
+class="math inline">\(-Z_{posInViewSpace}\)</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011717.png) -->
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001658.png?x-oss-process=style/WaterMask"
+alt="变换情况" />
+<figcaption aria-hidden="true">变换情况</figcaption>
+</figure>
+<p><strong>正交投影</strong></p>
+<p><span class="math display">\[正交投影远(近)裁剪平面高度=2 \cdot
+Size\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011245.png) -->
+<p>Unity正交投影矩阵(右乘)</p>
+<p><span class="math display">\[\begin{vmatrix}
+    \frac{1}{Aspect \cdot Size} &amp; 0 &amp; 0 &amp; 0 \\
+    0 &amp; \frac{1}{Size} &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; -\frac{2}{Far-Near} &amp; -\frac{Far+Near}{Far-Near}
+\\
+    0 &amp; 0 &amp; 0 &amp; 1 \\
+\end{vmatrix}\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011253.png) -->
+<p>会改变空间手系，从右手系变成了左手系，因为Unity的观察空间是右手系，NDC空间是左手系</p>
+<p>观察空间种的顶点(x,y,z)正交投影到齐次裁剪空间后变为 <span
+class="math inline">\((\frac{x}{Aspect \cdot Size}, \frac{y}{Size},
+-\frac{2z}{Far-Near}-\frac{Far+Near}{Far-Near}, 1)\)</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011307.png) -->
+<p>正交投影齐次裁剪空间中坐标的w值为1</p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001921.png) -->
+<h2 id="曲面细分着色器">2.2 曲面细分着色器</h2>
+<p>用于细分图元</p>
+<h2 id="几何着色器">2.3 几何着色器</h2>
+<ul>
+<li>几何着色器的功能是修改、剔除、创建图元，可以实现以下效果：
+<ul>
+<li>阴影体积拉伸(shadow volume extrusion)</li>
+<li>渲染立方体贴图(cube map)的6个面</li>
+<li>在网格的轮廓边拉伸毛发的鳍(fur in)</li>
+<li>从点数据生成例子四边形</li>
+<li>动态镶嵌</li>
+<li>把线段分形细分(fractal subdivision)以模拟闪电、布料</li>
+<li>将数据传到管线开头重新进入管线
+<ul>
+<li>用例：在顶点着色器内对头发样条的控制点进行物理模拟，在几何着色器内把样条镶嵌成线段，通过流输出将线段传到管线开头重新进入管线进行渲染</li>
+</ul></li>
+</ul></li>
+</ul>
+<h2 id="裁剪">2.4 裁剪</h2>
+<p>裁剪的作用是将每个三角形在平截头体以外的部分切掉，把在平截头体以外的三角形剔除。</p>
+<p>满足以下条件的顶点才会被保留下来：</p>
+<p><span class="math display">\[-w&lt;=x&lt;=w\]</span> <span
+class="math display">\[-w&lt;=y&lt;=w\]</span> <span
+class="math display">\[-w&lt;=z&lt;=w\]</span></p>
+<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011331.png) -->
+<h2 id="齐次除法">2.5 齐次除法</h2>
+<p>所谓的齐次除法就是让x、y、z都除以w，这时就可以得到NDC空间中的坐标</p>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/透视投影的齐次除法.png?x-oss-process=style/WaterMask"
+alt="透视投影的齐次除法" />
+<figcaption aria-hidden="true">透视投影的齐次除法</figcaption>
+</figure>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/正交投影的齐次除法.png?x-oss-process=style/WaterMask"
+alt="正交投影的齐次除法" />
+<figcaption aria-hidden="true">正交投影的齐次除法</figcaption>
+</figure>
+<p>上图右边都是OpenGL的NDC，DirectX的NDC也和上图右边类似，但z范围在[0,1]</p>
+<h2 id="屏幕映射">2.6屏幕映射</h2>
+<p>视口空间：程序运行窗口构成的空间</p>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/屏幕空间：整个显示屏幕构成的空间.png?x-oss-process=style/WaterMask"
+alt="屏幕空间：整个显示屏幕构成的空间" />
+<figcaption
+aria-hidden="true">屏幕空间：整个显示屏幕构成的空间</figcaption>
+</figure>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Unity中将NDC坐标转换为屏幕坐标的右乘矩阵.png?x-oss-process=style/WaterMask"
+alt="Unity中将NDC坐标转换为屏幕坐标的右乘矩阵" />
+<figcaption
+aria-hidden="true">Unity中将NDC坐标转换为屏幕坐标的右乘矩阵</figcaption>
+</figure>
+<p>矩阵中的X、Y是视口空间原点的屏幕坐标</p>
+<h1 id="光栅化阶段">3. 光栅化阶段</h1>
+<p>这个阶段由GPU来决定绘制哪些片元以及这些片元的颜色</p>
+<p>片元=片段：三角形被栅格化后，其中的每一个小方块都是一个片元，可以看成是还不确定最终是否可以呈现到屏幕上的像素</p>
+<p><img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105002226.png?x-oss-process=style/WaterMask" /></p>
+<h2 id="三角形设置">3.1 三角形设置</h2>
+<p>这个阶段的任务是找出三角形边界所覆盖的像素</p>
+<h2 id="三角形遍历">3.2 三角形遍历</h2>
+<p>这个阶段会对每个三角形进行栅格化，即找出每个三角形覆盖的像素区域。区域中的片元中信息（屏幕坐标、深度值、法线坐标、纹理坐标）由3个顶点数据进行插值(必要时会采用透视校正插值)得到</p>
+<h2 id="提前深度测试">3.3 提前深度测试</h2>
+<p>如果用户没有在片元着色器中改变深度或自我丢弃(discard)，显卡会自动开启该功能</p>
+<h2 id="片元着色器">3.4 片元着色器</h2>
+<p>用于执行逐像素着色操作，如纹理采样、多重纹理采样、逐像素光照</p>
+<h2 id="逐片元操作">3.5 逐片元操作</h2>
+<p><strong>3.5.1 模板测试</strong> <figure class="highlight scss"><table><tr><td class="code"><pre><code class="hljs scss">if 开启了模板测试 then<br>    比较参考值(使用读取掩码)和模板缓冲区中的模板值(使用读取掩码)<br>    if not 通过模板测试 then<br>        舍弃该片元<br>    end<br>    根据已设置的渲染状态更新模板缓冲区中的值(使用写入掩码)<br>end<br></code></pre></td></tr></table></figure> <strong>3.5.2
+深度测试</strong> <figure class="highlight ada"><table><tr><td class="code"><pre><code class="hljs ada"><span class="hljs-keyword">if</span> 开启了深度测试 <span class="hljs-keyword">then</span><br>    比较该片元的深度值和深度缓冲区中的深度值<br>    <span class="hljs-keyword">if</span> 通过了深度测试 <span class="hljs-keyword">then</span><br>        <span class="hljs-keyword">if</span> 开启了深度写入 <span class="hljs-keyword">then</span><br>            将深度值写入深度缓冲区<br>        <span class="hljs-keyword">end</span><br>    <span class="hljs-keyword">else</span><br>        舍弃该片元<br>    <span class="hljs-keyword">end</span><br><span class="hljs-keyword">else</span><br>    <span class="hljs-keyword">if</span> 开启了深度写入 <span class="hljs-keyword">then</span><br>        将深度值写入深度缓冲区<br>    <span class="hljs-keyword">end</span><br><span class="hljs-keyword">end</span><br></code></pre></td></tr></table></figure> <strong>3.5.3 混合</strong>
+<figure class="highlight ada"><table><tr><td class="code"><pre><code class="hljs ada"><span class="hljs-keyword">if</span> 开启了混合 <span class="hljs-keyword">then</span><br>    用alpha混合函数(alpha blending <span class="hljs-keyword">function</span>)将该片元的颜色值和颜色缓冲区中的颜色值进行混合<br><span class="hljs-keyword">else</span><br>    直接使用该片元的颜色值<br><span class="hljs-keyword">end</span><br>更新颜色缓冲区中的颜色值<br></code></pre></td></tr></table></figure></p>
+]]></content>
+      <categories>
+        <category>图形渲染</category>
+      </categories>
   </entry>
   <entry>
     <title>后处理</title>
@@ -2483,6 +2806,91 @@ alt="排序过程图形化" />
       </categories>
   </entry>
   <entry>
+    <title>材质特效</title>
+    <url>/posts/c4d9d82.html</url>
+    <content><![CDATA[<h1 id="dissolve">Dissolve</h1>
+<blockquote>
+<p>使用UV坐标和时间信息对噪声图进行采样，采样的结果作为clip的其中一个参考值</p>
+</blockquote>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Dissolve.gif"
+alt="Dissolve" />
+<figcaption aria-hidden="true">Dissolve</figcaption>
+</figure>
+<h1 id="rim">Rim</h1>
+<blockquote>
+<p>菲涅尔效应的近似实现</p>
+</blockquote>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230103235902.png"
+alt="Rim" />
+<figcaption aria-hidden="true">Rim</figcaption>
+</figure>
+<h1 id="scan">Scan</h1>
+<blockquote>
+<p>将模型空间坐标作为UV坐标进行纹理采样</p>
+</blockquote>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Scan.gif"
+alt="Scan" />
+<figcaption aria-hidden="true">Scan</figcaption>
+</figure>
+<h1 id="matcap">MatCap</h1>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230103235949.png"
+alt="MatCap" />
+<figcaption aria-hidden="true">MatCap</figcaption>
+</figure>
+<h1 id="薄膜干涉">薄膜干涉</h1>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230104000011.png"
+alt="薄膜干涉" />
+<figcaption aria-hidden="true">薄膜干涉</figcaption>
+</figure>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230104000107.png"
+alt="两层MatCap+薄膜干涉" />
+<figcaption aria-hidden="true">两层MatCap+薄膜干涉</figcaption>
+</figure>
+<h1 id="藤曼生长">藤曼生长</h1>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Grow.gif"
+alt="Grow" />
+<figcaption aria-hidden="true">Grow</figcaption>
+</figure>
+<h1 id="vertex-animation">Vertex Animation</h1>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/GIUHAULIGALHGAIHGAUOIYG32563.gif"
+alt="Vertex Animation" />
+<figcaption aria-hidden="true">Vertex Animation</figcaption>
+</figure>
+<h1 id="三平面映射">三平面映射</h1>
+<figure>
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230119023100.png"
+alt="20230119023100" />
+<figcaption aria-hidden="true">20230119023100</figcaption>
+</figure>
+]]></content>
+      <categories>
+        <category>图形学</category>
+      </categories>
+      <tags>
+        <tag>unity</tag>
+        <tag>shader</tag>
+        <tag>图形学</tag>
+        <tag>特效</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>常用设计模式讲解(史上最简短)</title>
     <url>/posts/517ed801.html</url>
     <content><![CDATA[<blockquote>
@@ -2685,135 +3093,6 @@ Factory)</h2>
       </tags>
   </entry>
   <entry>
-    <title>技术美术的职责</title>
-    <url>/posts/dd4c3610.html</url>
-    <content><![CDATA[<h1 id="何为技术美术">何为技术美术</h1>
-<p>技术美术(Technical Artist,
-TA)主要职责是作为美术师和程序员之间沟通合作的桥梁。因此TA需要同时兼备编码能力和美术能力，门槛较高，所以身价一般也比较高。前段时间原神的大火，进一步提升了TA的身价。TA是一个复合型工种，所以不同TA的能力侧重点会不一样。TA大致可以再细分为两种类型。一种偏向技术，驻扎在游戏引擎组。一种偏向美术，驻扎在美术支持组。</p>
-<p>其实还可以继续细分的。比如</p>
-<p>效果TA，主要负责实现具体的美术效果，比如人物描边、火焰效果、水流效果、运动模糊。</p>
-<p>流程TA，主要负责各种资源的导出工作，例如全局光照烘焙流程、场景分块导出流程等。</p>
-<p>优化TA主要负责性能优化工作，比如遮挡剔除的实现、具体效果的性能优化。</p>
-<p>引擎TA主要负责游戏引擎整体渲染效果的把控，定制渲染管线，所以需要对引擎非常熟悉，并且能够对团队进行引擎相关的培训。</p>
-<p>资产TA，需要整理、维护项目的资源，比如制定性能指标、资源检查。</p>
-<p>相比于客户端程序，TA跟美术的沟通更加的紧密和频繁，TA需要主动去跟美术进行沟通，不要期待美术会及时反馈问题。
-# 主要工作职责 TA最重要的工作就是实现具体的美术效果，例如 <img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234443.png?x-oss-process=style/WaterMask" />
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234451.png?x-oss-process=style/WaterMask" />
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234515.png?x-oss-process=style/WaterMask" />
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234522.png?x-oss-process=style/WaterMask" />
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234544.png?x-oss-process=style/WaterMask" />
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234610.png?x-oss-process=style/WaterMask" />
-一般来说，实现一个美术效果分为4个阶段，方案确定、技术预研、效果实现、生产跟进。</p>
-<p>TA在拿到一个具体的美术效果需求时，需要针对这个需求选择合适的实现方案。为了找到合适的方案，首先需要用技术语言将需求表达出来。然后对竞品进行分析，推测对方使用了什么技术来实现该效果。再去学习与实现技术相关的资料，可以到书籍、SIGGRAPH等地方找到需要的内容。最后针对之前的工作内容整理输出一份文档，发起一次会议和相关人员对齐之后的工作内容。</p>
-<p>方案确定之后，TA就可以尝试在项目生产环境下对效果进行初步的实现，输出一个demo。这个过程中不需要太关注代码架构的合理性和性能问题，尽可能快就好。如果过程中使用的美术素材需要使用比较特殊的方式进行制作，就自己动手制作，不要麻烦美术。因为这个实现方案可能并不是最终的实现方案，这时让美术去学习新的制作方法性价比不高。等这个方案真的成为了最终方案时，再推广新的制作方法。但是常规的素材还是需要积极找美术配合输出的。</p>
-<p>在整个过程中需要习惯性地将自己想法和问题记录到文档上，可以作为备忘录，也方便之后进行技术分享。demo出来之后，可以开会跟相关人员对实现出来的效果进行讨论，确定最终是否采纳该方案。</p>
-<p>如果demo的效果不ok，则需要重新选择实现方案。否则将继续往前推进，这时就进入到了方案实现阶段，这个阶段主要是将demo的效果落地到项目生产环境中。在这个过程中需要依据项目规范重构demo的实现代码。如果存在较明显的性能消耗，则需要开展性能优化工作。开发特殊素材的制作工具并进行优化。输出美术制作文档，配合给出样例素材。如果有必要，则对美术进行基本的生产培训。之后还可以定期给团队成员进行技术分享，确保大家对引擎技术有着一致的认知。</p>
-<p>在方案正式投入生产线使用时，TA需要积极主动跟美术进行交流，确保他们在制作过程没有被问题卡住，保证开发流程通畅。效果的跟进不可以交给QA来进行，QA只负责提出异常效果，表现力需要TA亲自跟进。多向美术收集素材制作工具的使用体验，及时对工具进行改良。
-# 在各研发阶段中的具体工作职责
-在项目研发的不同阶段，TA的工作侧重点会有所不同。</p>
-<p>在项目启动阶段，TA需要配合美术同学给出可供我们项目参考的美术风格，并针对特定的效果进行技术评估，确定效果是否能实现。除了仿制出其它项目的效果之外，TA还需要为项目增加自己的特色，提升项目的市场竞争力。</p>
-<p>在项目Demo制作阶段，TA就需要开始实现具体效果了，可参考上文。</p>
-<p>在项目立项阶段，主要对效果表现力和性能进行优化。</p>
-<p>在中期阶段，TA需要对资产进行良好地分类、维护、升级，因为资产会逐渐变得庞大。控制好资产大小，确保被打包的资产不多也不少。为了更合理地管理好资产，需要输出一定的规范文档，并依据必要的规范实现自动资源检查。还需要关注性能表现，针对性能消耗较大的效果进行优化，如果无法优化，可以考虑直接毙掉该效果。这时还需要开始考虑上线后可能会面临的问题，针对这些问题给出解决方案。</p>
-<p>在内测阶段，需要及时解决运行环境中出现的性能问题、兼容性问题、效果表现力问题。</p>
-<p>项目上线后，可以对之前工作结果进行总结和分享，沉淀下来，为新的项目做准备。</p>
-]]></content>
-      <categories>
-        <category>游戏开发碎碎念</category>
-      </categories>
-  </entry>
-  <entry>
-    <title>材质特效</title>
-    <url>/posts/c4d9d82.html</url>
-    <content><![CDATA[<h1 id="dissolve">Dissolve</h1>
-<blockquote>
-<p>使用UV坐标和时间信息对噪声图进行采样，采样的结果作为clip的其中一个参考值</p>
-</blockquote>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Dissolve.gif"
-alt="Dissolve" />
-<figcaption aria-hidden="true">Dissolve</figcaption>
-</figure>
-<h1 id="rim">Rim</h1>
-<blockquote>
-<p>菲涅尔效应的近似实现</p>
-</blockquote>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230103235902.png"
-alt="Rim" />
-<figcaption aria-hidden="true">Rim</figcaption>
-</figure>
-<h1 id="scan">Scan</h1>
-<blockquote>
-<p>将模型空间坐标作为UV坐标进行纹理采样</p>
-</blockquote>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Scan.gif"
-alt="Scan" />
-<figcaption aria-hidden="true">Scan</figcaption>
-</figure>
-<h1 id="matcap">MatCap</h1>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230103235949.png"
-alt="MatCap" />
-<figcaption aria-hidden="true">MatCap</figcaption>
-</figure>
-<h1 id="薄膜干涉">薄膜干涉</h1>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230104000011.png"
-alt="薄膜干涉" />
-<figcaption aria-hidden="true">薄膜干涉</figcaption>
-</figure>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230104000107.png"
-alt="两层MatCap+薄膜干涉" />
-<figcaption aria-hidden="true">两层MatCap+薄膜干涉</figcaption>
-</figure>
-<h1 id="藤曼生长">藤曼生长</h1>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Grow.gif"
-alt="Grow" />
-<figcaption aria-hidden="true">Grow</figcaption>
-</figure>
-<h1 id="vertex-animation">Vertex Animation</h1>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/GIUHAULIGALHGAIHGAUOIYG32563.gif"
-alt="Vertex Animation" />
-<figcaption aria-hidden="true">Vertex Animation</figcaption>
-</figure>
-<h1 id="三平面映射">三平面映射</h1>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20230119023100.png"
-alt="20230119023100" />
-<figcaption aria-hidden="true">20230119023100</figcaption>
-</figure>
-]]></content>
-      <categories>
-        <category>图形学</category>
-      </categories>
-      <tags>
-        <tag>unity</tag>
-        <tag>shader</tag>
-        <tag>图形学</tag>
-        <tag>特效</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>游戏动画技术简介</title>
     <url>/posts/49a81750.html</url>
     <content><![CDATA[<p>动画系统是游戏中对表现力影响最大的系统之一，经过一段时间的调研，最后通过这篇文章总结下游戏动画系统。</p>
@@ -2880,6 +3159,50 @@ src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/v2-14d7181792c452
 ]]></content>
       <categories>
         <category>游戏引擎</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>技术美术的职责</title>
+    <url>/posts/dd4c3610.html</url>
+    <content><![CDATA[<h1 id="何为技术美术">何为技术美术</h1>
+<p>技术美术(Technical Artist,
+TA)主要职责是作为美术师和程序员之间沟通合作的桥梁。因此TA需要同时兼备编码能力和美术能力，门槛较高，所以身价一般也比较高。前段时间原神的大火，进一步提升了TA的身价。TA是一个复合型工种，所以不同TA的能力侧重点会不一样。TA大致可以再细分为两种类型。一种偏向技术，驻扎在游戏引擎组。一种偏向美术，驻扎在美术支持组。</p>
+<p>其实还可以继续细分的。比如</p>
+<p>效果TA，主要负责实现具体的美术效果，比如人物描边、火焰效果、水流效果、运动模糊。</p>
+<p>流程TA，主要负责各种资源的导出工作，例如全局光照烘焙流程、场景分块导出流程等。</p>
+<p>优化TA主要负责性能优化工作，比如遮挡剔除的实现、具体效果的性能优化。</p>
+<p>引擎TA主要负责游戏引擎整体渲染效果的把控，定制渲染管线，所以需要对引擎非常熟悉，并且能够对团队进行引擎相关的培训。</p>
+<p>资产TA，需要整理、维护项目的资源，比如制定性能指标、资源检查。</p>
+<p>相比于客户端程序，TA跟美术的沟通更加的紧密和频繁，TA需要主动去跟美术进行沟通，不要期待美术会及时反馈问题。
+# 主要工作职责 TA最重要的工作就是实现具体的美术效果，例如 <img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234443.png?x-oss-process=style/WaterMask" />
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234451.png?x-oss-process=style/WaterMask" />
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234515.png?x-oss-process=style/WaterMask" />
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234522.png?x-oss-process=style/WaterMask" />
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234544.png?x-oss-process=style/WaterMask" />
+<img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221030234610.png?x-oss-process=style/WaterMask" />
+一般来说，实现一个美术效果分为4个阶段，方案确定、技术预研、效果实现、生产跟进。</p>
+<p>TA在拿到一个具体的美术效果需求时，需要针对这个需求选择合适的实现方案。为了找到合适的方案，首先需要用技术语言将需求表达出来。然后对竞品进行分析，推测对方使用了什么技术来实现该效果。再去学习与实现技术相关的资料，可以到书籍、SIGGRAPH等地方找到需要的内容。最后针对之前的工作内容整理输出一份文档，发起一次会议和相关人员对齐之后的工作内容。</p>
+<p>方案确定之后，TA就可以尝试在项目生产环境下对效果进行初步的实现，输出一个demo。这个过程中不需要太关注代码架构的合理性和性能问题，尽可能快就好。如果过程中使用的美术素材需要使用比较特殊的方式进行制作，就自己动手制作，不要麻烦美术。因为这个实现方案可能并不是最终的实现方案，这时让美术去学习新的制作方法性价比不高。等这个方案真的成为了最终方案时，再推广新的制作方法。但是常规的素材还是需要积极找美术配合输出的。</p>
+<p>在整个过程中需要习惯性地将自己想法和问题记录到文档上，可以作为备忘录，也方便之后进行技术分享。demo出来之后，可以开会跟相关人员对实现出来的效果进行讨论，确定最终是否采纳该方案。</p>
+<p>如果demo的效果不ok，则需要重新选择实现方案。否则将继续往前推进，这时就进入到了方案实现阶段，这个阶段主要是将demo的效果落地到项目生产环境中。在这个过程中需要依据项目规范重构demo的实现代码。如果存在较明显的性能消耗，则需要开展性能优化工作。开发特殊素材的制作工具并进行优化。输出美术制作文档，配合给出样例素材。如果有必要，则对美术进行基本的生产培训。之后还可以定期给团队成员进行技术分享，确保大家对引擎技术有着一致的认知。</p>
+<p>在方案正式投入生产线使用时，TA需要积极主动跟美术进行交流，确保他们在制作过程没有被问题卡住，保证开发流程通畅。效果的跟进不可以交给QA来进行，QA只负责提出异常效果，表现力需要TA亲自跟进。多向美术收集素材制作工具的使用体验，及时对工具进行改良。
+# 在各研发阶段中的具体工作职责
+在项目研发的不同阶段，TA的工作侧重点会有所不同。</p>
+<p>在项目启动阶段，TA需要配合美术同学给出可供我们项目参考的美术风格，并针对特定的效果进行技术评估，确定效果是否能实现。除了仿制出其它项目的效果之外，TA还需要为项目增加自己的特色，提升项目的市场竞争力。</p>
+<p>在项目Demo制作阶段，TA就需要开始实现具体效果了，可参考上文。</p>
+<p>在项目立项阶段，主要对效果表现力和性能进行优化。</p>
+<p>在中期阶段，TA需要对资产进行良好地分类、维护、升级，因为资产会逐渐变得庞大。控制好资产大小，确保被打包的资产不多也不少。为了更合理地管理好资产，需要输出一定的规范文档，并依据必要的规范实现自动资源检查。还需要关注性能表现，针对性能消耗较大的效果进行优化，如果无法优化，可以考虑直接毙掉该效果。这时还需要开始考虑上线后可能会面临的问题，针对这些问题给出解决方案。</p>
+<p>在内测阶段，需要及时解决运行环境中出现的性能问题、兼容性问题、效果表现力问题。</p>
+<p>项目上线后，可以对之前工作结果进行总结和分享，沉淀下来，为新的项目做准备。</p>
+]]></content>
+      <categories>
+        <category>游戏开发碎碎念</category>
       </categories>
   </entry>
   <entry>
@@ -3747,6 +4070,49 @@ class="invisible">ES9xrySqW7PfpjyQ</span><span class="ellipsis"></span>
       </tags>
   </entry>
   <entry>
+    <title>算法题--斐波那契数列</title>
+    <url>/posts/3af7c65a.html</url>
+    <content><![CDATA[<p>9</p>
+<h1 id="要求">要求</h1>
+<p>时间限制：1秒 空间限制：32768K</p>
+<h1 id="题目描述">题目描述</h1>
+<p>大家都知道斐波那契数列，现在要求输入一个整数n，请你输出斐波那契数列的第n项。</p>
+<p>n&lt;=39</p>
+<h1 id="解题思路">解题思路</h1>
+<p><img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221109014742.png?x-oss-process=style/WaterMask" /></p>
+<p>这道题可以直接用递归来解决，但是递归速度慢(函数调用、重复计算)、容易导致栈溢出(函数调用层级多)
+重复计算如下图所示：</p>
+<p><img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221109014758.png?x-oss-process=style/WaterMask" /></p>
+<p>重复计算的问题可以用一个memory来解决，也就变成了top-down形式的动态规划</p>
+<p>为了减少函数调用，使用down-top形式的动态规划来解决</p>
+<p>一般只要能写出状态转换方程就可以写出down-top动态规划</p>
+<h1 id="c代码">C++代码</h1>
+<figure class="highlight angelscript"><table><tr><td class="code"><pre><code class="hljs angelscript"><span class="hljs-comment">//斐波那契数列：f(n)=f(n-1)+f(n-2),n&gt;=2,f(0)=0,f(1)=1</span><br><span class="hljs-comment">//此代码已经降维，由一维数组降成了两个点(last和lastlast)，因为每一个状态都只用到了之前的两个状态</span><br><span class="hljs-keyword">class</span> <span class="hljs-symbol">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>  <span class="hljs-built_in">int</span> Fibonacci(<span class="hljs-built_in">int</span> n) &#123;<br>    <span class="hljs-keyword">if</span>(n == <span class="hljs-number">0</span>)<br>      <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">if</span>(n == <span class="hljs-number">1</span>)<br>      <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>    <br>    <span class="hljs-built_in">int</span> lastlast = <span class="hljs-number">0</span>;<br>    <span class="hljs-built_in">int</span> last = <span class="hljs-number">1</span>;<br>    <span class="hljs-built_in">int</span> cur = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">for</span>(<span class="hljs-built_in">int</span> i = <span class="hljs-number">2</span>;i &lt;= n;++i)&#123;<br>      cur = last + lastlast;<br>      lastlast = last;<br>      last = cur;<br>    &#125;<br>    <br>    <span class="hljs-keyword">return</span> cur;<br>  &#125;<br></code></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>算法</category>
+      </categories>
+  </entry>
+  <entry>
+    <title>算法题--替换空格</title>
+    <url>/posts/25e9ce90.html</url>
+    <content><![CDATA[<p>4 # 要求 时间限制：1秒 空间限制：32768K # 题目描述
+请实现一个函数，将一个字符串中的空格替换成“%20”。例如，当字符串为We Are
+Happy.则经过替换之后的字符串为We%20Are%20Happy. # 解题思路
+拿到题目之后，一般会首先想到从头开始扫描这个字符串，遇到空格就将后面所有的字符都向后移动两格，再插入%20。虽然这个办法可行，但是时间复杂度为O（n^2），每一个字符都会有多次移动</p>
+<p>现在希望每个字符只移动一次。我们要用两个指针P1和P2，P1指向字符串的最后一个字符'\0',P2指向替换了空格后的字符串尾部。每一个空格都会导致字符串增长两个字符</p>
+<p>具体过程如下图所示 ​ <img
+src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221102021246.png?x-oss-process=style/WaterMask" /></p>
+<h1 id="代码">代码</h1>
+<figure class="highlight axapta"><table><tr><td class="code"><pre><code class="hljs axapta"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span><br>&#123;<br><span class="hljs-keyword">public</span>:<br>  <span class="hljs-keyword">void</span> replaceSpace(<span class="hljs-built_in">char</span> *<span class="hljs-built_in">str</span>,<span class="hljs-built_in">int</span> length)<br>  &#123;<br>    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>==NULL || length&lt;=<span class="hljs-number">0</span>)<br>      <span class="hljs-keyword">return</span>;<br>    <br>    <span class="hljs-built_in">int</span> endIndexOfOriStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-built_in">int</span> endIndexOfNewStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-built_in">int</span> curIndexOfOriStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>      ++curIndexOfOriStr;<br>      <br>      ++endIndexOfOriStr;<br>      ++endIndexOfNewStr;<br>      <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>[curIndexOfOriStr] == <span class="hljs-string">&#x27; &#x27;</span>)<br>        endIndexOfNewStr += <span class="hljs-number">2</span>;<br>        <br>    &#125;<span class="hljs-keyword">while</span>(<span class="hljs-built_in">str</span>[curIndexOfOriStr] != <span class="hljs-string">&#x27;\0&#x27;</span>);<br>    <br>    <span class="hljs-keyword">if</span>(endIndexOfNewStr&gt;=length)<br>      <span class="hljs-keyword">return</span>;<br>        <br>    <span class="hljs-keyword">while</span>(endIndexOfOriStr &gt;= <span class="hljs-number">0</span> &amp;&amp; endIndexOfOriStr &lt; endIndexOfNewStr)<br>    &#123;<br>      <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>[endIndexOfOriStr]==<span class="hljs-string">&#x27; &#x27;</span>)<br>      &#123;<br>        --endIndexOfOriStr;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;0&#x27;</span>;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;2&#x27;</span>;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;%&#x27;</span>;<br>      &#125;<br>      <span class="hljs-keyword">else</span><br>      &#123;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr] = <span class="hljs-built_in">str</span>[endIndexOfOriStr];<br>        --endIndexOfOriStr;<br>        --endIndexOfNewStr;<br>      &#125;<br>    &#125;<br>  &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>算法</category>
+      </categories>
+  </entry>
+  <entry>
     <title>算法题--旋转数组的最小数字</title>
     <url>/posts/2bc2b764.html</url>
     <content><![CDATA[<p>8 # 要求</p>
@@ -3791,187 +4157,300 @@ alt="20221109014522" />
       </categories>
   </entry>
   <entry>
-    <title>算法题--斐波那契数列</title>
-    <url>/posts/3af7c65a.html</url>
-    <content><![CDATA[<p>9</p>
-<h1 id="要求">要求</h1>
-<p>时间限制：1秒 空间限制：32768K</p>
-<h1 id="题目描述">题目描述</h1>
-<p>大家都知道斐波那契数列，现在要求输入一个整数n，请你输出斐波那契数列的第n项。</p>
-<p>n&lt;=39</p>
-<h1 id="解题思路">解题思路</h1>
-<p><img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221109014742.png?x-oss-process=style/WaterMask" /></p>
-<p>这道题可以直接用递归来解决，但是递归速度慢(函数调用、重复计算)、容易导致栈溢出(函数调用层级多)
-重复计算如下图所示：</p>
-<p><img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221109014758.png?x-oss-process=style/WaterMask" /></p>
-<p>重复计算的问题可以用一个memory来解决，也就变成了top-down形式的动态规划</p>
-<p>为了减少函数调用，使用down-top形式的动态规划来解决</p>
-<p>一般只要能写出状态转换方程就可以写出down-top动态规划</p>
-<h1 id="c代码">C++代码</h1>
-<figure class="highlight angelscript"><table><tr><td class="code"><pre><code class="hljs angelscript"><span class="hljs-comment">//斐波那契数列：f(n)=f(n-1)+f(n-2),n&gt;=2,f(0)=0,f(1)=1</span><br><span class="hljs-comment">//此代码已经降维，由一维数组降成了两个点(last和lastlast)，因为每一个状态都只用到了之前的两个状态</span><br><span class="hljs-keyword">class</span> <span class="hljs-symbol">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>  <span class="hljs-built_in">int</span> Fibonacci(<span class="hljs-built_in">int</span> n) &#123;<br>    <span class="hljs-keyword">if</span>(n == <span class="hljs-number">0</span>)<br>      <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">if</span>(n == <span class="hljs-number">1</span>)<br>      <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>    <br>    <span class="hljs-built_in">int</span> lastlast = <span class="hljs-number">0</span>;<br>    <span class="hljs-built_in">int</span> last = <span class="hljs-number">1</span>;<br>    <span class="hljs-built_in">int</span> cur = <span class="hljs-number">0</span>;<br>    <span class="hljs-keyword">for</span>(<span class="hljs-built_in">int</span> i = <span class="hljs-number">2</span>;i &lt;= n;++i)&#123;<br>      cur = last + lastlast;<br>      lastlast = last;<br>      last = cur;<br>    &#125;<br>    <br>    <span class="hljs-keyword">return</span> cur;<br>  &#125;<br></code></pre></td></tr></table></figure>
+    <title>我所理解的C++ 04-1｜优先级、求值顺序与短路求值</title>
+    <url>/posts/b483e82d.html</url>
+    <content><![CDATA[<p>先看一行很常见的代码：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> result = <span class="hljs-built_in">read_value</span>() + <span class="hljs-built_in">write_value</span>();<br></code></pre></td></tr></table></figure>
+<p>很多人的第一反应是：左边先调用 <code>read_value()</code>，右边再调用
+<code>write_value()</code>。这并不正确。<code>+</code>
+的两个运算对象通常没有固定的求值先后顺序，标准只要求两个调用在完整表达式结束前完成，并没有规定哪一个先发生。</p>
+<p>这段代码也没有说明两个函数之间是否有顺序关系。如果它们访问了共享状态，结果就可能依赖编译器、优化级别，甚至同一次构建中的不同调用位置。</p>
+<p>问题之所以容易发生，是因为“优先级高”“结合方向是左到右”“代码写在左边”经常被混为一谈。讨论表达式时，至少要分清三件事：</p>
+<ul>
+<li>优先级决定运算符怎样和相邻运算对象结合；</li>
+<li>结合律决定同一优先级连续出现时怎样分组；</li>
+<li>求值顺序决定各部分何时真正执行，以及副作用的先后关系。</li>
+</ul>
+<p>前两项描述表达式的语法结构，不自动给出运行顺序。要让代码可靠，必须再看具体运算符的求值规则。</p>
+<h2 id="优先级只负责把表达式分组">优先级只负责把表达式分组</h2>
+<p>下面这个表达式的结果没有歧义：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">2</span> + <span class="hljs-number">3</span> * <span class="hljs-number">4</span>;<br></code></pre></td></tr></table></figure>
+<p>乘法优先级高于加法，所以它等价于：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">2</span> + (<span class="hljs-number">3</span> * <span class="hljs-number">4</span>);<br></code></pre></td></tr></table></figure>
+<p>优先级回答的是 <code>3</code> 应该和 <code>+</code> 结合，还是和
+<code>*</code> 结合。它并没有说 <code>2</code> 和 <code>3 * 4</code>
+哪一个先计算。对两个整数常量来说，这个差别通常看不出来；换成有日志输出的函数，差别就暴露了。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">trace</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span>* label)</span></span><br><span class="hljs-function"></span>&#123;<br>    std::cout &lt;&lt; label &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">10</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-built_in">trace</span>(<span class="hljs-string">&quot;left&quot;</span>) + <span class="hljs-built_in">trace</span>(<span class="hljs-string">&quot;right&quot;</span>);<br>    std::cout &lt;&lt; value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段程序输出 <code>20</code>，但两次 <code>trace</code>
+的先后顺序不由源码中的左右位置保证。标准没有为普通 <code>+</code>
+的左右运算对象规定求值顺序，因此两种输出顺序都可能出现。</p>
+<p>如果需要固定顺序，应当把顺序写进语句，而不是依赖表达式排版：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> left = <span class="hljs-built_in">trace</span>(<span class="hljs-string">&quot;left&quot;</span>);<br><span class="hljs-type">int</span> right = <span class="hljs-built_in">trace</span>(<span class="hljs-string">&quot;right&quot;</span>);<br><span class="hljs-type">int</span> value = left + right;<br></code></pre></td></tr></table></figure>
+<p>这里用两个独立语句明确表达了顺序，再相加就只剩纯粹的数据计算。</p>
+<h2 id="结合律也不等于从左到右执行">结合律也不等于从左到右执行</h2>
+<p>减法运算符是左结合：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">20</span>;<br><span class="hljs-type">int</span> b = <span class="hljs-number">5</span>;<br><span class="hljs-type">int</span> c = <span class="hljs-number">2</span>;<br><br><span class="hljs-type">int</span> value = a - b - c;<br></code></pre></td></tr></table></figure>
+<p>它等价于：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = (a - b) - c;<br></code></pre></td></tr></table></figure>
+<p>这解释了为什么结果是 <code>13</code>，而不是
+<code>17</code>。但“左结合”描述的是分组方式，不保证在任意复杂运算对象中都先计算源码左边。</p>
+<p>指针表达式也经常需要靠优先级和结合律读懂：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> values[] = &#123;<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>&#125;;<br><span class="hljs-type">int</span>* pointer = values;<br><br><span class="hljs-type">int</span> first = *pointer++;<br></code></pre></td></tr></table></figure>
+<p>后缀 <code>++</code> 的优先级高于一元
+<code>*</code>，所以表达式按下面的方式解析：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> first = *(pointer++);<br></code></pre></td></tr></table></figure>
+<p>它的值来自原来的 <code>pointer</code> 指向的元素，之后
+<code>pointer</code>
+再前进一个位置。这里真正决定结果的是“后缀自增返回旧值、再移动指针”的语义，而不只是运算符结合方向。</p>
+<p>拿不准时加括号可以清楚表达分组：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> first = *(pointer++);<br></code></pre></td></tr></table></figure>
+<p>括号没有改变规则，只是让阅读者不必在脑中重复解析优先级。</p>
+<h2 id="短路求值会跳过右侧表达式">短路求值会跳过右侧表达式</h2>
+<p>逻辑与 <code>&amp;&amp;</code> 和逻辑或 <code>||</code>
+是少数明确规定求值顺序的运算符。<code>&amp;&amp;</code>
+先计算左侧；只有左侧为真时，才计算右侧。<code>||</code>
+同样先计算左侧；只有左侧为假时，才计算右侧。</p>
+<p>这使它们适合做空指针保护：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">positive</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span>* value)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">return</span> value != <span class="hljs-literal">nullptr</span> &amp;&amp; *value &gt; <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>调用 <code>positive(nullptr)</code> 时，左侧
+<code>value != nullptr</code> 为假，右侧 <code>*value &gt; 0</code>
+不会执行。若右侧仍会求值，程序就会解引用空指针。</p>
+<p>逻辑或也能用来提供提前成功的分支：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">ready</span><span class="hljs-params">(<span class="hljs-type">bool</span> cached, <span class="hljs-type">bool</span> load_from_disk)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">return</span> cached || load_from_disk;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>当 <code>cached</code> 为真时，<code>load_from_disk</code>
+不会被调用。这个行为不是性能优化建议，而是语言保证。</p>
+<p>可以观察短路是否发生：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">side_effect</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    std::cout &lt;&lt; <span class="hljs-string">&quot;right side\n&quot;</span>;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">bool</span> first = <span class="hljs-literal">false</span> &amp;&amp; <span class="hljs-built_in">side_effect</span>();<br>    <span class="hljs-type">bool</span> second = <span class="hljs-literal">true</span> || <span class="hljs-built_in">side_effect</span>();<br><br>    std::cout &lt;&lt; first &lt;&lt; <span class="hljs-string">&#x27; &#x27;</span> &lt;&lt; second &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>程序会输出 <code>0 1</code>，不会输出
+<code>right side</code>。两处右侧都没有被求值。</p>
+<p>条件运算符也有类似的“只执行其中一个分支”语义：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">choose</span><span class="hljs-params">(<span class="hljs-type">bool</span> use_first, <span class="hljs-type">int</span> first, <span class="hljs-type">int</span> second)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">return</span> use_first ? first : second;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>先计算条件
+<code>use_first</code>，然后只计算被选中的那一个表达式。另一个表达式不执行。</p>
+<p>不要把短路与普通算术表达式混为一谈。<code>&amp;</code> 和
+<code>|</code> 对整数执行按位运算，对 <code>bool</code>
+虽然也能得到类似布尔值，却没有 <code>&amp;&amp;</code>、<code>||</code>
+的短路保证。表达控制流程时应明确使用逻辑运算符。</p>
+<h2
+id="大多数运算对象没有规定先后顺序">大多数运算对象没有规定先后顺序</h2>
+<p>函数参数是一个经常被忽略的位置：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">consume</span><span class="hljs-params">(<span class="hljs-type">int</span> first, <span class="hljs-type">int</span> second)</span></span>;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">next_value</span><span class="hljs-params">()</span></span>;<br><br><span class="hljs-built_in">consume</span>(<span class="hljs-built_in">next_value</span>(), <span class="hljs-built_in">next_value</span>());<br></code></pre></td></tr></table></figure>
+<p>两个实参都需要求值，但哪个先执行没有由源码顺序规定。C++17
+起，函数实参之间是“不确定顺序”的：不会交错执行，但整体先后仍可能改变。C++17
+之前，规则更宽松，也更容易产生未定义行为。</p>
+<p>如果需要可预测的顺序，应先把结果保存到具名变量：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> first = <span class="hljs-built_in">next_value</span>();<br><span class="hljs-type">int</span> second = <span class="hljs-built_in">next_value</span>();<br><span class="hljs-built_in">consume</span>(first, second);<br></code></pre></td></tr></table></figure>
+<p>初始化列表也有类似风险：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span><br><br><span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">make_values</span><span class="hljs-params">()</span></span>;<br><br>std::vector&lt;<span class="hljs-type">int</span>&gt; values&#123;<br>    <span class="hljs-built_in">next_value</span>(),<br>    <span class="hljs-built_in">next_value</span>()<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>不要因为两个调用写在相邻行，就假设它们一定自上而下执行。不同上下文中的花括号初始化遵循不同规则；在需要顺序的业务逻辑中，显式的中间变量比猜测求值顺序可靠。</p>
+<h2
+id="同一对象上的无顺序副作用可能未定义">同一对象上的无顺序副作用可能未定义</h2>
+<p>优先级和结合律最多告诉你表达式怎样分组。如果两个子表达式对同一个标量对象产生副作用，却没有顺序关系，程序可能直接落入未定义行为。</p>
+<p>下面这个表达式就是典型错误：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">1</span>;<br><span class="hljs-type">int</span> result = value++ + ++value;<br></code></pre></td></tr></table></figure>
+<p>加号两侧都与 <code>value</code> 有关，并且两侧都修改
+<code>value</code>。这两个修改相对于彼此没有规定的先后关系，因此程序行为未定义。它不是“先自增还是后自增”的普通差异，也不是换一个编译器就能安全依赖的实现细节。</p>
+<p>正确做法是把修改拆成有明确顺序的语句：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">1</span>;<br><span class="hljs-type">int</span> old_value = value++;<br><span class="hljs-type">int</span> result = old_value + value;<br></code></pre></td></tr></table></figure>
+<p>这样每一步的值和副作用都清楚，审查代码时也不需要在脑中模拟抽象求值图。</p>
+<p>再看一个循环里的表达式：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;<br><span class="hljs-type">int</span> index = <span class="hljs-number">0</span>;<br><br><span class="hljs-keyword">while</span> (index &lt; <span class="hljs-number">5</span>) &#123;<br>    sum += index++;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p><code>index++</code> 只修改一次
+<code>index</code>，<code>sum +=</code>
+修改的是另一个对象。虽然阅读起来仍然不够直观，但没有把同一对象的多次无顺序修改塞进一个表达式。更稳妥的写法是拆开：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">while</span> (index &lt; <span class="hljs-number">5</span>) &#123;<br>    sum += index;<br>    ++index;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>多条简单语句通常比一条包含多个副作用的表达式更容易验证。</p>
+<h2 id="逗号条件运算和-c17-的移位链">逗号、条件运算和 C++17
+的移位链</h2>
+<p>内置逗号运算符明确规定从左到右求值，整个表达式的结果是最后一个操作数：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> first = <span class="hljs-number">0</span>;<br><span class="hljs-type">int</span> second = <span class="hljs-number">1</span>;<br><br><span class="hljs-type">int</span> value = (first++, ++second, first + second);<br></code></pre></td></tr></table></figure>
+<p>三个子表达式依次执行，所以 <code>first</code> 从 <code>0</code> 变成
+<code>1</code>，<code>second</code> 从 <code>1</code> 变成
+<code>2</code>，最终 <code>value</code> 为 <code>3</code>。</p>
+<p>但重载的 <code>operator,</code>
+不会自动保留内置逗号的所有特殊规则。生产代码里若为了“简洁”重载逗号，读者很难判断副作用顺序；一般不值得这么做。</p>
+<p>输出链也有版本差异。在 C++17 及之后，链式 <code>&lt;&lt;</code>
+的左侧运算对象先于右侧完成：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">trace_number</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span>* label, <span class="hljs-type">int</span> value)</span></span><br><span class="hljs-function"></span>&#123;<br>    std::cout &lt;&lt; label;<br>    <span class="hljs-keyword">return</span> value;<br>&#125;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    std::cout &lt;&lt; <span class="hljs-built_in">trace_number</span>(<span class="hljs-string">&quot;left &quot;</span>, <span class="hljs-number">1</span>)<br>              &lt;&lt; <span class="hljs-built_in">trace_number</span>(<span class="hljs-string">&quot;right &quot;</span>, <span class="hljs-number">2</span>)<br>              &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>在 C++17 及之后，这段代码会稳定地先输出 <code>left</code>，再输出
+<code>right</code>。这来自移位运算符的求值顺序规则，不来自“左结合”四个字。旧标准下则不能把这种链式输出当作顺序工具。</p>
+<p>即便是
+C++17，也不建议在同一个输出链里修改同一对象。用明确的临时变量表达业务顺序，始终比依赖一条复杂表达式的细则更容易维护。</p>
+<h2 id="sizeof-不执行它的表达式"><code>sizeof</code>
+不执行它的表达式</h2>
+<p><code>sizeof</code>
+关心的是类型或对象占用的字节数。用在表达式上时，表达式通常不会被真正求值：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br>    std::<span class="hljs-type">size_t</span> size = <span class="hljs-built_in">sizeof</span>(value++);<br>    <span class="hljs-keyword">return</span> value == <span class="hljs-number">0</span> &amp;&amp; size &gt;= <span class="hljs-built_in">sizeof</span>(<span class="hljs-type">int</span>) ? <span class="hljs-number">0</span> : <span class="hljs-number">1</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段程序中的 <code>value++</code> 不会执行，<code>value</code> 仍然是
+<code>0</code>。因为 <code>sizeof</code>
+只需要知道表达式的类型，不需要读取运行时结果。</p>
+<p>同理，<code>decltype(expression)</code>
+只分析类型，也不会像普通表达式那样产生运行时作用：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;type_traits&gt;</span></span><br><br><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br><br><span class="hljs-built_in">static_assert</span>(std::is_same_v&lt;<span class="hljs-keyword">decltype</span>(value++), <span class="hljs-type">int</span>&gt;);<br></code></pre></td></tr></table></figure>
+<p>不要把“编译期看见的表达式”当成“运行时会执行的表达式”。这也是为什么类型工具可以放在条件编译、模板约束和静态检查中，而不会引入额外副作用。</p>
+<h2 id="写表达式时先问三个问题">写表达式时先问三个问题</h2>
+<p>面对一条复合表达式，可以按下面的顺序检查：</p>
+<ol type="1">
+<li>每个运算符的优先级和结合律是否让表达式按预期分组？</li>
+<li>哪些运算对象有明确规定求值顺序？</li>
+<li>是否在同一个完整表达式中，对同一个对象产生了多个没有顺序保证的副作用？</li>
+</ol>
+<p>如果第三问存在疑点，最实用的修复不是继续背规则，而是拆语句：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> first = <span class="hljs-built_in">calculate_first</span>();<br><span class="hljs-type">int</span> second = <span class="hljs-built_in">calculate_second</span>();<br><span class="hljs-type">int</span> total = first + second;<br></code></pre></td></tr></table></figure>
+<p>这种写法的行为由语句顺序直接表达，优化器仍然可以合法优化，但程序语义不会建立在未规定的求值顺序上。</p>
+<p>最后做一个快速判断：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">valid</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">int</span>* pointer)</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-keyword">return</span> pointer != <span class="hljs-literal">nullptr</span> &amp;&amp; *pointer &gt; <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这里应使用 <code>&amp;&amp;</code>，因为右侧依赖左侧的保护；如果写成
+<code>&amp;</code>，两侧都可能被求值，空指针解引用风险就回来了。</p>
+<p>把三类规则分开以后，很多“看起来一样”的表达式会立刻变得不同：优先级决定结构，求值顺序决定执行，短路决定哪一部分根本不需要执行。真正可靠的代码，不靠编译器恰好按某个方向执行。</p>
 ]]></content>
       <categories>
-        <category>算法</category>
+        <category>C++</category>
       </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>expression</tag>
+        <tag>undefined-behavior</tag>
+      </tags>
   </entry>
   <entry>
-    <title>可编程渲染管线(Scriptable Render Pipeline, SRP)</title>
-    <url>/posts/e35daff.html</url>
-    <content><![CDATA[<p><img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105002824.png?x-oss-process=style/WaterMask" /></p>
-<p>可编程渲染管线处理数据的流程可分为以下3大阶段</p>
-<h1 id="应用阶段">1. 应用阶段</h1>
-<p>这个阶段大概会由CPU处理4件事情。首先会对模型数据进行可见性判断。模型数据由顶点位置、法线方向、顶点颜色、纹理坐标等构成。然后会将模型数据加载到显存以提高读取速度。再为每个图元设置常数寄存器和渲染状态。最后为一个渲染图元列表调用DrawCall指令。</p>
-<p>图元可以是点、线、三角形。</p>
-<h1 id="几何阶段">2. 几何阶段</h1>
-<p>这个阶段由GPU进行处理，会对每一个需要渲染的图元进行逐顶点、逐多边形处理，最根本的任务是将顶点的模型坐标转换到屏幕空间。</p>
-<h2 id="顶点着色器">2.1 顶点着色器</h2>
-<p>顶点着色器的基本任务是将顶点转换到齐次裁剪空间，还可以进行的其他任务有：</p>
+    <title>C++ Primer 第1章：从第一个程序理解输入输出</title>
+    <url>/posts/c01a7f3e.html</url>
+    <content><![CDATA[<p>C++
+程序从哪里开始执行，输入的数据怎样进入变量，结果又怎样显示到终端？这些问题看起来基础，但后面调试输入错误、输出顺序、日志丢失时，最后往往仍要回到这一章。</p>
+<p>下面从一个可以真正运行的例子开始。</p>
+<h2 id="一个最小的-c-程序">一个最小的 C++ 程序</h2>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    std::cout &lt;&lt; <span class="hljs-string">&quot;Hello, C++&quot;</span> &lt;&lt; std::endl;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段程序包含几个不可缺少的部分。</p>
+<p><code>#include &lt;iostream&gt;</code>
+是预处理指令。它在编译前把标准输入输出库的声明引入当前源文件。没有这一行，编译器不知道
+<code>std::cout</code> 和 <code>std::endl</code> 是什么。</p>
+<p><code>int main()</code>
+是程序入口。操作系统启动程序后，会从这里开始执行。标准 C++ 的
+<code>main</code> 返回 <code>int</code>，<code>return 0</code>
+表示程序正常结束，非零返回值通常表示出现了错误。</p>
+<p><code>std::cout</code> 是标准输出流。<code>std::</code> 表示
+<code>cout</code> 位于标准命名空间 <code>std</code>
+中。命名空间用于隔离名字，避免不同库中的同名函数或对象互相冲突。日常小练习常用
+<code>using namespace std;</code>，但在头文件和较大的项目中直接展开整个命名空间，容易引入难以发现的名称冲突。</p>
+<h2 id="输入输出和运算符">输入、输出和运算符</h2>
+<p><code>&lt;&lt;</code>
+是输出运算符。它把右侧的值写到左侧的输出流中：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-string">&quot;answer = &quot;</span> &lt;&lt; <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>表达式从左向右执行。<code>std::cout &lt;&lt; "answer = "</code>
+输出字符串后，返回的仍然是 <code>std::cout</code>，所以可以继续接
+<code>&lt;&lt; 42</code>。这也是输出能够连续书写的原因。</p>
+<p><code>&gt;&gt;</code>
+是输入运算符。它从左侧输入流读取数据，存入右侧对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br>std::cin &gt;&gt; value;<br></code></pre></td></tr></table></figure>
+<p>输入运算符同样可以串联：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;<br><span class="hljs-type">int</span> right = <span class="hljs-number">0</span>;<br>std::cin &gt;&gt; left &gt;&gt; right;<br></code></pre></td></tr></table></figure>
+<p>程序会先把第一个可读取的整数放进 <code>left</code>，再把下一个放进
+<code>right</code>。整数之间用空格、制表符或换行分隔都可以。</p>
+<h2 id="检查输入是否成功">检查输入是否成功</h2>
+<p>用户不一定会按要求输入。读取失败时，<code>std::cin</code>
+会进入失败状态，后续读取通常会继续失败，直到状态被清除。</p>
+<p><code>std::cin</code> 可以放在条件表达式中：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">int</span> right = <span class="hljs-number">0</span>;<br><br>    std::cout &lt;&lt; <span class="hljs-string">&quot;请输入两个整数：&quot;</span>;<br>    <span class="hljs-keyword">if</span> (!(std::cin &gt;&gt; left &gt;&gt; right))<br>    &#123;<br>        std::cerr &lt;&lt; <span class="hljs-string">&quot;输入无效&quot;</span> &lt;&lt; std::endl;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>    &#125;<br><br>    std::cout &lt;&lt; left &lt;&lt; <span class="hljs-string">&quot; + &quot;</span> &lt;&lt; right<br>              &lt;&lt; <span class="hljs-string">&quot; = &quot;</span> &lt;&lt; left + right &lt;&lt; std::endl;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>如果输入 <code>3 5</code>，程序输出 <code>3 + 5 = 8</code>。</p>
+<p>如果输入
+<code>hello</code>，整数读取失败，条件判断成立，程序把错误写到
+<code>std::cerr</code> 并返回非零值。</p>
+<p>真实程序不能假设输入永远正确。检查输入是最基本的错误处理。</p>
+<h2 id="四个标准流">四个标准流</h2>
+<p>标准库提供了四个常用流对象：</p>
 <ul>
-<li>逐顶点着色操作，如逐顶点光照</li>
-<li>纹理计算</li>
-<li>逐顶点蒙皮</li>
-<li>逐顶点程序式动画(procedural animation)</li>
+<li><code>std::cin</code>：标准输入，类型为 <code>istream</code>。</li>
+<li><code>std::cout</code>：标准输出，类型为 <code>ostream</code>。</li>
+<li><code>std::cerr</code>：标准错误，类型为
+<code>ostream</code>，通常不缓冲。</li>
+<li><code>std::clog</code>：标准错误日志，类型为
+<code>ostream</code>，通常会缓冲。</li>
 </ul>
-<p><strong>2.1.1 投影变换</strong></p>
-<p><span
-class="math display">\[Aspect=\frac{近裁剪平面宽度}{近裁剪平面高度}=\frac{远裁剪平面宽度}{远裁剪平面高度}\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011112.png) -->
-<p><strong>透视投影</strong></p>
-<p>在摄像机使用透视投影的时候，为了呈现出近大远小的透视收缩(perspective
-foreshortening)效果，需要对顶点进行透视投影变换。使用透视投影矩阵进行变换后，并没有进行裁剪，只是使得w值有了意义，为后面的裁剪做准备。</p>
-<p><img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001504.png?x-oss-process=style/WaterMask" /></p>
-<p><span class="math inline">\(透视投影近裁剪平面高度=2 \cdot Near \cdot
-tan\frac{FOV}{2}\)</span></p>
-<p><span class="math inline">\(透视投影远裁剪平面高度=2 \cdot Far \cdot
-tan\frac{FOV}{2}\)</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011200.png) -->
-<p>Unity透视投影矩阵(右乘)</p>
-<p><span class="math display">\[\begin{vmatrix}
-  \frac{cot\frac{FOV}{2}}{Aspect} &amp; 0 &amp; 0 &amp; 0 \\
-  0 &amp; cot\frac{FOV}{2} &amp; 0 &amp; 0 \\
-  0 &amp; 0 &amp; -\frac{Far+Near}{Far-Near} &amp; -\frac{2 \cdot Near
-\cdot Far}{Far-Near} \\
-  0 &amp; 0 &amp; -1 &amp; 0
-\end{vmatrix}\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011212.png) -->
-<p>会改变空间手系，从右手系变成了左手系，因为Unity的观察空间是右手系，NDC空间是左手系</p>
-<p>观察空间中的顶点(x,y,z)透视投影到齐次裁剪空间后变为</p>
-<p><span class="math display">\[(x \cdot
-\frac{cot\frac{FOV}{2}}{Aspect}, y \cdot cot\frac{FOV}{2}, -z \cdot
-\frac{Far+Near}{Far-Near}-\frac{2 \cdot Near \cdot Far}{Far-Near},
--z)\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011223.png) -->
-<p>透视投影齐次裁剪空间中坐标的w值为 <span
-class="math inline">\(-Z_{posInViewSpace}\)</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011717.png) -->
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001658.png?x-oss-process=style/WaterMask"
-alt="变换情况" />
-<figcaption aria-hidden="true">变换情况</figcaption>
-</figure>
-<p><strong>正交投影</strong></p>
-<p><span class="math display">\[正交投影远(近)裁剪平面高度=2 \cdot
-Size\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011245.png) -->
-<p>Unity正交投影矩阵(右乘)</p>
-<p><span class="math display">\[\begin{vmatrix}
-    \frac{1}{Aspect \cdot Size} &amp; 0 &amp; 0 &amp; 0 \\
-    0 &amp; \frac{1}{Size} &amp; 0 &amp; 0 \\
-    0 &amp; 0 &amp; -\frac{2}{Far-Near} &amp; -\frac{Far+Near}{Far-Near}
-\\
-    0 &amp; 0 &amp; 0 &amp; 1 \\
-\end{vmatrix}\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011253.png) -->
-<p>会改变空间手系，从右手系变成了左手系，因为Unity的观察空间是右手系，NDC空间是左手系</p>
-<p>观察空间种的顶点(x,y,z)正交投影到齐次裁剪空间后变为 <span
-class="math inline">\((\frac{x}{Aspect \cdot Size}, \frac{y}{Size},
--\frac{2z}{Far-Near}-\frac{Far+Near}{Far-Near}, 1)\)</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011307.png) -->
-<p>正交投影齐次裁剪空间中坐标的w值为1</p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105001921.png) -->
-<h2 id="曲面细分着色器">2.2 曲面细分着色器</h2>
-<p>用于细分图元</p>
-<h2 id="几何着色器">2.3 几何着色器</h2>
+<p><code>cout</code> 用于正常结果，<code>cerr</code> 和
+<code>clog</code>
+用于错误与诊断。它们默认都可能显示在同一个终端里，但用途不同。</p>
+<p>把正常结果和错误信息分开，有一个实际好处：运行时可以把两者分别重定向到不同文件。例如正常运行日志写到
+<code>output.txt</code>，错误信息仍显示在终端。</p>
+<p><code>cerr</code>
+通常不缓冲，所以错误发生时会尽快出现。<code>clog</code>
+使用缓冲，适合普通日志。不要把 <code>cerr</code> 当成第二个
+<code>cout</code>，否则以后排查错误时会缺少一条清晰的分界线。</p>
+<h2 id="缓冲区解决什么问题">缓冲区解决什么问题</h2>
+<p>设备读写通常比内存操作慢。如果每输出一个字符都立即访问终端，代价会很高。流因此会先把数据放进缓冲区，再在合适的时候批量交给输出设备。</p>
+<p>缓冲区会带来一些看似奇怪的现象：</p>
 <ul>
-<li>几何着色器的功能是修改、剔除、创建图元，可以实现以下效果：
-<ul>
-<li>阴影体积拉伸(shadow volume extrusion)</li>
-<li>渲染立方体贴图(cube map)的6个面</li>
-<li>在网格的轮廓边拉伸毛发的鳍(fur in)</li>
-<li>从点数据生成例子四边形</li>
-<li>动态镶嵌</li>
-<li>把线段分形细分(fractal subdivision)以模拟闪电、布料</li>
-<li>将数据传到管线开头重新进入管线
-<ul>
-<li>用例：在顶点着色器内对头发样条的控制点进行物理模拟，在几何着色器内把样条镶嵌成线段，通过流输出将线段传到管线开头重新进入管线进行渲染</li>
-</ul></li>
-</ul></li>
+<li>程序已经执行了输出语句，终端却暂时没有显示。</li>
+<li>程序崩溃后，最后几条普通输出可能丢失。</li>
+<li>错误信息使用 <code>cerr</code> 时，反而比之前的 <code>cout</code>
+先出现。</li>
 </ul>
-<h2 id="裁剪">2.4 裁剪</h2>
-<p>裁剪的作用是将每个三角形在平截头体以外的部分切掉，把在平截头体以外的三角形剔除。</p>
-<p>满足以下条件的顶点才会被保留下来：</p>
-<p><span class="math display">\[-w&lt;=x&lt;=w\]</span> <span
-class="math display">\[-w&lt;=y&lt;=w\]</span> <span
-class="math display">\[-w&lt;=z&lt;=w\]</span></p>
-<!-- ![](https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105011331.png) -->
-<h2 id="齐次除法">2.5 齐次除法</h2>
-<p>所谓的齐次除法就是让x、y、z都除以w，这时就可以得到NDC空间中的坐标</p>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/透视投影的齐次除法.png?x-oss-process=style/WaterMask"
-alt="透视投影的齐次除法" />
-<figcaption aria-hidden="true">透视投影的齐次除法</figcaption>
-</figure>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/正交投影的齐次除法.png?x-oss-process=style/WaterMask"
-alt="正交投影的齐次除法" />
-<figcaption aria-hidden="true">正交投影的齐次除法</figcaption>
-</figure>
-<p>上图右边都是OpenGL的NDC，DirectX的NDC也和上图右边类似，但z范围在[0,1]</p>
-<h2 id="屏幕映射">2.6屏幕映射</h2>
-<p>视口空间：程序运行窗口构成的空间</p>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/屏幕空间：整个显示屏幕构成的空间.png?x-oss-process=style/WaterMask"
-alt="屏幕空间：整个显示屏幕构成的空间" />
-<figcaption
-aria-hidden="true">屏幕空间：整个显示屏幕构成的空间</figcaption>
-</figure>
-<figure>
-<img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/Unity中将NDC坐标转换为屏幕坐标的右乘矩阵.png?x-oss-process=style/WaterMask"
-alt="Unity中将NDC坐标转换为屏幕坐标的右乘矩阵" />
-<figcaption
-aria-hidden="true">Unity中将NDC坐标转换为屏幕坐标的右乘矩阵</figcaption>
-</figure>
-<p>矩阵中的X、Y是视口空间原点的屏幕坐标</p>
-<h1 id="光栅化阶段">3. 光栅化阶段</h1>
-<p>这个阶段由GPU来决定绘制哪些片元以及这些片元的颜色</p>
-<p>片元=片段：三角形被栅格化后，其中的每一个小方块都是一个片元，可以看成是还不确定最终是否可以呈现到屏幕上的像素</p>
-<p><img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221105002226.png?x-oss-process=style/WaterMask" /></p>
-<h2 id="三角形设置">3.1 三角形设置</h2>
-<p>这个阶段的任务是找出三角形边界所覆盖的像素</p>
-<h2 id="三角形遍历">3.2 三角形遍历</h2>
-<p>这个阶段会对每个三角形进行栅格化，即找出每个三角形覆盖的像素区域。区域中的片元中信息（屏幕坐标、深度值、法线坐标、纹理坐标）由3个顶点数据进行插值(必要时会采用透视校正插值)得到</p>
-<h2 id="提前深度测试">3.3 提前深度测试</h2>
-<p>如果用户没有在片元着色器中改变深度或自我丢弃(discard)，显卡会自动开启该功能</p>
-<h2 id="片元着色器">3.4 片元着色器</h2>
-<p>用于执行逐像素着色操作，如纹理采样、多重纹理采样、逐像素光照</p>
-<h2 id="逐片元操作">3.5 逐片元操作</h2>
-<p><strong>3.5.1 模板测试</strong> <figure class="highlight scss"><table><tr><td class="code"><pre><code class="hljs scss">if 开启了模板测试 then<br>    比较参考值(使用读取掩码)和模板缓冲区中的模板值(使用读取掩码)<br>    if not 通过模板测试 then<br>        舍弃该片元<br>    end<br>    根据已设置的渲染状态更新模板缓冲区中的值(使用写入掩码)<br>end<br></code></pre></td></tr></table></figure> <strong>3.5.2
-深度测试</strong> <figure class="highlight ada"><table><tr><td class="code"><pre><code class="hljs ada"><span class="hljs-keyword">if</span> 开启了深度测试 <span class="hljs-keyword">then</span><br>    比较该片元的深度值和深度缓冲区中的深度值<br>    <span class="hljs-keyword">if</span> 通过了深度测试 <span class="hljs-keyword">then</span><br>        <span class="hljs-keyword">if</span> 开启了深度写入 <span class="hljs-keyword">then</span><br>            将深度值写入深度缓冲区<br>        <span class="hljs-keyword">end</span><br>    <span class="hljs-keyword">else</span><br>        舍弃该片元<br>    <span class="hljs-keyword">end</span><br><span class="hljs-keyword">else</span><br>    <span class="hljs-keyword">if</span> 开启了深度写入 <span class="hljs-keyword">then</span><br>        将深度值写入深度缓冲区<br>    <span class="hljs-keyword">end</span><br><span class="hljs-keyword">end</span><br></code></pre></td></tr></table></figure> <strong>3.5.3 混合</strong>
-<figure class="highlight ada"><table><tr><td class="code"><pre><code class="hljs ada"><span class="hljs-keyword">if</span> 开启了混合 <span class="hljs-keyword">then</span><br>    用alpha混合函数(alpha blending <span class="hljs-keyword">function</span>)将该片元的颜色值和颜色缓冲区中的颜色值进行混合<br><span class="hljs-keyword">else</span><br>    直接使用该片元的颜色值<br><span class="hljs-keyword">end</span><br>更新颜色缓冲区中的颜色值<br></code></pre></td></tr></table></figure></p>
+<p>这些现象不说明输出语句没有执行，而是数据还没有从缓冲区送出去。</p>
+<p><code>std::cin</code> 和 <code>std::cout</code>
+默认绑定在一起。程序从 <code>cin</code> 读取前，会先刷新
+<code>cout</code>，所以交互式程序的提示信息通常能及时显示。</p>
+<h2 id="endl-与换行">endl 与换行</h2>
+<p><code>std::endl</code> 不是文件结束符。它做两件事：</p>
+<ol type="1">
+<li>向输出流写入换行符。</li>
+<li>刷新缓冲区。</li>
+</ol>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-string">&quot;done&quot;</span> &lt;&lt; std::endl;<br></code></pre></td></tr></table></figure>
+<p>如果只需要换行，可以写：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-string">&quot;done\n&quot;</span>;<br></code></pre></td></tr></table></figure>
+<p>频繁刷新会带来额外开销。循环中大量输出时，除非确实需要立即看到结果，否则用
+<code>'\n'</code> 通常更合适。</p>
+<h2 id="文件结束符">文件结束符</h2>
+<p>文件结束表示输入源没有更多数据，不是输出格式。</p>
+<p>在交互式终端中：</p>
+<ul>
+<li>Windows 常用 <code>Ctrl+Z</code> 产生文件结束状态。</li>
+<li>Unix、Linux 和 macOS 常用 <code>Ctrl+D</code>。</li>
+</ul>
+<p>读取失败和文件结束都会让输入流进入不可用状态。可以用
+<code>std::cin.eof()</code> 检查是否遇到文件结束，用
+<code>std::cin.fail()</code> 检查读取是否失败。实际代码里，直接判断
+<code>if (std::cin &gt;&gt; value)</code> 往往更简单。</p>
+<h2 id="注释和头文件">注释和头文件</h2>
+<p>注释用于解释代码，不参与程序运行。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// 单行注释</span><br><br><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * 多行注释</span><br><span class="hljs-comment"> */</span><br></code></pre></td></tr></table></figure>
+<p>块注释不能嵌套。被 <code>/*</code> 和最近的 <code>*/</code>
+包围的内容都会被编译器忽略。</p>
+<p>头文件用于共享声明：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;my_header.h&quot;</span></span><br></code></pre></td></tr></table></figure>
+<p>尖括号通常用于标准库或系统头文件，引号通常用于项目自己的头文件。不同编译器会按不同路径查找，但核心区别是查找来源。</p>
+<p>头文件经常被多个源文件包含，因此需要防止重复包含。常见做法是头文件保护符：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> MY_HEADER_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MY_HEADER_H</span><br><br><span class="hljs-comment">// 声明</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
+<p>许多编译器也支持 <code>#pragma once</code>，但 <code>#ifndef</code>
+是更传统、可移植性更稳定的写法。</p>
+<h2 id="命令行重定向">命令行重定向</h2>
+<p>下面的命令常见于 Linux、macOS 和 Windows 的命令行环境：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">program &lt; input.txt &gt; output.txt<br></code></pre></td></tr></table></figure>
+<p><code>&lt;</code> 把标准输入重定向到文件，<code>&gt;</code>
+把标准输出重定向到文件。它们由 shell 处理，不是 C++ 语法。</p>
+<p>程序内部仍然只使用 <code>std::cin</code> 和
+<code>std::cout</code>。它不需要知道数据来自键盘还是文件，这就是流作为抽象接口的作用。</p>
+<p>如果程序使用
+<code>std::cerr</code>，错误信息默认仍然输出到终端。也可以单独重定向标准错误：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">program &lt; input.txt &gt; output.txt 2&gt; error.txt<br></code></pre></td></tr></table></figure>
+<p>其中 <code>2</code> 是标准错误的文件描述符编号。</p>
+<h2 id="一个完整练习">一个完整练习</h2>
+<p>编写程序读取若干整数，输出它们的和。读到文件结束或非法输入时停止。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;<br><br>    <span class="hljs-keyword">while</span> (std::cin &gt;&gt; value)<br>    &#123;<br>        sum += value;<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (std::cin.<span class="hljs-built_in">eof</span>())<br>    &#123;<br>        std::cout &lt;&lt; <span class="hljs-string">&quot;sum = &quot;</span> &lt;&lt; sum &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br>        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>    &#125;<br><br>    std::cerr &lt;&lt; <span class="hljs-string">&quot;input error\n&quot;</span>;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>可以从键盘输入，也可以用：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">./sum &lt; numbers.txt<br></code></pre></td></tr></table></figure>
+<p>把输入换成文件后，程序不需要修改。这正是输入流设计要解决的问题。</p>
 ]]></content>
       <categories>
-        <category>图形渲染</category>
+        <category>C++</category>
+        <category>C++ Primer（第5版）</category>
       </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>教程</tag>
+        <tag>iostream</tag>
+        <tag>缓冲区</tag>
+      </tags>
   </entry>
   <entry>
     <title>算法题--用两个栈实现队列</title>
@@ -4007,21 +4486,390 @@ alt="模拟过程" />
       </categories>
   </entry>
   <entry>
-    <title>算法题--替换空格</title>
-    <url>/posts/25e9ce90.html</url>
-    <content><![CDATA[<p>4 # 要求 时间限制：1秒 空间限制：32768K # 题目描述
-请实现一个函数，将一个字符串中的空格替换成“%20”。例如，当字符串为We Are
-Happy.则经过替换之后的字符串为We%20Are%20Happy. # 解题思路
-拿到题目之后，一般会首先想到从头开始扫描这个字符串，遇到空格就将后面所有的字符都向后移动两格，再插入%20。虽然这个办法可行，但是时间复杂度为O（n^2），每一个字符都会有多次移动</p>
-<p>现在希望每个字符只移动一次。我们要用两个指针P1和P2，P1指向字符串的最后一个字符'\0',P2指向替换了空格后的字符串尾部。每一个空格都会导致字符串增长两个字符</p>
-<p>具体过程如下图所示 ​ <img
-src="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221102021246.png?x-oss-process=style/WaterMask" /></p>
-<h1 id="代码">代码</h1>
-<figure class="highlight axapta"><table><tr><td class="code"><pre><code class="hljs axapta"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span><br>&#123;<br><span class="hljs-keyword">public</span>:<br>  <span class="hljs-keyword">void</span> replaceSpace(<span class="hljs-built_in">char</span> *<span class="hljs-built_in">str</span>,<span class="hljs-built_in">int</span> length)<br>  &#123;<br>    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>==NULL || length&lt;=<span class="hljs-number">0</span>)<br>      <span class="hljs-keyword">return</span>;<br>    <br>    <span class="hljs-built_in">int</span> endIndexOfOriStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-built_in">int</span> endIndexOfNewStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-built_in">int</span> curIndexOfOriStr = <span class="hljs-number">-1</span>;<br>    <span class="hljs-keyword">do</span><br>    &#123;<br>      ++curIndexOfOriStr;<br>      <br>      ++endIndexOfOriStr;<br>      ++endIndexOfNewStr;<br>      <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>[curIndexOfOriStr] == <span class="hljs-string">&#x27; &#x27;</span>)<br>        endIndexOfNewStr += <span class="hljs-number">2</span>;<br>        <br>    &#125;<span class="hljs-keyword">while</span>(<span class="hljs-built_in">str</span>[curIndexOfOriStr] != <span class="hljs-string">&#x27;\0&#x27;</span>);<br>    <br>    <span class="hljs-keyword">if</span>(endIndexOfNewStr&gt;=length)<br>      <span class="hljs-keyword">return</span>;<br>        <br>    <span class="hljs-keyword">while</span>(endIndexOfOriStr &gt;= <span class="hljs-number">0</span> &amp;&amp; endIndexOfOriStr &lt; endIndexOfNewStr)<br>    &#123;<br>      <span class="hljs-keyword">if</span>(<span class="hljs-built_in">str</span>[endIndexOfOriStr]==<span class="hljs-string">&#x27; &#x27;</span>)<br>      &#123;<br>        --endIndexOfOriStr;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;0&#x27;</span>;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;2&#x27;</span>;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr--] = <span class="hljs-string">&#x27;%&#x27;</span>;<br>      &#125;<br>      <span class="hljs-keyword">else</span><br>      &#123;<br>        <span class="hljs-built_in">str</span>[endIndexOfNewStr] = <span class="hljs-built_in">str</span>[endIndexOfOriStr];<br>        --endIndexOfOriStr;<br>        --endIndexOfNewStr;<br>      &#125;<br>    &#125;<br>  &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+    <title>C++初始化与类型推断：几个容易记混的规则</title>
+    <url>/posts/c02a72f1.html</url>
+    <content><![CDATA[<p>这篇不从头介绍变量和类型。默认读者已经能正常写
+C++，重点只看那些编译器不一定报错、但很容易把类型或初始化结果理解错的地方。</p>
+<h2 id="三种括号与默认初始化">三种括号与默认初始化</h2>
+<p>下面三行经常被当成等价写法：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a;<br><span class="hljs-type">int</span> b&#123;&#125;;<br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">c</span><span class="hljs-params">()</span></span>;<br></code></pre></td></tr></table></figure>
+<p>实际含义并不相同。<code>int a;</code>
+在函数体内定义时不保证被初始化，读取它是未定义行为；<code>int b&#123;&#125;;</code>
+会进行值初始化，内置类型得到 0；<code>int c();</code>
+根本不是变量定义，而是声明了一个返回
+<code>int</code>、没有参数的函数。</p>
+<p>这就是 most vexing parse。想定义一个默认初始化的对象，写
+<code>T object;</code> 或 <code>T object&#123;&#125;;</code> 都可以，写成
+<code>T object();</code> 往往不是作者想要的结果。</p>
+<p>全局作用域中的内置类型变量又会零初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> global_value; <span class="hljs-comment">// 0</span><br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> local_value; <span class="hljs-comment">// 不确定值</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p>“默认初始化”不等于“总会得到一个默认值”。对内置类型来说，存储位置和初始化写法都会改变结果。</p>
+<figure>
+<img src="/images/cpp/initialization-type-cover.png"
+alt="变量初始化与 const 状态示意" />
+<figcaption aria-hidden="true">变量初始化与 const 状态示意</figcaption>
+</figure>
+<h2 id="列表初始化并不是统一加花括号">列表初始化并不是统一加花括号</h2>
+<p><code>&#123;&#125;</code> 最直接的价值是禁止有信息损失的窄化转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> count&#123;<span class="hljs-number">3.14</span>&#125;; <span class="hljs-comment">// 编译错误</span><br></code></pre></td></tr></table></figure>
+<p>如果用圆括号或等号，部分窄化转换可能通过编译。对于容器和数组，列表初始化还可以根据元素数量推断大小。</p>
+<p>不过花括号也会参与构造函数重载。一个类型同时拥有
+<code>initializer_list</code> 构造函数和其他构造函数时，<code>&#123;&#125;</code>
+可能优先选中前者。读代码时不能只把花括号当成“更安全的圆括号”。</p>
+<h2 id="auto-会丢掉什么">auto 会丢掉什么</h2>
+<p><code>auto</code>
+根据初始值推断类型，但它不等于把初始值的类型原样抄下来。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">auto</span> copied = reference; <span class="hljs-comment">// int</span><br></code></pre></td></tr></table></figure>
+<p>顶层 <code>const</code>
+和引用都会被丢掉。需要保留引用时要显式写：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span>&amp; alias = reference;<br></code></pre></td></tr></table></figure>
+<p>如果初始值是指针，底层 <code>const</code> 会保留：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> pointer = &amp;value; <span class="hljs-comment">// const int*</span><br></code></pre></td></tr></table></figure>
+<p>所以 <code>auto</code>
+最容易出问题的地方，不是它推断得不对，而是程序员以为它一定保留原始声明。</p>
+<h2 id="decltype-和-decltypevalue">decltype 和 decltype((value))</h2>
+<p><code>decltype</code> 通常保留引用和顶层 <code>const</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">decltype</span>(value) a = <span class="hljs-number">0</span>;     <span class="hljs-comment">// const int</span><br><span class="hljs-keyword">decltype</span>(reference) b = a; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p>括号会改变结果：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">decltype</span>(value) x = <span class="hljs-number">0</span>;   <span class="hljs-comment">// const int</span><br><span class="hljs-keyword">decltype</span>((value)) y = x; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p><code>decltype(value)</code>
+查看变量声明类型；<code>decltype((value))</code>
+查看括号表达式，括号中的变量名是左值表达式，所以得到引用。</p>
+<p>遇到复杂表达式时，不要靠背。写一行
+<code>static_assert</code>，或者让编译器在错误信息里打印实际类型，通常更快。</p>
+<h2 id="类型别名会把-const-放到哪">类型别名会把 const 放到哪</h2>
+<p>直接看下面的代码：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">char</span>* pstring;<br><br><span class="hljs-type">const</span> pstring text = <span class="hljs-literal">nullptr</span>;<br></code></pre></td></tr></table></figure>
+<p><code>pstring</code> 是 <code>char*</code>
+的别名。<code>const pstring</code> 修饰的是整个别名对应的指针类型，所以
+<code>text</code> 是 <code>char* const</code>，不是
+<code>const char*</code>。</p>
+<p>也就是说，指针本身不能改指向，但它指向的内容仍然可以改。类型别名必须作为一个整体理解，不能在不看
+<code>const</code> 位置的情况下机械展开。</p>
+<h2 id="constexpr-不是加强版-const">constexpr 不是加强版 const</h2>
+<p><code>const</code> 表示对象不能在运行期被修改；<code>constexpr</code>
+还要求初始化值能在编译期求值。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = <span class="hljs-number">8</span>;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p>下面这种看似相近的代码就要小心：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> size = n;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p>部分编译器会接受，因为它支持变长数组扩展，但这不是标准 C++
+的常规写法。<code>size</code> 虽然不能再被修改，它的值却依赖运行期变量
+<code>n</code>，不能当成标准意义上的常量表达式。</p>
+<p>“本机能编译”只能说明当前编译器允许某个扩展，不能说明语言本身保证这段代码可移植。</p>
+<h2 id="一个容易踩的组合">一个容易踩的组合</h2>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-keyword">auto</span> copied = value;<br><span class="hljs-keyword">decltype</span>(value) kept = <span class="hljs-number">0</span>;<br></code></pre></td></tr></table></figure>
+<p><code>copied</code> 是 <code>int</code>，<code>kept</code> 是
+<code>const int</code>。同样从 <code>value</code>
+出发，<code>auto</code> 和 <code>decltype</code> 给出的类型不同。</p>
+<p>实际项目里，<code>auto</code>
+适合不关心具体声明、只看初始化结果的场合；需要精确保留类型信息时，<code>decltype</code>
+更可靠。</p>
+<h2 id="最后留三个检查点">最后留三个检查点</h2>
+<ul>
+<li>看到
+<code>T x;</code>、<code>T x&#123;&#125;;</code>、<code>T x();</code>，先确认作者想要的是默认初始化、值初始化还是函数声明。</li>
+<li>看到 <code>auto</code>，检查引用和顶层 <code>const</code>
+是否本来就应该保留。</li>
+<li>看到 <code>constexpr</code>
+或长度依赖运行期变量的数组，确认代码是不是依赖了某个编译器扩展。</li>
+</ul>
 ]]></content>
       <categories>
-        <category>算法</category>
+        <category>C++</category>
       </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>类型系统</tag>
+        <tag>Modern C++</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>C++ Primer 第2章：变量、类型与 const</title>
+    <url>/posts/c02b8e4f.html</url>
+    <content><![CDATA[<p>C++
+的数据不是脱离类型的一串字节。声明一个变量时，程序员同时规定了它的存储大小、解释方式、可执行操作和生命周期。</p>
+<p>这一章内容很多，但大部分问题都围绕变量展开：它可以表示什么值，怎样初始化，在哪里可见，能不能修改，类型能否由编译器推断。</p>
+<h2 id="内置类型">内置类型</h2>
+<p>C++ 的内置算术类型分为整数、字符、布尔和浮点数。</p>
+<p>常见整数类型有
+<code>short</code>、<code>int</code>、<code>long</code>、<code>long long</code>。它们默认是有符号类型，加上
+<code>unsigned</code> 后表示无符号值：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">signed</span> <span class="hljs-type">int</span> a = <span class="hljs-number">-10</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> b = <span class="hljs-number">10</span>;<br></code></pre></td></tr></table></figure>
+<p>标准保证类型尺寸满足：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">short &lt;= int &lt;= long &lt;= long long<br></code></pre></td></tr></table></figure>
+<p>这只表示相对关系，不保证某个类型固定是多少字节。不同平台、编译器和数据模型都可能改变结果。需要知道尺寸时使用
+<code>sizeof</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-built_in">sizeof</span>(<span class="hljs-type">int</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br></code></pre></td></tr></table></figure>
+<p>字符类型包括
+<code>char</code>、<code>wchar_t</code>、<code>char16_t</code> 和
+<code>char32_t</code>。<code>char</code> 始终占一个 C++
+字节，但一个字节不保证只有 8
+位。标准要求一个字节至少能容纳机器基本字符集中的一个字符。</p>
+<p><code>bool</code> 只有 <code>true</code> 和
+<code>false</code>。整数与 <code>bool</code> 之间可以转换，非零值转为
+<code>true</code>，零转为 <code>false</code>；<code>true</code>
+转为整数时通常得到 1，<code>false</code> 得到 0。</p>
+<p>浮点类型包括 <code>float</code>、<code>double</code> 和
+<code>long double</code>。普通浮点字面值默认是 <code>double</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">float</span> f = <span class="hljs-number">3.14f</span>;<br><span class="hljs-type">double</span> d = <span class="hljs-number">3.14</span>;<br><span class="hljs-type">long</span> <span class="hljs-type">double</span> ld = <span class="hljs-number">3.14L</span>;<br></code></pre></td></tr></table></figure>
+<p><code>float</code> 精度较低，<code>double</code>
+通常是日常计算的首选。<code>long double</code>
+能提供更高精度，但不同平台差异较大，计算成本也可能更高。</p>
+<h2 id="有符号无符号和溢出">有符号、无符号和溢出</h2>
+<p>无符号类型只能表示非负值。超出范围时，结果按模 (2^N) 回绕：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> value = <span class="hljs-number">255</span>;<br>value = value + <span class="hljs-number">1</span>; <span class="hljs-comment">// 通常变成 0</span><br></code></pre></td></tr></table></figure>
+<p>有符号整数溢出则是未定义行为，编译器不保证发生什么。下面的代码不能依赖“变成最小值”之类的经验：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = INT_MAX;<br>value = value + <span class="hljs-number">1</span>; <span class="hljs-comment">// 未定义行为</span><br></code></pre></td></tr></table></figure>
+<p>有符号和无符号混合运算时，有符号值可能被转换为无符号值，产生意外结果：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">-1</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> b = <span class="hljs-number">1</span>;<br><br><span class="hljs-keyword">if</span> (a &lt; b)<br>&#123;<br>    <span class="hljs-comment">// 某些情况下这段不会执行，因为 a 被转成了无符号值</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p>不要把有符号和无符号类型随意混用，尤其是循环边界和数组下标。</p>
+<h2 id="字面值">字面值</h2>
+<p>字面值是直接写在代码中的值。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">42</span><br><span class="hljs-number">0x2A</span><br><span class="hljs-number">052</span><br><span class="hljs-number">3.14</span><br><span class="hljs-string">&#x27;a&#x27;</span><br><span class="hljs-string">&quot;hello&quot;</span><br></code></pre></td></tr></table></figure>
+<p>整数前缀决定进制：</p>
+<ul>
+<li><code>0</code> 开头表示八进制。</li>
+<li><code>0x</code> 或 <code>0X</code> 开头表示十六进制。</li>
+<li>没有前缀表示十进制。</li>
+</ul>
+<p>字符字面值用单引号，字符串字面值用双引号。字符串末尾自动带有一个空字符
+<code>'\0'</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-string">&quot;abc&quot;</span> <span class="hljs-comment">// 存储字符为 &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;\0&#x27;</span><br></code></pre></td></tr></table></figure>
+<p>相邻字符串字面值会自动拼接：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-string">&quot; world&quot;</span>;<br></code></pre></td></tr></table></figure>
+<p>输出结果是
+<code>hello world</code>。这是一种编译期拼接，不涉及运行时字符串运算。</p>
+<p>常见转义序列包括：</p>
+<figure class="highlight text"><table><tr><td class="code"><pre><code class="hljs text">\n  换行<br>\t  横向制表<br>\\  反斜线<br>\&quot;  双引号<br>\&#x27;  单引号<br></code></pre></td></tr></table></figure>
+<h2 id="变量和对象">变量和对象</h2>
+<p>对象是一块具有类型的内存区域。变量是给对象起的名字，或者更准确地说，是一个具名对象。</p>
+<p>变量定义通常包含基本类型和声明符：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br><span class="hljs-type">double</span> price = <span class="hljs-number">9.9</span>;<br></code></pre></td></tr></table></figure>
+<p><code>int</code> 是基本类型，<code>value</code>
+是声明符。声明符还可以包含指针、引用、数组等修饰：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-literal">nullptr</span>;<br><span class="hljs-type">int</span>&amp; reference = value;<br></code></pre></td></tr></table></figure>
+<p>同一条语句里定义多个变量时，修饰符只属于对应的声明符：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>, *pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>这里 <code>value</code> 是 <code>int</code>，<code>pointer</code> 是
+<code>int*</code>。</p>
+<h2 id="初始化和赋值">初始化和赋值</h2>
+<p>初始化发生在对象创建时，赋值发生在对象已经存在之后。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>; <span class="hljs-comment">// 初始化</span><br>value = <span class="hljs-number">20</span>;     <span class="hljs-comment">// 赋值</span><br></code></pre></td></tr></table></figure>
+<p>C++ 提供多种初始化形式：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">0</span>;<br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">0</span>)</span></span>;<br><span class="hljs-type">int</span> c&#123;<span class="hljs-number">0</span>&#125;;<br><span class="hljs-type">int</span> d = &#123;<span class="hljs-number">0</span>&#125;;<br></code></pre></td></tr></table></figure>
+<p>推荐的现代写法是花括号初始化。它能阻止可能丢失信息的窄化转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> count&#123;<span class="hljs-number">3.14</span>&#125;; <span class="hljs-comment">// 编译错误</span><br></code></pre></td></tr></table></figure>
+<p>如果使用普通圆括号或等号，部分窄化转换可能通过编译。</p>
+<h3 id="默认初始化">默认初始化</h3>
+<p>变量的初始化规则取决于类型、存储位置和定义方式。</p>
+<p>全局作用域中的内置类型变量会被零初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> global_value; <span class="hljs-comment">// 0</span><br></code></pre></td></tr></table></figure>
+<p>块作用域中的内置类型变量如果未初始化，其值不确定：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> local_value; <span class="hljs-comment">// 未初始化</span><br>    <span class="hljs-comment">// 读取 local_value 是未定义行为</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p>“不确定”不等于随机数。它可能保留之前的内存内容，可能在某些构建下为
+0，也可能因优化而完全不同。读取未初始化值是未定义行为，不能用它来测试程序。</p>
+<p>内置类型变量建议总是显式初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value&#123;&#125;;<br><span class="hljs-type">double</span> price&#123;<span class="hljs-number">0.0</span>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="值初始化">值初始化</h3>
+<p>使用空花括号或空圆括号可以触发值初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value&#123;&#125;;<br><span class="hljs-type">int</span> another = <span class="hljs-built_in">int</span>();<br></code></pre></td></tr></table></figure>
+<p>内置类型的值初始化为 0。类类型通常调用默认构造函数。</p>
+<p>局部静态变量如果没有显式初始化，也会进行零初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">func</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">static</span> <span class="hljs-type">int</span> calls; <span class="hljs-comment">// 初始为 0</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<h3 id="类类型初始化中的常见错误">类类型初始化中的常见错误</h3>
+<p>下面这一行不是定义一个默认初始化的对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-function">People <span class="hljs-title">person</span><span class="hljs-params">()</span></span>;<br></code></pre></td></tr></table></figure>
+<p>它声明了一个返回 <code>People</code> 的函数，这就是常说的 most vexing
+parse。定义一个默认初始化的对象应该写：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">People person;<br></code></pre></td></tr></table></figure>
+<p>或者使用花括号：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">People person&#123;&#125;;<br></code></pre></td></tr></table></figure>
+<p>如果类没有可用的默认构造函数，默认初始化会失败。类成员没有默认初始化保证时，也可能留下无效状态。</p>
+<h2 id="声明和定义">声明和定义</h2>
+<p>声明告诉编译器名字和类型存在，定义还会申请存储空间或给出实现。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> global_count; <span class="hljs-comment">// 声明</span><br><span class="hljs-type">int</span> global_count = <span class="hljs-number">0</span>;    <span class="hljs-comment">// 定义</span><br></code></pre></td></tr></table></figure>
+<p>一个变量可以被多次声明，但通常只能定义一次。</p>
+<p><code>extern</code> 用于声明其他源文件中的变量。如果
+<code>extern</code> 后直接提供初始值，它仍然会成为定义：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> count = <span class="hljs-number">0</span>; <span class="hljs-comment">// 定义，不只是声明</span><br></code></pre></td></tr></table></figure>
+<p>头文件通常放声明：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// config.h</span><br><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> global_count;<br></code></pre></td></tr></table></figure>
+<p>源文件放定义：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// config.cpp</span><br><span class="hljs-type">int</span> global_count = <span class="hljs-number">0</span>;<br></code></pre></td></tr></table></figure>
+<p>这就是分离式编译的基础。编译每个源文件时，编译器只需要知道名字和类型；链接器再负责把声明和定义对应起来。</p>
+<h2 id="标识符和作用域">标识符和作用域</h2>
+<p>标识符由字母、数字和下划线组成，不能以数字开头，区分大小写。</p>
+<p>C++ 还保留了一些标识符形式：</p>
+<ul>
+<li>包含双下划线的名字保留给实现使用。</li>
+<li>以下划线加大写字母开头的名字保留给实现使用。</li>
+<li>在全局命名空间中，以下划线开头的名字也可能保留。</li>
+</ul>
+<p>自己写代码时，避免这些命名可以省掉很多平台相关问题。</p>
+<p>作用域决定名字在哪些位置可见。常见作用域有：</p>
+<ul>
+<li>全局作用域</li>
+<li>命名空间作用域</li>
+<li>类作用域</li>
+<li>块作用域</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">1</span>;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">2</span>;<br>    std::cout &lt;&lt; value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>; <span class="hljs-comment">// 2</span><br>    std::cout &lt;&lt; ::value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>; <span class="hljs-comment">// 1</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p><code>::value</code> 明确访问全局作用域中的
+<code>value</code>。内层作用域中的同名变量会遮蔽外层变量。</p>
+<h2 id="引用">引用</h2>
+<p>引用是已有对象的别名：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>&amp; reference = value;<br></code></pre></td></tr></table></figure>
+<p>引用定义时必须初始化，绑定后不能改为引用另一个对象。对引用赋值，实际修改的是被引用对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">reference = <span class="hljs-number">20</span>; <span class="hljs-comment">// value 变成 20</span><br></code></pre></td></tr></table></figure>
+<p>普通非常量引用必须绑定到同类型对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>&amp; ref = value;<br><br><span class="hljs-comment">// int&amp; bad = 42; // 错误</span><br></code></pre></td></tr></table></figure>
+<p>常量引用可以绑定到临时量：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; ref = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>编译器会创建临时对象，常量引用延长它的生命周期，但禁止通过引用修改它。</p>
+<h2 id="指针">指针</h2>
+<p>指针保存对象地址：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>* pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p><code>&amp;</code> 是取地址运算符，<code>*</code>
+是解引用运算符：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">*pointer = <span class="hljs-number">20</span>; <span class="hljs-comment">// 修改 value</span><br></code></pre></td></tr></table></figure>
+<p>空指针不指向任何对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-literal">nullptr</span>;<br></code></pre></td></tr></table></figure>
+<p><code>nullptr</code> 是 C++11 引入的空指针字面值。<code>NULL</code>
+通常是预处理宏，可能被定义为 0。新代码应优先使用
+<code>nullptr</code>。</p>
+<p>不要给指针赋普通整数：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-number">0</span>; <span class="hljs-comment">// 特殊例外，但推荐写 nullptr</span><br><span class="hljs-comment">// int* bad = 42; // 错误</span><br></code></pre></td></tr></table></figure>
+<p>解引用空指针或未初始化指针是未定义行为。使用指针前要确保它指向有效对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">if</span> (pointer != <span class="hljs-literal">nullptr</span>)<br>&#123;<br>    *pointer = <span class="hljs-number">20</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="const-和指针">const 和指针</h2>
+<p><code>const</code> 表示对象不能通过当前名字被修改。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>定义 <code>const</code> 变量时必须初始化，因为之后不能赋值。</p>
+<h3 id="指向常量的指针">指向常量的指针</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>* pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>不能通过 <code>pointer</code> 修改 <code>value</code>，但
+<code>pointer</code> 自己可以改指向其他对象：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> another = <span class="hljs-number">10</span>;<br>pointer = &amp;another;<br></code></pre></td></tr></table></figure>
+<p>这种 <code>const</code> 位于解引用之后仍然生效，称为底层
+<code>const</code>。</p>
+<h3 id="常量指针">常量指针</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">int</span>* <span class="hljs-type">const</span> pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>指针本身不能改指向，但仍然可以通过它修改 <code>value</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">*pointer = <span class="hljs-number">20</span>;<br></code></pre></td></tr></table></figure>
+<p>这种约束指针本身的 <code>const</code> 称为顶层
+<code>const</code>。</p>
+<p>两者也可以组合：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span>* <span class="hljs-type">const</span> pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>此时既不能改指向，也不能通过指针修改对象。</p>
+<h3 id="类型别名和-const">类型别名和 const</h3>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">char</span>* pstring;<br><br><span class="hljs-type">const</span> pstring text = <span class="hljs-literal">nullptr</span>;<br></code></pre></td></tr></table></figure>
+<p><code>pstring</code> 是 <code>char*</code>
+的同义词。<code>const pstring</code> 表示“常量指针”，类型是
+<code>char* const</code>，不是 <code>const char*</code>。</p>
+<p>阅读类型别名时，要把别名当成一个整体，不能在不考虑 const
+位置的情况下直接展开。</p>
+<h2 id="const-引用">const 引用</h2>
+<p>常量引用可以绑定：</p>
+<ul>
+<li>常量对象</li>
+<li>普通对象</li>
+<li>临时对象</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r1 = value;<br><br><span class="hljs-type">int</span> other = <span class="hljs-number">10</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r2 = other;<br><br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r3 = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>下面的绑定会发生类型转换：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">double</span> price = <span class="hljs-number">9.9</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; rounded = price;<br></code></pre></td></tr></table></figure>
+<p>编译器会把 <code>price</code> 转成临时
+<code>int</code>，<code>rounded</code> 绑定到这个临时值，而不是
+<code>price</code>
+本身。普通引用不能这样绑定，因为它会允许通过引用修改一个临时对象，语义上不成立。</p>
+<h2 id="constexpr-和常量表达式">constexpr 和常量表达式</h2>
+<p>常量表达式是在编译期就能求出结果的表达式。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = <span class="hljs-number">8</span>;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p><code>constexpr</code> 要求初始化值必须在编译期可计算，同时变量本身是
+<code>const</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = n; <span class="hljs-comment">// 错误，n 不是常量表达式</span><br></code></pre></td></tr></table></figure>
+<p><code>const</code> 只表示运行期不能修改，不保证编译期可求值：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> size = n;<br></code></pre></td></tr></table></figure>
+<p><code>size</code> 不能被修改，但它的值依赖运行期变量
+<code>n</code>。</p>
+<p>下面这种代码在部分编译器上能通过：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> size = n;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p>它使用的是变长数组扩展，不是标准 C++。写可移植代码时，应使用
+<code>constexpr</code> 或标准库容器。</p>
+<h2 id="类型别名">类型别名</h2>
+<p>传统写法使用 <code>typedef</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span> wages;<br><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span>* wages_ptr;<br></code></pre></td></tr></table></figure>
+<p>现代写法使用 <code>using</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">using</span> wages = <span class="hljs-type">double</span>;<br><span class="hljs-keyword">using</span> wages_ptr = <span class="hljs-type">double</span>*;<br></code></pre></td></tr></table></figure>
+<p><code>using</code> 通常更容易阅读，也支持模板别名。</p>
+<p>类型别名不会创建新类型，只是给已有类型增加一个名字。</p>
+<h2 id="auto">auto</h2>
+<p><code>auto</code> 根据初始化表达式推断变量类型：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> count = <span class="hljs-number">10</span>;       <span class="hljs-comment">// int</span><br><span class="hljs-keyword">auto</span> price = <span class="hljs-number">9.9</span>;      <span class="hljs-comment">// double</span><br></code></pre></td></tr></table></figure>
+<p>使用 <code>auto</code> 的变量必须有初始值，否则无法推断。</p>
+<p><code>auto</code> 通常会去掉顶层 <code>const</code> 和引用：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">auto</span> a = reference; <span class="hljs-comment">// int</span><br></code></pre></td></tr></table></figure>
+<p>需要引用时要显式写：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span>&amp; b = reference; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p>如果初始化表达式是指针，底层 <code>const</code> 会保留：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-keyword">auto</span> pointer = &amp;value; <span class="hljs-comment">// const int*</span><br></code></pre></td></tr></table></figure>
+<p>同一条 <code>auto</code> 语句定义多个变量时，基本类型必须一致：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> a = <span class="hljs-number">0</span>, *p = &amp;a; <span class="hljs-comment">// int 和 int*</span><br><span class="hljs-comment">// auto b = 0, c = 3.14; // 错误</span><br></code></pre></td></tr></table></figure>
+<h2 id="decltype">decltype</h2>
+<p><code>decltype(expression)</code>
+推断表达式的类型，但不会真正求值：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-keyword">decltype</span>(value) a = <span class="hljs-number">0</span>; <span class="hljs-comment">// int</span><br></code></pre></td></tr></table></figure>
+<p><code>decltype</code> 会保留引用和顶层 <code>const</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">decltype</span>(value) a = <span class="hljs-number">0</span>;     <span class="hljs-comment">// const int</span><br><span class="hljs-keyword">decltype</span>(reference) b = a; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p>括号会改变表达式的值类别：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">decltype</span>(value) x = <span class="hljs-number">0</span>;   <span class="hljs-comment">// int</span><br><span class="hljs-keyword">decltype</span>((value)) y = x; <span class="hljs-comment">// int&amp;</span><br></code></pre></td></tr></table></figure>
+<p><code>decltype(value)</code>
+查询变量声明类型。<code>decltype((value))</code>
+查询括号表达式，变量名加括号后是左值表达式，因此得到引用。</p>
+<h2 id="自定义结构体">自定义结构体</h2>
+<p><code>struct</code> 用于定义自己的数据类型：</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Sales_data</span><br>&#123;<br>    std::string book_no;<br>    <span class="hljs-type">unsigned</span> units_sold = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">double</span> revenue = <span class="hljs-number">0.0</span>;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>定义后面的分号不能省略。</p>
+<p>结构体成员可以有类内初始值。没有类内初始值的成员，在默认初始化时可能保持未初始化状态，取决于成员类型和构造过程。</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><code class="hljs cpp">Sales_data item;<br>item.book_no = <span class="hljs-string">&quot;C++ Primer&quot;</span>;<br>item.units_sold = <span class="hljs-number">1</span>;<br>item.revenue = <span class="hljs-number">99.0</span>;<br></code></pre></td></tr></table></figure>
+<p>类定义通常放在头文件中，因为每个使用该类型的源文件都需要看到同样的成员布局和声明。</p>
+<p>修改头文件后，依赖它的源文件通常需要重新编译。构建系统会根据时间戳和依赖关系决定哪些文件需要更新。</p>
+<h2 id="常见错误">常见错误</h2>
+<ol type="1">
+<li>读取未初始化的局部变量。</li>
+<li>混淆 <code>const int*</code> 和 <code>int* const</code>。</li>
+<li>用 <code>NULL</code> 后忘记它是整数宏，而不是真正的空指针类型。</li>
+<li>解引用空指针。</li>
+<li>依赖编译器扩展的变长数组。</li>
+<li>以为 <code>auto</code> 总能保留引用和 <code>const</code>。</li>
+<li>混淆 <code>decltype(value)</code> 和
+<code>decltype((value))</code>。</li>
+<li>在头文件中定义普通非内联变量，导致重复定义。</li>
+</ol>
+<h2 id="练习">练习</h2>
+<ol type="1">
+<li>写一个程序，输出
+<code>int</code>、<code>long</code>、<code>double</code>、指针和
+<code>bool</code> 的 <code>sizeof</code> 结果。</li>
+<li>比较全局变量、局部变量、局部静态变量和值初始化变量的初始值。</li>
+<li>编写函数，分别测试普通引用、常量引用、指向常量的指针和常量指针能否通过编译。</li>
+<li>用 <code>auto</code> 和 <code>decltype</code>
+声明相同初始值的变量，打印 <code>typeid(...).name()</code>
+观察编译器结果。</li>
+<li>定义一个 <code>Book</code>
+结构体，包含书名、作者、价格和出版年份，并编写函数打印它的信息。</li>
+</ol>
+]]></content>
+      <categories>
+        <category>C++</category>
+        <category>C++ Primer（第5版）</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>类型系统</tag>
+        <tag>教程</tag>
+        <tag>const</tag>
+      </tags>
   </entry>
   <entry>
     <title>算法题--重建二叉树</title>

@@ -1,0 +1,1088 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Rouder">
+  <meta name="keywords" content="GameDev">
+  
+    <meta name="description" content="系统讲清内置类型、初始化、声明与定义、引用、指针、const、auto、decltype 和自定义结构体。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="C++ Primer 第2章：变量、类型与 const">
+<meta property="og:url" content="https://roudersky.com/posts/c02b8e4f.html">
+<meta property="og:site_name" content="RouderSky">
+<meta property="og:description" content="系统讲清内置类型、初始化、声明与定义、引用、指针、const、auto、decltype 和自定义结构体。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-18T09:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-19T02:48:55.908Z">
+<meta property="article:author" content="Rouder">
+<meta property="article:tag" content="C++">
+<meta property="article:tag" content="类型系统">
+<meta property="article:tag" content="教程">
+<meta property="article:tag" content="const">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>C++ Primer 第2章：变量、类型与 const - RouderSky</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/mac3.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"roudersky.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"WSbioSFpYCK9t2Hwn7pJixX7-gzGzoHsz","app_key":"OY2z1FU6BunzlaSUlcwRQxvZ","server_url":"https://wsbiosfp.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Rouder</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/20221023204641.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="C++ Primer 第2章：变量、类型与 const"></span>
+          
+        </div>
+
+        <!-- 随机英文句子 -->
+        <p><a id="rainbow" href=''>🌈 获取中...</a></p>
+
+        
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-18 17:00" pubdate>
+          2026年11月18日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          56 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- 随机英文句子 -->
+<script>
+  fetch('https://api.eatrice.top')
+    .then(response => response.json())
+    .then(data => {
+      var rainbow = document.getElementById('rainbow');
+      rainbow.innerHTML = data.Content;
+      rainbow.href = "https://rainbow.eatrice.top/?ID=" + data.ID;
+    })
+    .catch(console.error)
+</script>
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">C++ Primer 第2章：变量、类型与 const</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2026年11月19日 上午
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body" id="container">
+                
+                <p>C++
+的数据不是脱离类型的一串字节。声明一个变量时，程序员同时规定了它的存储大小、解释方式、可执行操作和生命周期。</p>
+<p>这一章内容很多，但大部分问题都围绕变量展开：它可以表示什么值，怎样初始化，在哪里可见，能不能修改，类型能否由编译器推断。</p>
+<h2 id="内置类型">内置类型</h2>
+<p>C++ 的内置算术类型分为整数、字符、布尔和浮点数。</p>
+<p>常见整数类型有
+<code>short</code>、<code>int</code>、<code>long</code>、<code>long long</code>。它们默认是有符号类型，加上
+<code>unsigned</code> 后表示无符号值：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">signed</span> <span class="hljs-type">int</span> a = <span class="hljs-number">-10</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> b = <span class="hljs-number">10</span>;<br></code></pre></td></tr></table></figure>
+<p>标准保证类型尺寸满足：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">short &lt;= int &lt;= long &lt;= long long<br></code></pre></td></tr></table></figure>
+<p>这只表示相对关系，不保证某个类型固定是多少字节。不同平台、编译器和数据模型都可能改变结果。需要知道尺寸时使用
+<code>sizeof</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-built_in">sizeof</span>(<span class="hljs-type">int</span>) &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>;<br></code></pre></td></tr></table></figure>
+<p>字符类型包括
+<code>char</code>、<code>wchar_t</code>、<code>char16_t</code> 和
+<code>char32_t</code>。<code>char</code> 始终占一个 C++
+字节，但一个字节不保证只有 8
+位。标准要求一个字节至少能容纳机器基本字符集中的一个字符。</p>
+<p><code>bool</code> 只有 <code>true</code> 和
+<code>false</code>。整数与 <code>bool</code> 之间可以转换，非零值转为
+<code>true</code>，零转为 <code>false</code>；<code>true</code>
+转为整数时通常得到 1，<code>false</code> 得到 0。</p>
+<p>浮点类型包括 <code>float</code>、<code>double</code> 和
+<code>long double</code>。普通浮点字面值默认是 <code>double</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">float</span> f = <span class="hljs-number">3.14f</span>;<br><span class="hljs-type">double</span> d = <span class="hljs-number">3.14</span>;<br><span class="hljs-type">long</span> <span class="hljs-type">double</span> ld = <span class="hljs-number">3.14L</span>;<br></code></pre></td></tr></table></figure>
+<p><code>float</code> 精度较低，<code>double</code>
+通常是日常计算的首选。<code>long double</code>
+能提供更高精度，但不同平台差异较大，计算成本也可能更高。</p>
+<h2 id="有符号无符号和溢出">有符号、无符号和溢出</h2>
+<p>无符号类型只能表示非负值。超出范围时，结果按模 (2^N) 回绕：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> value = <span class="hljs-number">255</span>;<br>value = value + <span class="hljs-number">1</span>; <span class="hljs-comment">// 通常变成 0</span><br></code></pre></td></tr></table></figure>
+<p>有符号整数溢出则是未定义行为，编译器不保证发生什么。下面的代码不能依赖“变成最小值”之类的经验：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = INT_MAX;<br>value = value + <span class="hljs-number">1</span>; <span class="hljs-comment">// 未定义行为</span><br></code></pre></td></tr></table></figure>
+<p>有符号和无符号混合运算时，有符号值可能被转换为无符号值，产生意外结果：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">-1</span>;<br><span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> b = <span class="hljs-number">1</span>;<br><br><span class="hljs-keyword">if</span> (a &lt; b)<br>&#123;<br>    <span class="hljs-comment">// 某些情况下这段不会执行，因为 a 被转成了无符号值</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p>不要把有符号和无符号类型随意混用，尤其是循环边界和数组下标。</p>
+<h2 id="字面值">字面值</h2>
+<p>字面值是直接写在代码中的值。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-number">42</span><br><span class="hljs-number">0x2A</span><br><span class="hljs-number">052</span><br><span class="hljs-number">3.14</span><br><span class="hljs-string">&#x27;a&#x27;</span><br><span class="hljs-string">&quot;hello&quot;</span><br></code></pre></td></tr></table></figure>
+<p>整数前缀决定进制：</p>
+<ul>
+<li><code>0</code> 开头表示八进制。</li>
+<li><code>0x</code> 或 <code>0X</code> 开头表示十六进制。</li>
+<li>没有前缀表示十进制。</li>
+</ul>
+<p>字符字面值用单引号，字符串字面值用双引号。字符串末尾自动带有一个空字符
+<code>'\0'</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-string">&quot;abc&quot;</span> <span class="hljs-comment">// 存储字符为 &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;\0&#x27;</span><br></code></pre></td></tr></table></figure>
+<p>相邻字符串字面值会自动拼接：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">std::cout &lt;&lt; <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-string">&quot; world&quot;</span>;<br></code></pre></td></tr></table></figure>
+<p>输出结果是
+<code>hello world</code>。这是一种编译期拼接，不涉及运行时字符串运算。</p>
+<p>常见转义序列包括：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">\n  换行<br>\t  横向制表<br>\\  反斜线<br>\&quot;  双引号<br>\&#x27;  单引号<br></code></pre></td></tr></table></figure>
+<h2 id="变量和对象">变量和对象</h2>
+<p>对象是一块具有类型的内存区域。变量是给对象起的名字，或者更准确地说，是一个具名对象。</p>
+<p>变量定义通常包含基本类型和声明符：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;<br><span class="hljs-type">double</span> price = <span class="hljs-number">9.9</span>;<br></code></pre></td></tr></table></figure>
+<p><code>int</code> 是基本类型，<code>value</code>
+是声明符。声明符还可以包含指针、引用、数组等修饰：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-literal">nullptr</span>;<br><span class="hljs-type">int</span>&amp; reference = value;<br></code></pre></td></tr></table></figure>
+<p>同一条语句里定义多个变量时，修饰符只属于对应的声明符：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">0</span>, *pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>这里 <code>value</code> 是 <code>int</code>，<code>pointer</code> 是
+<code>int*</code>。</p>
+<h2 id="初始化和赋值">初始化和赋值</h2>
+<p>初始化发生在对象创建时，赋值发生在对象已经存在之后。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>; <span class="hljs-comment">// 初始化</span><br>value = <span class="hljs-number">20</span>;     <span class="hljs-comment">// 赋值</span><br></code></pre></td></tr></table></figure>
+<p>C++ 提供多种初始化形式：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> a = <span class="hljs-number">0</span>;<br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">0</span>)</span></span>;<br><span class="hljs-type">int</span> c&#123;<span class="hljs-number">0</span>&#125;;<br><span class="hljs-type">int</span> d = &#123;<span class="hljs-number">0</span>&#125;;<br></code></pre></td></tr></table></figure>
+<p>推荐的现代写法是花括号初始化。它能阻止可能丢失信息的窄化转换：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> count&#123;<span class="hljs-number">3.14</span>&#125;; <span class="hljs-comment">// 编译错误</span><br></code></pre></td></tr></table></figure>
+<p>如果使用普通圆括号或等号，部分窄化转换可能通过编译。</p>
+<h3 id="默认初始化">默认初始化</h3>
+<p>变量的初始化规则取决于类型、存储位置和定义方式。</p>
+<p>全局作用域中的内置类型变量会被零初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> global_value; <span class="hljs-comment">// 0</span><br></code></pre></td></tr></table></figure>
+<p>块作用域中的内置类型变量如果未初始化，其值不确定：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> local_value; <span class="hljs-comment">// 未初始化</span><br>    <span class="hljs-comment">// 读取 local_value 是未定义行为</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p>“不确定”不等于随机数。它可能保留之前的内存内容，可能在某些构建下为
+0，也可能因优化而完全不同。读取未初始化值是未定义行为，不能用它来测试程序。</p>
+<p>内置类型变量建议总是显式初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value&#123;&#125;;<br><span class="hljs-type">double</span> price&#123;<span class="hljs-number">0.0</span>&#125;;<br></code></pre></td></tr></table></figure>
+<h3 id="值初始化">值初始化</h3>
+<p>使用空花括号或空圆括号可以触发值初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value&#123;&#125;;<br><span class="hljs-type">int</span> another = <span class="hljs-built_in">int</span>();<br></code></pre></td></tr></table></figure>
+<p>内置类型的值初始化为 0。类类型通常调用默认构造函数。</p>
+<p>局部静态变量如果没有显式初始化，也会进行零初始化：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">func</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">static</span> <span class="hljs-type">int</span> calls; <span class="hljs-comment">// 初始为 0</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<h3 id="类类型初始化中的常见错误">类类型初始化中的常见错误</h3>
+<p>下面这一行不是定义一个默认初始化的对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function">People <span class="hljs-title">person</span><span class="hljs-params">()</span></span>;<br></code></pre></td></tr></table></figure>
+<p>它声明了一个返回 <code>People</code> 的函数，这就是常说的 most vexing
+parse。定义一个默认初始化的对象应该写：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">People person;<br></code></pre></td></tr></table></figure>
+<p>或者使用花括号：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">People person&#123;&#125;;<br></code></pre></td></tr></table></figure>
+<p>如果类没有可用的默认构造函数，默认初始化会失败。类成员没有默认初始化保证时，也可能留下无效状态。</p>
+<h2 id="声明和定义">声明和定义</h2>
+<p>声明告诉编译器名字和类型存在，定义还会申请存储空间或给出实现。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> global_count; <span class="hljs-comment">// 声明</span><br><span class="hljs-type">int</span> global_count = <span class="hljs-number">0</span>;    <span class="hljs-comment">// 定义</span><br></code></pre></td></tr></table></figure>
+<p>一个变量可以被多次声明，但通常只能定义一次。</p>
+<p><code>extern</code> 用于声明其他源文件中的变量。如果
+<code>extern</code> 后直接提供初始值，它仍然会成为定义：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> count = <span class="hljs-number">0</span>; <span class="hljs-comment">// 定义，不只是声明</span><br></code></pre></td></tr></table></figure>
+<p>头文件通常放声明：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// config.h</span><br><span class="hljs-keyword">extern</span> <span class="hljs-type">int</span> global_count;<br></code></pre></td></tr></table></figure>
+<p>源文件放定义：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">// config.cpp</span><br><span class="hljs-type">int</span> global_count = <span class="hljs-number">0</span>;<br></code></pre></td></tr></table></figure>
+<p>这就是分离式编译的基础。编译每个源文件时，编译器只需要知道名字和类型；链接器再负责把声明和定义对应起来。</p>
+<h2 id="标识符和作用域">标识符和作用域</h2>
+<p>标识符由字母、数字和下划线组成，不能以数字开头，区分大小写。</p>
+<p>C++ 还保留了一些标识符形式：</p>
+<ul>
+<li>包含双下划线的名字保留给实现使用。</li>
+<li>以下划线加大写字母开头的名字保留给实现使用。</li>
+<li>在全局命名空间中，以下划线开头的名字也可能保留。</li>
+</ul>
+<p>自己写代码时，避免这些命名可以省掉很多平台相关问题。</p>
+<p>作用域决定名字在哪些位置可见。常见作用域有：</p>
+<ul>
+<li>全局作用域</li>
+<li>命名空间作用域</li>
+<li>类作用域</li>
+<li>块作用域</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">1</span>;<br><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span><br><span class="hljs-function"></span>&#123;<br>    <span class="hljs-type">int</span> value = <span class="hljs-number">2</span>;<br>    std::cout &lt;&lt; value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>; <span class="hljs-comment">// 2</span><br>    std::cout &lt;&lt; ::value &lt;&lt; <span class="hljs-string">&#x27;\n&#x27;</span>; <span class="hljs-comment">// 1</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<p><code>::value</code> 明确访问全局作用域中的
+<code>value</code>。内层作用域中的同名变量会遮蔽外层变量。</p>
+<h2 id="引用">引用</h2>
+<p>引用是已有对象的别名：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>&amp; reference = value;<br></code></pre></td></tr></table></figure>
+<p>引用定义时必须初始化，绑定后不能改为引用另一个对象。对引用赋值，实际修改的是被引用对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">reference = <span class="hljs-number">20</span>; <span class="hljs-comment">// value 变成 20</span><br></code></pre></td></tr></table></figure>
+<p>普通非常量引用必须绑定到同类型对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>&amp; ref = value;<br><br><span class="hljs-comment">// int&amp; bad = 42; // 错误</span><br></code></pre></td></tr></table></figure>
+<p>常量引用可以绑定到临时量：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; ref = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>编译器会创建临时对象，常量引用延长它的生命周期，但禁止通过引用修改它。</p>
+<h2 id="指针">指针</h2>
+<p>指针保存对象地址：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">10</span>;<br><span class="hljs-type">int</span>* pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p><code>&amp;</code> 是取地址运算符，<code>*</code>
+是解引用运算符：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">*pointer = <span class="hljs-number">20</span>; <span class="hljs-comment">// 修改 value</span><br></code></pre></td></tr></table></figure>
+<p>空指针不指向任何对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-literal">nullptr</span>;<br></code></pre></td></tr></table></figure>
+<p><code>nullptr</code> 是 C++11 引入的空指针字面值。<code>NULL</code>
+通常是预处理宏，可能被定义为 0。新代码应优先使用
+<code>nullptr</code>。</p>
+<p>不要给指针赋普通整数：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span>* pointer = <span class="hljs-number">0</span>; <span class="hljs-comment">// 特殊例外，但推荐写 nullptr</span><br><span class="hljs-comment">// int* bad = 42; // 错误</span><br></code></pre></td></tr></table></figure>
+<p>解引用空指针或未初始化指针是未定义行为。使用指针前要确保它指向有效对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">if</span> (pointer != <span class="hljs-literal">nullptr</span>)<br>&#123;<br>    *pointer = <span class="hljs-number">20</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="const-和指针">const 和指针</h2>
+<p><code>const</code> 表示对象不能通过当前名字被修改。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>定义 <code>const</code> 变量时必须初始化，因为之后不能赋值。</p>
+<h3 id="指向常量的指针">指向常量的指针</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>* pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>不能通过 <code>pointer</code> 修改 <code>value</code>，但
+<code>pointer</code> 自己可以改指向其他对象：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> another = <span class="hljs-number">10</span>;<br>pointer = &amp;another;<br></code></pre></td></tr></table></figure>
+<p>这种 <code>const</code> 位于解引用之后仍然生效，称为底层
+<code>const</code>。</p>
+<h3 id="常量指针">常量指针</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">int</span>* <span class="hljs-type">const</span> pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>指针本身不能改指向，但仍然可以通过它修改 <code>value</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp">*pointer = <span class="hljs-number">20</span>;<br></code></pre></td></tr></table></figure>
+<p>这种约束指针本身的 <code>const</code> 称为顶层
+<code>const</code>。</p>
+<p>两者也可以组合：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span>* <span class="hljs-type">const</span> pointer = &amp;value;<br></code></pre></td></tr></table></figure>
+<p>此时既不能改指向，也不能通过指针修改对象。</p>
+<h3 id="类型别名和-const">类型别名和 const</h3>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">char</span>* pstring;<br><br><span class="hljs-type">const</span> pstring text = <span class="hljs-literal">nullptr</span>;<br></code></pre></td></tr></table></figure>
+<p><code>pstring</code> 是 <code>char*</code>
+的同义词。<code>const pstring</code> 表示“常量指针”，类型是
+<code>char* const</code>，不是 <code>const char*</code>。</p>
+<p>阅读类型别名时，要把别名当成一个整体，不能在不考虑 const
+位置的情况下直接展开。</p>
+<h2 id="const-引用">const 引用</h2>
+<p>常量引用可以绑定：</p>
+<ul>
+<li>常量对象</li>
+<li>普通对象</li>
+<li>临时对象</li>
+</ul>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r1 = value;<br><br><span class="hljs-type">int</span> other = <span class="hljs-number">10</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r2 = other;<br><br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; r3 = <span class="hljs-number">42</span>;<br></code></pre></td></tr></table></figure>
+<p>下面的绑定会发生类型转换：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">double</span> price = <span class="hljs-number">9.9</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; rounded = price;<br></code></pre></td></tr></table></figure>
+<p>编译器会把 <code>price</code> 转成临时
+<code>int</code>，<code>rounded</code> 绑定到这个临时值，而不是
+<code>price</code>
+本身。普通引用不能这样绑定，因为它会允许通过引用修改一个临时对象，语义上不成立。</p>
+<h2 id="constexpr-和常量表达式">constexpr 和常量表达式</h2>
+<p>常量表达式是在编译期就能求出结果的表达式。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = <span class="hljs-number">8</span>;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p><code>constexpr</code> 要求初始化值必须在编译期可计算，同时变量本身是
+<code>const</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-keyword">constexpr</span> <span class="hljs-type">int</span> size = n; <span class="hljs-comment">// 错误，n 不是常量表达式</span><br></code></pre></td></tr></table></figure>
+<p><code>const</code> 只表示运行期不能修改，不保证编译期可求值：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> size = n;<br></code></pre></td></tr></table></figure>
+<p><code>size</code> 不能被修改，但它的值依赖运行期变量
+<code>n</code>。</p>
+<p>下面这种代码在部分编译器上能通过：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> n = <span class="hljs-number">8</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span> size = n;<br><span class="hljs-type">int</span> buffer[size];<br></code></pre></td></tr></table></figure>
+<p>它使用的是变长数组扩展，不是标准 C++。写可移植代码时，应使用
+<code>constexpr</code> 或标准库容器。</p>
+<h2 id="类型别名">类型别名</h2>
+<p>传统写法使用 <code>typedef</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span> wages;<br><span class="hljs-keyword">typedef</span> <span class="hljs-type">double</span>* wages_ptr;<br></code></pre></td></tr></table></figure>
+<p>现代写法使用 <code>using</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">using</span> wages = <span class="hljs-type">double</span>;<br><span class="hljs-keyword">using</span> wages_ptr = <span class="hljs-type">double</span>*;<br></code></pre></td></tr></table></figure>
+<p><code>using</code> 通常更容易阅读，也支持模板别名。</p>
+<p>类型别名不会创建新类型，只是给已有类型增加一个名字。</p>
+<h2 id="auto">auto</h2>
+<p><code>auto</code> 根据初始化表达式推断变量类型：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> count = <span class="hljs-number">10</span>;       <span class="hljs-comment">// int</span><br><span class="hljs-keyword">auto</span> price = <span class="hljs-number">9.9</span>;      <span class="hljs-comment">// double</span><br></code></pre></td></tr></table></figure>
+<p>使用 <code>auto</code> 的变量必须有初始值，否则无法推断。</p>
+<p><code>auto</code> 通常会去掉顶层 <code>const</code> 和引用：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">auto</span> a = reference; <span class="hljs-comment">// int</span><br></code></pre></td></tr></table></figure>
+<p>需要引用时要显式写：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span>&amp; b = reference; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p>如果初始化表达式是指针，底层 <code>const</code> 会保留：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-keyword">auto</span> pointer = &amp;value; <span class="hljs-comment">// const int*</span><br></code></pre></td></tr></table></figure>
+<p>同一条 <code>auto</code> 语句定义多个变量时，基本类型必须一致：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> a = <span class="hljs-number">0</span>, *p = &amp;a; <span class="hljs-comment">// int 和 int*</span><br><span class="hljs-comment">// auto b = 0, c = 3.14; // 错误</span><br></code></pre></td></tr></table></figure>
+<h2 id="decltype">decltype</h2>
+<p><code>decltype(expression)</code>
+推断表达式的类型，但不会真正求值：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-keyword">decltype</span>(value) a = <span class="hljs-number">0</span>; <span class="hljs-comment">// int</span><br></code></pre></td></tr></table></figure>
+<p><code>decltype</code> 会保留引用和顶层 <code>const</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> value = <span class="hljs-number">42</span>;<br><span class="hljs-type">const</span> <span class="hljs-type">int</span>&amp; reference = value;<br><br><span class="hljs-keyword">decltype</span>(value) a = <span class="hljs-number">0</span>;     <span class="hljs-comment">// const int</span><br><span class="hljs-keyword">decltype</span>(reference) b = a; <span class="hljs-comment">// const int&amp;</span><br></code></pre></td></tr></table></figure>
+<p>括号会改变表达式的值类别：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">decltype</span>(value) x = <span class="hljs-number">0</span>;   <span class="hljs-comment">// int</span><br><span class="hljs-keyword">decltype</span>((value)) y = x; <span class="hljs-comment">// int&amp;</span><br></code></pre></td></tr></table></figure>
+<p><code>decltype(value)</code>
+查询变量声明类型。<code>decltype((value))</code>
+查询括号表达式，变量名加括号后是左值表达式，因此得到引用。</p>
+<h2 id="自定义结构体">自定义结构体</h2>
+<p><code>struct</code> 用于定义自己的数据类型：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Sales_data</span><br>&#123;<br>    std::string book_no;<br>    <span class="hljs-type">unsigned</span> units_sold = <span class="hljs-number">0</span>;<br>    <span class="hljs-type">double</span> revenue = <span class="hljs-number">0.0</span>;<br>&#125;;<br></code></pre></td></tr></table></figure>
+<p>定义后面的分号不能省略。</p>
+<p>结构体成员可以有类内初始值。没有类内初始值的成员，在默认初始化时可能保持未初始化状态，取决于成员类型和构造过程。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs cpp">Sales_data item;<br>item.book_no = <span class="hljs-string">&quot;C++ Primer&quot;</span>;<br>item.units_sold = <span class="hljs-number">1</span>;<br>item.revenue = <span class="hljs-number">99.0</span>;<br></code></pre></td></tr></table></figure>
+<p>类定义通常放在头文件中，因为每个使用该类型的源文件都需要看到同样的成员布局和声明。</p>
+<p>修改头文件后，依赖它的源文件通常需要重新编译。构建系统会根据时间戳和依赖关系决定哪些文件需要更新。</p>
+<h2 id="常见错误">常见错误</h2>
+<ol type="1">
+<li>读取未初始化的局部变量。</li>
+<li>混淆 <code>const int*</code> 和 <code>int* const</code>。</li>
+<li>用 <code>NULL</code> 后忘记它是整数宏，而不是真正的空指针类型。</li>
+<li>解引用空指针。</li>
+<li>依赖编译器扩展的变长数组。</li>
+<li>以为 <code>auto</code> 总能保留引用和 <code>const</code>。</li>
+<li>混淆 <code>decltype(value)</code> 和
+<code>decltype((value))</code>。</li>
+<li>在头文件中定义普通非内联变量，导致重复定义。</li>
+</ol>
+<h2 id="练习">练习</h2>
+<ol type="1">
+<li>写一个程序，输出
+<code>int</code>、<code>long</code>、<code>double</code>、指针和
+<code>bool</code> 的 <code>sizeof</code> 结果。</li>
+<li>比较全局变量、局部变量、局部静态变量和值初始化变量的初始值。</li>
+<li>编写函数，分别测试普通引用、常量引用、指向常量的指针和常量指针能否通过编译。</li>
+<li>用 <code>auto</code> 和 <code>decltype</code>
+声明相同初始值的变量，打印 <code>typeid(...).name()</code>
+观察编译器结果。</li>
+<li>定义一个 <code>Book</code>
+结构体，包含书名、作者、价格和出版年份，并编写函数打印它的信息。</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/C/" class="category-chain-item">C++</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/C/C-Primer%EF%BC%88%E7%AC%AC5%E7%89%88%EF%BC%89/" class="category-chain-item">C++ Primer（第5版）</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/C/">#C++</a>
+      
+        <a href="/tags/%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F/">#类型系统</a>
+      
+        <a href="/tags/%E6%95%99%E7%A8%8B/">#教程</a>
+      
+        <a href="/tags/const/">#const</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>C++ Primer 第2章：变量、类型与 const</div>
+      <div>https://roudersky.com/posts/c02b8e4f.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Rouder</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月18日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-nc"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/c02a72f1.html" title="C++初始化与类型推断：几个容易记混的规则">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">C++初始化与类型推断：几个容易记混的规则</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/c01a7f3e.html" title="C++ Primer 第1章：从第一个程序理解输入输出">
+                        <span class="hidden-mobile">C++ Primer 第1章：从第一个程序理解输入输出</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+<!-- 关注公众号获取验证码解锁文章内容的功能 -->
+<script src="https://readmore.openwrite.cn/js/readmore.js" type="text/javascript"></script>
+<script>
+    const btw = new BTWPlugin();
+    btw.init({
+        id: 'container',
+        blogId: '27882-1666536373183-280',
+        name: '三年游戏人',
+        qrcode: 'https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/1.png',
+        keyword: 'more',
+    });
+</script>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a>见众生</a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
