@@ -1,0 +1,1000 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Rouder">
+  <meta name="keywords" content="GameDev">
+  
+    <meta name="description" content="拆解弹窗教程在工作记忆、注意分散与敲击者偏差下的失效根因，从动词健壮性、四阶场景编排、四重空间约束、谜题公平红线到 7 项盲测审计表，梳理可落地的无文字引导工程方法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="关掉弹窗教程之后：游戏“隐形教学”与关卡引导的工程拆解">
+<meta property="og:url" content="https://roudersky.com/posts/f4c8b219.html">
+<meta property="og:site_name" content="RouderSky">
+<meta property="og:description" content="拆解弹窗教程在工作记忆、注意分散与敲击者偏差下的失效根因，从动词健壮性、四阶场景编排、四重空间约束、谜题公平红线到 7 项盲测审计表，梳理可落地的无文字引导工程方法。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-invisible-teaching-cover.webp">
+<meta property="article:published_time" content="2026-12-19T08:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T08:46:41.106Z">
+<meta property="article:author" content="Rouder">
+<meta property="article:tag" content="游戏设计">
+<meta property="article:tag" content="游戏研发">
+<meta property="article:tag" content="关卡设计">
+<meta property="article:tag" content="新手引导">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-invisible-teaching-cover.webp">
+  
+  
+  
+  <title>关掉弹窗教程之后：游戏“隐形教学”与关卡引导的工程拆解 - RouderSky</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/mac3.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"roudersky.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"WSbioSFpYCK9t2Hwn7pJixX7-gzGzoHsz","app_key":"OY2z1FU6BunzlaSUlcwRQxvZ","server_url":"https://wsbiosfp.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Rouder</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-invisible-teaching-cover.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="关掉弹窗教程之后：游戏“隐形教学”与关卡引导的工程拆解"></span>
+          
+        </div>
+
+        <!-- 随机英文句子 -->
+        <p><a id="rainbow" href=''>🌈 获取中...</a></p>
+
+        
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-19 16:45" pubdate>
+          2026年12月19日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          64 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- 随机英文句子 -->
+<script>
+  fetch('https://api.eatrice.top')
+    .then(response => response.json())
+    .then(data => {
+      var rainbow = document.getElementById('rainbow');
+      rainbow.innerHTML = data.Content;
+      rainbow.href = "https://rainbow.eatrice.top/?ID=" + data.ID;
+    })
+    .catch(console.error)
+</script>
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">关掉弹窗教程之后：游戏“隐形教学”与关卡引导的工程拆解</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2026年12月19日 下午
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body" id="container">
+                
+                <p>研发团队做新手引导，最常见的画面是这样的：策划花两周写了二十页弹窗提示，美术做了半透明遮罩和高亮光圈，程序接好了强制点击锁。包体交到第一次接触游戏的测试者手里，对方一秒都没停顿，疯狂连点跳过，五秒后抬头问：“按哪个键跳跃来着？”</p>
+<p>玩家并不排斥学习，真正让人烦躁的，是被摁在原地读说明书。传统桌游必须要求玩家先背完规则，因为规则靠人脑维护。电子游戏最大的结构优势在于，计算机在后台代为执行规则。你可以先把复杂性藏起来，等玩家走到对应位置，再让场景物件和敌人自己开口教规则。要搭出这套“隐形教学”体系，得从认知瓶颈一路拆到规则设计、场景编排、空间约束与盲测验收。</p>
+<h2
+id="一弹窗教程为什么必然失效被塞爆的工作记忆与敲击者偏差">一、弹窗教程为什么必然失效：被塞爆的工作记忆与“敲击者偏差”</h2>
+<p>新手跳过弹窗，很多团队的第一反应是加长锁定时间，逼着玩家停满三秒再放行。这种做法只治表面，因为弹窗在认知底层就已经注定低效。</p>
+<p>第一个瓶颈是工作记忆容量。人脑的工作记忆一次只能稳稳托住约 <strong>4
+个信息块</strong>，而且每完成一个小目标就会自动清空缓存。像早期《英雄联盟》这类重度竞技游戏，开局几分钟内同时向纯新手抛出基地目标、补刀、防塔仇恨、一个被动加四个主动技能，以及上百个英雄的对位关系，信息量瞬间击穿工作记忆上限。相比之下，《传送门》把前几间测试室拆成了极细的认知支架，每间屋子只塞进
+1 到 2 个新概念，玩家几乎察觉不到自己在学规则。</p>
+<p>第二个瓶颈是媒介与注意力的错位。认知研究显示，纯口述内容在 72
+小时后的留存率只有约 <strong>10%</strong>，换成图文结合后会升到约
+<strong>65%</strong>。弹窗打断操作闭环，等于把玩家从“做中学”拉回“死记硬背”。提示位置放错同样会拖垮理解。早期《刺客信条》把交互按键提示固定在屏幕左上角，玩家必须频繁把视线从角色身上移开，产生明显的注意分散。《上古卷轴
+5：天际》直接把提示锚定在眼前的宝箱和门板上，视线不用离开目标，学习成本立刻下降。对熟悉品类惯例的老玩家，强制保姆级教程还会触发“知识反转效应”，原本帮新手的文字支架，反而成了干扰老手节奏的噪音。</p>
+<p>第三个瓶颈来自设计师自己的盲区。1990
+年斯坦福大学做过一项“敲击者与倾听者”实验：实验者用手指敲出名曲节奏，请旁边的人猜曲名。敲击者因为脑中一直回响着完整旋律，普遍估计听众有
+<strong>50%</strong> 的概率猜中；实际测试 120 次，听众只猜对了 <strong>3
+次（2.5%）</strong>。策划玩自己设计的关卡几百遍，满脑子都是完整配乐，初见玩家听到的却只是一串孤零零的敲桌声。</p>
+<p>把 1985 年《超级马里奥兄弟》1-1 的第一屏，和 2009
+年《新超级马里奥兄弟
+Wii》的第一屏放在一起看，落差格外明显。两版的空间布局几乎一致：头顶悬着问号砖，迎面走来慢速栗宝宝，中段架起双层砖块跳台，右侧接着滚落的蘑菇和高低错落的水管。1985
+年的版本没写一个字，靠这组摆放就教会了移动和跳跃，顺带演示了顶砖、吃蘑菇变大以及按住时间控制跳高。2009
+年的版本却在开局额外糊上了一个硕大的指路箭头。依赖大箭头和弹窗，往往暴露出关卡本身没有讲清规则。</p>
+<h2
+id="二搭关卡之前先修规则动词健壮性与动词宾语生态">二、搭关卡之前先修规则：动词健壮性与“动词—宾语”生态</h2>
+<p>如果底层的操作规则本身又杂又脆，关卡设计师再怎么精雕细琢，最后也只能靠文字补锅。无文字引导的第一道工序不在地图编辑器里，而在规则表里。</p>
+<p>首先，技能树要做到<strong>深而窄</strong>，避免<strong>宽而浅</strong>。玩家学习任何机制，都要走完一个最小学习闭环（即技能原子）：执行动作
+→ 后台运算 → 给出反馈 → 大脑更新心智模型。前 10
+分钟如果塞进七八个互不关联的基础按键，玩家根本建不起稳定模型。应该把核心动词压到极少，再通过动词之间的组合与复用长出深度。</p>
+<p>每关只用一次的专属按键叫“孤立动词”，比如一个平常用激光枪清怪的游戏，突然给某扇门单独配了一个“按
+E
+开门”键。这类按键玩家转头就会忘。更好的做法是把开门职责合并到主动词里：直接用激光枪射击门锁开关。操作少了一个键，核心动词却多了一层战术用法。</p>
+<p>其次，动词必须具备<strong>健壮性</strong>，意思是哪怕操作无效，系统也要给出明确反馈。独立游戏《入墓》（<em>Tombed</em>）的开场是个教科书级样本：标题界面就让主角站在软土上，提示按
+Shift
+往下挖，玩家一按就真的挖穿地板掉进第一关。紧接着玩家会遇到金属井壁，挥铲砸上去时，铲子会被弹开并发出一声清脆的“叮”，一秒内就告诉玩家“金属挖不动”。下一秒，头顶下坠的尖刺天花板直接砸碎金属块，又用一秒教会玩家“尖刺能毁掉一切”。试想如果挥铲打在金属上毫无动静，玩家只会怀疑按键失灵，反复多按几下，当场就被天花板压死。</p>
+<p>第三，视听情境必须顺应玩家的日常直觉。计算机底层只认坐标和碰撞盒，画面、动画和音效负责把数学规则翻译成人话。假设一把激光枪在前三关一直用来把机器人打成废铁，第四关突然要玩家拿同一把枪去“射击人质将其传送到安全屋”，规则虽然跑得通，玩家的大脑却会因为“开枪=致死”的直觉产生剧烈冲突。只要换一层情境外衣，把人质关在和机器人同材质的金属笼里，让玩家打碎笼子救人，不用写一行说明，所有玩家都会自然举枪。</p>
+<p>最后，用少量高复用宾语去延展核心动词，避开靠堆新按键制造变化的弯路。早期图形冒险游戏《猴岛的秘密》开局就有
+12
+个基础动词，加上不断膨胀的背包道具，玩家一旦没猜中作者的脑回路，就只能陷入痛苦的组合穷举。反观《传送门》，核心动词只有蓝黄两扇传送门，配合黑白墙面、方块、压力开关与炮塔五类简单宾语，玩家自己就能推导出“在炮塔脚下开门把它摔倒”或“从天花板掉方块砸翻炮塔”的解法。立项排期时，可以对每个新机关套用<strong>三次复用铁律</strong>：任何一个机关或交互物，如果写不出至少三种不同用法（像经典推箱子既能垫高和压开关，也能堵火孔、挡飞箭，甚至从崖顶推下去砸怪），或者全流程用不到三次，就该砍掉或合并。机关越精炼，要教的东西越少。</p>
+<h2
+id="三让玩家自己摸清规则场景教学的四步编排法">三、让玩家自己摸清规则：场景教学的四步编排法</h2>
+<p>规则修干净后，就要靠关卡场景的先后顺序，把规则一步步“喂”进玩家的直觉里。把动作关卡的经典教学结构与武道训练阶梯合并起来，可以拆成一套可直接套用的四阶场景编排模型：</p>
+<table>
+
+<thead>
+<tr>
+<th>教学阶段</th>
+<th>核心目标</th>
+<th>空间与惩罚约束</th>
+<th>经典案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一、安全观察窗（基本功）</strong></td>
+<td>让玩家在零焦虑下看清单个新对象的完整行为周期</td>
+<td>无死亡惩罚或重开低于 2 秒；只放 1 个新对象；配诱饵引诱触发</td>
+<td>炸弹挖矿原型隔厚墙看炮塔三连发；《Kya》无伤上升气流学滑翔</td>
+</tr>
+<tr>
+<td><strong>二、单规则决策（重复定型）</strong></td>
+<td>逼玩家把“看懂规则”转为“主动运用规则”</td>
+<td>收窄解法空间；先给单侧轻惩罚再升级，不引入其他新变量</td>
+<td>《入墓》借尖刺碎墙逃生；《Kya》先底危顶安、再顶危底安悬停</td>
+</tr>
+<tr>
+<td><strong>三、互补叠层（组合套路）</strong></td>
+<td>让两个已学机制碰撞，产出 1+1&gt;2 的决策深度</td>
+<td>前置条件是各要素均已单独教过；选取行为特征互补的对象叠加</td>
+<td>《毁灭战士》直线喷火怪配迂回近战怪；《黄昏公主》回旋镖运炸弹虫</td>
+</tr>
+<tr>
+<td><strong>四、实战反转（自由实战）</strong></td>
+<td>在动态变化或规则倒置中检验精通，制造情绪高潮</td>
+<td>打破固定背板；切换追逃关系或放手给一场爽快验证战</td>
+<td>《吃豆人》能量豆反杀；《战神》获雷电魔法后先解门再进割草战</td>
+</tr>
+</tbody>
+</table>
+<p>第一阶段最容易被忽视，因为很多关卡策划总想在玩家第一次见到新陷阱时就给个下马威。玩家的耐心是有限资源，反复死亡加漫长读条会直接切断学习回路。正确的做法是先造一个“安全观察窗”。在一个炸弹挖矿玩法的教学设计里，设计师先用一间略大于爆炸半径的厚墙圆室，让玩家安全摸清引信时间和炸裂范围。接着在垂直走廊拐角放一个失去支撑就会坠落的石头怪，在它身后放一颗钻石当诱饵，玩家为了拿钻石主动放弹并躲进拐角，安全看清了石头怪的下坠速度。到了机关枪塔房间，依然用厚墙隔开玩家，借钻石诱饵触发炮塔开火。在厚墙被打穿前，玩家已经摸清了全部规律：每次三连发配短停顿，专门瞄脚下，而且子弹能打穿地形。全程没有一句提示，也没死过一次。</p>
+<p>第二阶段负责把被动观看转化为肌肉记忆。《Kya: Dark
+Lineage》教玩家滑翔悬停时，先给一段无时间限制的上升气流，只要按住 X
+就能穿墙，不按也不扣血；下一段上下都有墙，要求点按悬停，但撞墙依然无伤；第三段先在底部铺红色危险区、顶部留安全区，下一小节再反转成顶部危险、底部安全；第四段才进入上下皆危的窄道。靠这套四小步拆解，游戏在开头
+6 分钟内无痛教会了十多项操作，测试者几乎没有遗忘。</p>
+<p>第三阶段做叠层时，关键在于选<strong>行为特征互补</strong>的对象。单纯叠加两个同质敌人，只会把战斗变成更长的重复劳作。比如纯直线追击的近战怪，很容易被玩家绕圈聚成一团一网打尽；一旦混入随机游走的小怪，或像
+1993
+年《毁灭战士》那样，把直线喷火的远程怪与迂回贴脸的近战怪放进同一个房间，玩家立刻被迫在走位和输出优先级之间做决策。这套编排思路和普罗柯菲耶夫的《彼得与狼》异曲同工：先用走跳收集建立基调，再单学机关
+A，再单学机关 B，接着把 AB
+组合，随后引入陷阱、引入敌人，最后让敌人与陷阱联动，允许玩家把追兵引到电锯或滚石下反杀。</p>
+<p>把整张关卡串起来之后，还值得做一次<strong>可能性空间波形图</strong>检查。把一关切分成
+5 到 8
+个微场景，给每个微场景标出选择自由度（窄代表单一精准操作，宽代表多条路径自由探索）。《超级马里奥兄弟》1-1
+的节奏呈现清晰的“宽—窄—宽—窄”交替：开阔平地起手，遇到首只栗宝宝收窄，进入双层砖块区放宽，再经过高低水管收窄。连续三个极窄微场景会让玩家高度紧张直至疲劳；连续三个极宽微场景则会稀释目标感，让节奏散架。</p>
+<h2
+id="四不用箭头也能指路四重约束与空间引导工具箱">四、不用箭头也能指路：四重约束与空间引导工具箱</h2>
+<p>关掉地面发光导引线和屏幕悬浮箭头后，团队最担心的问题是玩家迷路。把玩家引向正确方向，靠的是空间里的四重约束和五类隐形路标。</p>
+<p>工业设计里有一个经典的免说明书实验：把一套 15
+个零件的乐高警用摩托交给从未见过成品的人，不给图纸，几乎所有人都能拼对。靠的是四层约束逐级收束选择，这套模型可以直接搬进关卡和机关设计里：</p>
+<ol type="1">
+<li><strong>物理约束</strong>：在出手前堵死明显错路。用不可攀爬的陡坡、特定形状的凹槽和单向闸门限制行动范围。这里要守住一条硬底线：看上去能走的路必须能走到，绝不用生硬的透明空气墙打断玩家预期，宁可用矮墙、断崖或倒塌残骸做实体阻挡。</li>
+<li><strong>语义约束</strong>：利用生活常识指向因果。火把旁边垂着枯藤，断桥边停着可推动的木箱，积水地面连着断路开关。玩家不需要背诵“火属性克草属性”的设定文本，靠常识就能立刻试出结果。</li>
+<li><strong>文化约束</strong>：借用玩家跨作品积累的通用符号。红桶代表爆炸，黄漆边缘代表可抓握，绿光代表通道开启。注意色盲玩家在男性群体中的比例约为
+<strong>1/12</strong>（女性约
+1/200），凡是靠颜色区分危险或阵营的引导，必须叠加形状、纹理或发光频率的双编码。</li>
+<li><strong>逻辑约束</strong>：用排除法和空间同构收口。房间里三个能量槽已经插好两块，手里剩一块；或者左右两座雕像与远处两道铁门位置一一对应，玩家一眼就能锁定最后一步。</li>
+</ol>
+<p>在四重约束之外，3D 与 2D 关卡还有五支高频好用的间接引导工具：</p>
+<ul>
+<li><strong>光影与“眯眼测试”</strong>：把灰盒关卡的截图做一层高斯模糊，或者干脆眯起眼睛看屏幕。画面里最亮的那条视觉连线，必须准确指向主路出口。如果最亮处是一块无关紧要的装饰壁画，玩家就会被反复吸走。</li>
+<li><strong>远近地标配对</strong>：用远景高大地标（主题公园设计里称作
+Weenies）给玩家建立全局方向感。《风之旅人》开场让玩家翻过沙丘看到一块石碑，运镜顺势一抬，视线自然落到远方那座高耸的发光山峰上，整场旅程的终极目标无需一句台词就锚定完毕。进入复杂室内或沙盒区块时，再靠局部材质、色彩和物件风格做分区，连不同街区的垃圾桶外观都保持差异，玩家才不会在转角后迷失。</li>
+<li><strong>环境箭头与四类对比</strong>：把指路箭头藏进美术资产里。《神秘海域
+3》的攀爬路线看似自然，拆开看全是精心摆放的指向线条：斜架的木跳板、墙角破损的水泥块，加上从窗台垂下的蓝色布帘折角，共同把视线推向那扇明亮的黄窗。将明暗和色彩反差叠加材质与方向对比，比贴一个白色
+UI 图标自然得多。</li>
+<li><strong>任务图与空间解耦，坚持“先见锁，后见钥”</strong>：不要把地图平面直接做成单行道任务列表，也不要把纯线性任务硬塞进大开放地图里制造枯燥折返。把任务依赖图和物理空间分开规划，把关键大门放在入口枢纽显眼处，让玩家先看见锁、记住未解的悬念，再去分支区域寻找钥匙。这有三个直接好处：避免玩家一路无脑搜刮最后对着背包逐个试错，拿到非显性钥匙时能瞬间恍然大悟，绕回旧地打开曾经进不去的门还会带来极强的成长感。</li>
+<li><strong>NPC
+示范与声音意符</strong>：让一只路过的生物或敌人在玩家眼前踩中陷阱（负示范），或者等阵风停歇后轻松跃过深渊（正示范），玩家
+3
+秒内就能看懂机制，而且完全没有被说教的反感。画面信息密集时，把一部分引导交给声音。离屏蓄力的穿透频段、随距离远近抬高音调的宝箱微鸣，以及材质差异鲜明的脚步声，都能替眼睛分担寻路压力。</li>
+</ul>
+<h2
+id="五谜题与陷阱的公平线用内在面包屑替代猫胡子">五、谜题与陷阱的公平线：用“内在面包屑”替代“猫胡子”</h2>
+<p>隐形教学最容易翻车的地方，是设计师误把“不给提示”当成了“高难度”，最后做出一堆让玩家摔手柄的恶意设计。把关卡里的挑战做公平，需要守住四条红线。</p>
+<p>第一条红线是<strong>别朝玩家脑袋扔石头</strong>。如果一条通道上毫无征兆掉下一块落石把玩家砸死，玩家没学到任何技巧，只会觉得设计师在耍阴招。所有高伤或即死陷阱必须满足三个条件：首次遭遇时在安全观察距离之外，触发节奏固定且可预判，地面或墙面还要留有焦痕、导轨凹槽或破碎瓦片等静态线索划清危险边界。优秀的关卡设计必须分清<strong>困难</strong>和<strong>挑战</strong>：困难是增加惩罚、拉长跑尸时间与挫败感；挑战是抬高操作精度和决策含金量。</p>
+<p>第二条红线是<strong>消灭“猫胡子”谜题</strong>。经典冒险游戏《狩魔猎人
+3》里有一段被行业反复引作反面教材的解谜：主角为了伪装成一名侦探，必须设法粘上假胡子，可那位侦探本人根本没留胡子；玩家要拿胶带粘住洞口抓下猫毛，再把猫毛粘在嘴上才算过关。这类完全违背常理、全凭作者奇思妙想的“猫胡子”谜题，把游戏变成了“玩家猜设计师脑洞”。好谜题的对抗永远只存在于玩家与规则之间。</p>
+<p>第三条红线是<strong>优先用“内在面包屑”缩减可能性空间</strong>。帮玩家接近正解的线索分为两类：外在面包屑（例如《雷顿教授》消耗提示币换取文字提示）和内在面包屑（例如数独和填字游戏里互相咬合的行列约束——填出一个词，立刻收窄交叉方向上另一个词的候选字母）。好的关卡谜题应该把线索织进场景互锁里，让玩家在不断排除错误选项的过程中自己逼近答案，并且允许低成本重置试错，同时承认所有符合底层规则的合理正解。</p>
+<p>对于解谜工具和锁门之间的距离，也有一条实用的空间标尺：<strong>工具距离解法最好不超过
+2
+个相连房间</strong>。距离拉得太远，玩家拿到道具时早已忘了锁在哪里，体验会迅速退化成全图地毯式排查。如果主线推进卡在一道必解谜题上超过
+3 到 5
+分钟，关卡仍应提供分阶兜底提示（先给方向暗示，再扣额外评分给步骤，极端情况允许跳过）。一条常被硬核设计师忘掉的常识是：<strong>继续玩下去是玩家的权利，不是给少数解谜高手的奖赏。</strong></p>
+<p>第四条红线是<strong>别轻易破坏玩家对正反馈物的信任</strong>。宝箱在绝大多数游戏里代表探索回报。如果在没有任何视觉差异的前提下，放一只一口咬死玩家的宝箱怪，玩家吃过一次亏后，之后见到每一个真宝箱都会如履薄冰，整条探索正反馈链条随之受损。即便是高难作品里的拟态怪，也会在铁链朝向、细微呼吸起伏或光泽细节上留出辨识窗口，让玩家吃亏后能心服口服地复盘：“是我刚才没仔细看。”</p>
+<h2
+id="六上线前怎么验证一份可落地的无文字引导审计表">六、上线前怎么验证：一份可落地的“无文字引导审计表”</h2>
+<p>靠设计师自己反复试玩，永远测不出引导有没有漏洞。要把“隐形教学”真正做扎实，验证流程本身必须工程化。</p>
+<p>先解决排期顺序的常见误区：教学关的原型要<strong>尽早开做</strong>，但教学关的最终定稿要<strong>留到最后收口</strong>。尽早做，是为了趁团队还没对自家机制彻底麻木前，先把核心引导骨架立起来；最后收口，是因为只有后面所有关卡的机关、变奏和难点都做定型了，你才知道第一关究竟该埋下哪些伏笔、删掉哪些后来被砍的冗余教学。</p>
+<p>测引导时，最稀缺的资源是<strong>一次性纸巾测试者</strong>——每名陌生玩家只能贡献一次真实的初见体验，用完即失效，绝不能把身边仅有的十来个朋友全浪费在粗糙的早期版本上。更稳妥的节奏是把测试者切成每批
+<strong>5
+人</strong>的小组，采用双人结对“出声思考”试玩（一人握柄，一人旁观聊天，能自然吐露真实困惑），每轮修完前三大卡点，再换下一批
+5 人复测。</p>
+<p>测试现场，观察员必须守住四条纪律：少解释、不辩解，绝不问诱导问题（比如“你刚才看到墙上那个开关了吗”），并实时填写双色记录表（左栏只写玩家原话与实际行为，右栏留待团队复盘根因与改法）。其中最狠的一条判据是：<strong>测试全程中，凡是你实在忍不住开口向玩家解释的那句话，就是关卡沟通彻底失效的精确坐标。</strong>
+后续加上基础自动埋点（记录停留时长、死亡坐标与重试次数），就能把定性与定量拼在一起。举个常见场景：埋点热力图只能指出“近四成玩家卡在三号房间超过四分钟”，五人现场录像才能直接揭开真相——他们误把岩浆边发光的装饰矿石当成了可落脚的跳板。</p>
+<p>下面这份上线前 7 项审计表，可以直接用在灰盒验收和首测前排雷：</p>
+<table>
+
+<thead>
+<tr>
+<th>审查维度</th>
+<th>硬验收标准</th>
+<th>不达标时的修复动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>关弹窗盲测</strong></td>
+<td>关闭全部教学文字与强引导箭头后，80% 初见测试者在 90
+秒内自发完成首段核心交互</td>
+<td>补齐四重约束或增加安全观察窗，不靠加长弹窗停留时间掩盖</td>
+</tr>
+<tr>
+<td><strong>单拍概念上限</strong></td>
+<td>单个教学微场景新增规则 ≤ 2 条，连续一拍总概念 ≤ 4 块；前 10
+分钟核心基础键 ≤ 3–4 个</td>
+<td>将次要机制后移至后续关卡，合并孤立动词到主动词</td>
+</tr>
+<tr>
+<td><strong>动词健壮性</strong></td>
+<td>玩家可触达的所有 <code>动词 × 宾语</code>
+组合，无论生效与否均有明确视听或物理反馈</td>
+<td>为空白交互格子补齐弹反音效、粒子或受阻动画</td>
+</tr>
+<tr>
+<td><strong>眯眼与双编码</strong></td>
+<td>灰盒截图高斯模糊后最亮路径指向主路出口；所有色彩区分机制配齐形状/纹理双编码</td>
+<td>压暗无关装饰光源、调亮出口反差；为红绿提示增加轮廓图标</td>
+</tr>
+<tr>
+<td><strong>安全观察窗</strong></td>
+<td>每个新陷阱、新敌人在首次造成伤害前，均有安全观察距离与主动触发诱饵</td>
+<td>拉大初见距离、增设单向隔墙或先安排 NPC 演示后果</td>
+</tr>
+<tr>
+<td><strong>空间与复用尺</strong></td>
+<td>解谜工具距锁门 ≤ 2 个相连房间；每项新机制全流程复用 ≥ 3
+次且不连续两关雷同</td>
+<td>增加单向捷径门拉近锁钥距离；删除或合并低复用一次性机关</td>
+</tr>
+<tr>
+<td><strong>开口解释清零</strong></td>
+<td>5 人结对盲测中，观察员被迫开口给提示的次数归零</td>
+<td>把每一句被迫说出口的解释，逐条转化为场景线索或就近微提示</td>
+</tr>
+</tbody>
+</table>
+<p>最后需要划清一条边界：<strong>无文字引导并非教条，它是一套按信息类型分流的工具。</strong>
+动作、平台跳跃和探索解谜极度适合靠环境与四阶场景无字教学。但如果你的项目是大战略外交修正公式、重度构筑卡牌的复杂关键词结算，或是格斗游戏的取消帧规则，这些高度抽象的数值逻辑很难靠摆两块砖头讲清楚。强行一个字不写，只会制造新的折磨。更务实的方案是分层处理：把操作直觉、空间寻路与基础因果全部交给场景和约束；把抽象规则压缩成贴近焦点的微提示，并配上随时可查的词条百科，把翻书的决定权还给玩家。</p>
+<p>好的引导从来不会跳到画面中央大喊“看这里”。约束悄悄收窄了错路，场景物件对每次触碰给出诚实回答，挑战沿着四阶节拍自然抬升。玩家关掉游戏时，记住的不会是你的教程有多详细，而是那种“这一切全是我自己琢磨出来的”掌控感。那份掌控感，才是留住玩家真正的起点。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/" class="category-chain-item">游戏设计</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/">#游戏设计</a>
+      
+        <a href="/tags/%E6%B8%B8%E6%88%8F%E7%A0%94%E5%8F%91/">#游戏研发</a>
+      
+        <a href="/tags/%E5%85%B3%E5%8D%A1%E8%AE%BE%E8%AE%A1/">#关卡设计</a>
+      
+        <a href="/tags/%E6%96%B0%E6%89%8B%E5%BC%95%E5%AF%BC/">#新手引导</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>关掉弹窗教程之后：游戏“隐形教学”与关卡引导的工程拆解</div>
+      <div>https://roudersky.com/posts/f4c8b219.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Rouder</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月19日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-nc"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/c7a3e91f.html" title="我所理解的C++ 06-3｜函数重载与匹配规则：底层 const、名字隐藏与多参数二义性">
+                        <span class="hidden-mobile">我所理解的C++ 06-3｜函数重载与匹配规则：底层 const、名字隐藏与多参数二义性</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+<!-- 关注公众号获取验证码解锁文章内容的功能 -->
+<script src="https://readmore.openwrite.cn/js/readmore.js" type="text/javascript"></script>
+<script>
+    const btw = new BTWPlugin();
+    btw.init({
+        id: 'container',
+        blogId: '27882-1666536373183-280',
+        name: '三年游戏人',
+        qrcode: 'https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/1.png',
+        keyword: 'more',
+    });
+</script>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a>见众生</a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
