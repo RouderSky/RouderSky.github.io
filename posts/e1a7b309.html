@@ -1,0 +1,963 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Rouder">
+  <meta name="keywords" content="GameDev">
+  
+    <meta name="description" content="拆解 UE 5.9 常驻 Unreal MCP、新 EULA 公开分发源码分叉与千万美元席位松绑，并速览 Unity 6.7 LTS &#x2F; Unity 7 Beta、Godot 4.8 与 W4 Games 主机移植捐赠、RenderDoc 1.47。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代">
+<meta property="og:url" content="https://roudersky.com/posts/e1a7b309.html">
+<meta property="og:site_name" content="RouderSky">
+<meta property="og:description" content="拆解 UE 5.9 常驻 Unreal MCP、新 EULA 公开分发源码分叉与千万美元席位松绑，并速览 Unity 6.7 LTS &#x2F; Unity 7 Beta、Godot 4.8 与 W4 Games 主机移植捐赠、RenderDoc 1.47。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/engine-weekly-ep01-cover.webp">
+<meta property="article:published_time" content="2026-12-20T14:18:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T14:17:50.941Z">
+<meta property="article:author" content="Rouder">
+<meta property="article:tag" content="游戏引擎周刊">
+<meta property="article:tag" content="Unreal Engine">
+<meta property="article:tag" content="Unity">
+<meta property="article:tag" content="Godot">
+<meta property="article:tag" content="MCP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/engine-weekly-ep01-cover.webp">
+  
+  
+  
+  <title>游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代 - RouderSky</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/mac3.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"roudersky.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"WSbioSFpYCK9t2Hwn7pJixX7-gzGzoHsz","app_key":"OY2z1FU6BunzlaSUlcwRQxvZ","server_url":"https://wsbiosfp.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Rouder</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/engine-weekly-ep01-cover.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代"></span>
+          
+        </div>
+
+        <!-- 随机英文句子 -->
+        <p><a id="rainbow" href=''>🌈 获取中...</a></p>
+
+        
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-20 22:18" pubdate>
+          2026年12月20日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          3.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          27 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- 随机英文句子 -->
+<script>
+  fetch('https://api.eatrice.top')
+    .then(response => response.json())
+    .then(data => {
+      var rainbow = document.getElementById('rainbow');
+      rainbow.innerHTML = data.Content;
+      rainbow.href = "https://rainbow.eatrice.top/?ID=" + data.ID;
+    })
+    .catch(console.error)
+</script>
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2026年12月20日 晚上
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body" id="container">
+                
+                <p>这一周，三大主流商业与开源游戏引擎几乎在同一窗口期交出了年度重磅答卷：Epic
+正式发布 <strong>Unreal Engine 5.9</strong> 并对 EULA
+做出十年来最激进的松绑，<strong>Unity 6.7 LTS</strong>
+落地免烘焙全局光照并同步开启 <strong>Unity 7</strong>
+公开测试，<strong>Godot 4.8</strong> 稳定版落地的同时还收下了 W4 Games
+捐赠的整套主机移植工具栈。</p>
+<p>比单个渲染特性更值得研发团队盯紧的信号是：<strong>“开放源码分叉 +
+原生 MCP（Model Context Protocol）接入 AI Agent”</strong>
+正在同时成为头部引擎的新标准。下面按「1 项核心深度拆解 + 3
+条技术快讯」为你理清本周引擎技术的工程实质与落地影响。</p>
+<hr />
+<h2
+id="本期主线深挖60ue-5.9-与新-eula源码分叉解禁agent-直接进编辑器改节点">本期主线深挖（60%）：UE
+5.9 与新 EULA——源码分叉解禁，Agent 直接进编辑器改节点</h2>
+<p>2026 年 12 月 10 日，Epic Games 正式推出 <strong>Unreal Engine
+5.9</strong>（<a
+target="_blank" rel="noopener" href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes">官方发行说明</a>），并同步生效了新版
+<strong>Unreal Engine EULA</strong>（<a
+target="_blank" rel="noopener" href="https://www.unrealengine.com/en-US/eula/unreal">官方许可协议</a>）。如果只看更新日志，你很容易被十几个模块名晃花眼；拆开看，这次真正改写游戏开发工作流的是三条硬变化。</p>
+<h3 id="unreal-mcp-常驻化与-unreal-assistantai-不再只会帮你写几行-c">1.
+Unreal MCP 常驻化与 Unreal Assistant：AI 不再只会“帮你写几行 C++”</h3>
+<p>过去用大模型辅助开发 UE，工作流大多是割裂的：人在外面问代码，复制回
+Visual Studio 编译，再切回编辑器手动拖蓝图、调材质参数、摆场景。UE 5.9
+把这条断掉的闭环接上了：</p>
+<ul>
+<li><strong>Unreal MCP 随编辑器自动常驻</strong>：在 5.8
+初步引入的基础上，5.9 内置的 MCP 服务器现在会随 Unreal Editor
+启动自动运行，并在重启后保留持久化会话。通过本地 <code>127.0.0.1</code>
+端口，外部 Agent 不仅能读取场景状态，还能直接调用新增的
+<code>FabToolset</code> 检索并拉取资产、执行场景渲染与玩法调试。</li>
+<li><strong>Unreal Assistant（原
+EDA）与深度节点跳转</strong>：开发者可以直接在编辑器面板里接入 Claude
+Code、Codex、Cursor 等外部编程助手。当 Agent
+修改了某个蓝图或材质节点时，面板会生成<strong>深层跳转链接</strong>，点击直接定位到被改动的具体节点，把“黑盒改工程”变成可审计的审阅流。</li>
+<li><strong>深层 Python API 与实验性 Unreal
+Canvas</strong>：音频、MetaSounds、Niagara、物理、材质、PCG、Sequencer
+与网络模块进一步向 Python 暴露接口；实验性的 Unreal Canvas
+允许结合本地工程参考直接在编辑器里生成概念图与 3D 网格雏形。</li>
+</ul>
+<p><strong>工程意义</strong>：这意味着引擎编辑器第一次被当作
+<strong>Agent 可编程运行时（Runtime）</strong>
+来设计。以后团队沉淀自动化管线，不再只能写死 C++
+编辑器插件，而可以把“场景巡检、资源合规检查、批量材质修复”直接写成标准
+MCP 工具链。</p>
+<h3 id="新-eula-三大松绑允许公开分发修改版源码席位门槛拉高十倍">2. 新
+EULA 三大松绑：允许公开分发修改版源码，席位门槛拉高十倍</h3>
+<p>相比功能更新，2026 年 12 月 10 日生效的新版 EULA
+对中小团队和引擎魔改者的影响甚至更深：</p>
+<table>
+
+<thead>
+<tr>
+<th>调整维度</th>
+<th>旧版常见痛点</th>
+<th>2026-12-10 新版 EULA 变化</th>
+<th>对团队的实际影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>源码与分叉分发</strong></td>
+<td>只能在已认证 UE 授权方之间私有传阅源码与改版</td>
+<td><strong>允许向所有人公开分发 UE
+源码、自研魔改分叉（Fork）及预编译包</strong></td>
+<td>渲染/物理魔改分支可直接放 GitHub 开源协作，前提是附带
+EULA、明确标注独立维护分叉且不额外加限制</td>
+</tr>
+<tr>
+<td><strong>商业席位收费门槛</strong></td>
+<td>年总营收超 100 万美元的非游戏/特定场景需买席位</td>
+<td>门槛翻 10 倍升至 <strong>1,000
+万美元</strong>；<strong>影视/动画/宣传片等线性内容彻底免席位</strong></td>
+<td>绝大多数中小工作室、外包美术团队与影视预演团队不再被席位费卡脖子</td>
+</tr>
+<tr>
+<td><strong>AI Agent 与版税</strong></td>
+<td>Agent 自动化使用权责模糊</td>
+<td>明确允许通过 AI Agent
+调用引擎，不单独收人头席位，合规责任由操作方承担；游戏版税维持终生营收超
+100 万美元后 <strong>5%</strong></td>
+<td>消除团队接入自动化 Agent 管线的法务顾虑，商业抽成底线保持稳定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="管线与跨端补强webgpu-导出与-gaussian-splats-进场">3.
+管线与跨端补强：WebGPU 导出与 Gaussian Splats 进场</h3>
+<p>在底层渲染与目标平台方面，UE 5.9 还补上了两块实用拼图：</p>
+<ul>
+<li><strong>实验性 Web 平台导出</strong>：基于 WebAssembly（Wasm）与
+WebGPU，支持把 UE
+项目直接打包跑在现代浏览器里，降低了轻量交互展示与云端试玩的分发门槛。</li>
+<li><strong>Gaussian Splats 原生导入（<code>.ply</code> /
+<code>.spz</code>）</strong>：3D
+高斯泼溅扫描资产不再需要绕道第三方插件，可以直接导入并接入 Niagara
+粒子系统做动画联动；同时 Nanite
+密度场景剔除与多视角光线追踪性能进一步优化，植被还新增了实验性动态风场物理响应。</li>
+</ul>
+<hr />
+<h2
+id="本周工程快讯40三大生态关键动作">本周工程快讯（40%）：三大生态关键动作</h2>
+<h3 id="unity-6.7-lts-落地免烘焙-giunity-7-公开测试同步启动">1. Unity
+6.7 LTS 落地免烘焙 GI，Unity 7 公开测试同步启动</h3>
+<p>12 月 9 日，Unity 正式发布 <strong>Unity 6.7 LTS</strong>（版本号
+<code>6000.7.0f1</code>，<a
+target="_blank" rel="noopener" href="https://docs.unity3d.com/6000.7/Documentation/Manual/WhatsNewUnity67.html">官方发布手册</a>），为
+Unity 6 世代收官，并紧接着在 12 月中旬启动了 <strong>Unity 7.0 公开
+Beta（Preview）</strong> 周更测试（正式版预计 2027 年一季度推出）。</p>
+<ul>
+<li><strong>Unity 6.7 LTS 核心干货</strong>：在 URP 中正式带来
+<strong>Surface Cache Global
+Illumination（SCGI）</strong>，无需预先烘焙光照贴图或拆光照
+UV，就能在主流硬件上跑通动态实时间接光反弹；实验性引入基于机器学习的
+<strong>神经纹理压缩（NTC）</strong> 大幅压低显存与包体体积；内置
+<strong>Project Auditor</strong> 会主动扫描工程里依赖旧 Mono
+特性的代码，提前给出迁移清单。</li>
+<li><strong>Unity 7 Beta
+的方向</strong>：主打“零重建”平滑升级，底层彻底告别 Mono 转向
+<strong>CoreCLR（.NET 10 / C# 14）</strong>，换装支持 Vulkan 光追 / DX12
+/ Metal 的新图形内核 <strong>Unity Graphics
+Kernel（UGK）</strong>，并同样把 <strong>免费原生 MCP 服务器与 Unity
+CLI</strong> 塞进了编辑器工作流。</li>
+</ul>
+<h3 id="godot-4.8-正式发布w4-games-捐赠全套主机移植技术">2. Godot 4.8
+正式发布，W4 Games 捐赠全套主机移植技术</h3>
+<p>12 月对 Godot 而言是历史性的一周。12 月 10 日 <strong>Godot 4.8
+稳定版</strong> 发布（<a
+target="_blank" rel="noopener" href="https://godotengine.org/releases/4.8/">官方 4.8
+发布页</a>），而更早一点的 12 月 4 日，Godot 基金会宣布正式接收
+<strong>W4 Games 捐赠的全部商业主机移植技术栈</strong>（<a
+target="_blank" rel="noopener" href="https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/">官方公告</a>）。</p>
+<ul>
+<li><strong>Godot 4.8 新特性</strong>：新增原生 <code>Trail3D</code>
+节点（刀光、弹道拖尾不用再手搓网格）、纹理 Mip
+级流式加载大幅压缩显存占用、主屏插件可直接拆成 Dock 面板，并加入 Apple
+Vision Pro（visionOS）导出能力。</li>
+<li><strong>主机移植免费化</strong>：过去开源引擎因为主机厂商 NDA
+限制，开发者想上主机要么外包移植公司、要么买商业中间件。W4 Games
+把投入五年研发的 <strong>PS5、Xbox Series X|S 与 Nintendo Switch /
+Switch 2</strong>
+移植源码与工具链完整捐给基金会，未来只要通过索尼、微软、任天堂官方开发者资质审核，即可<strong>免软件授权费</strong>获取主机导出工具。</li>
+</ul>
+<h3 id="renderdoc-v1.47-随-steamos-3.10.2-预览版落地掌机端">3. RenderDoc
+v1.47 随 SteamOS 3.10.2 预览版落地掌机端</h3>
+<p>Valve 在 12 月中旬推送的 <strong>SteamOS 3.10.2 Preview / 3.9.9
+Beta</strong> 中，把图形调试器升级到了 <strong>RenderDoc
+v1.47</strong>（<a
+target="_blank" rel="noopener" href="https://www.gamingonlinux.com/2026/12/steamos-3-9-9-beta-and-steamos-3-10-2-preview-bring-lots-of-fixes/">更新追踪报道</a>）。新版本重点补齐了
+<code>VK_EXT_present_timing</code>
+扩展支持与多项稳定性修复，对于需要直接在 Steam Deck 真机上抓取 Vulkan
+帧、排查帧生成节奏与掉帧尖峰的团队，真机抓帧与时序剖析会更直接。</p>
+<hr />
+<h2 id="本周研发观察小结">本周研发观察小结</h2>
+<p>把 UE 5.9、Unity 7 Beta 和 Godot 4.8 放在同一张桌面上看，2026
+年底的引擎竞争已经换了赛道：<strong>画质军备竞赛放缓，重心全面转向“AI
+Agent 可操作性 + 迭代速度 + 发行门槛松绑”。</strong> 无论你用 UE 还是
+Unity，从下个月开始，给项目补一套规范的脚本接口和资产校验规范，比单纯追新渲染特性更能直接吃满这波工具红利。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E/" class="category-chain-item">游戏引擎</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E%E5%91%A8%E5%88%8A/">#游戏引擎周刊</a>
+      
+        <a href="/tags/Unreal-Engine/">#Unreal Engine</a>
+      
+        <a href="/tags/Unity/">#Unity</a>
+      
+        <a href="/tags/Godot/">#Godot</a>
+      
+        <a href="/tags/MCP/">#MCP</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代</div>
+      <div>https://roudersky.com/posts/e1a7b309.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Rouder</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月20日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-nc"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/a7c4e91b.html" title="我所理解的C++ 06-5｜函数指针：类型声明、重载匹配、回调形参与返回函数指针">
+                        <span class="hidden-mobile">我所理解的C++ 06-5｜函数指针：类型声明、重载匹配、回调形参与返回函数指针</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+<!-- 关注公众号获取验证码解锁文章内容的功能 -->
+<script src="https://readmore.openwrite.cn/js/readmore.js" type="text/javascript"></script>
+<script>
+    const btw = new BTWPlugin();
+    btw.init({
+        id: 'container',
+        blogId: '27882-1666536373183-280',
+        name: '三年游戏人',
+        qrcode: 'https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/1.png',
+        keyword: 'more',
+    });
+</script>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a>见众生</a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
