@@ -1,0 +1,968 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Rouder">
+  <meta name="keywords" content="GameDev">
+  
+    <meta name="description" content="拆解 Slang 2026.12 可微神经材质（neural-shading-s26）与协同向量推理，以及 SIGGRAPH Asia 2026 可平铺 3D 高斯布料微纤维与视角调色板重参数化进展。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="前沿图形学与Shader｜当神经网络直接住进像素着色器：Slang 2026.12 神经材质与 SIGGRAPH Asia 2026 实时布料新解">
+<meta property="og:url" content="https://roudersky.com/posts/9b4d2a17.html">
+<meta property="og:site_name" content="RouderSky">
+<meta property="og:description" content="拆解 Slang 2026.12 可微神经材质（neural-shading-s26）与协同向量推理，以及 SIGGRAPH Asia 2026 可平铺 3D 高斯布料微纤维与视角调色板重参数化进展。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/graphics-shader-ep01-cover.webp">
+<meta property="article:published_time" content="2026-12-21T04:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T04:22:51.366Z">
+<meta property="article:author" content="Rouder">
+<meta property="article:tag" content="前沿图形学">
+<meta property="article:tag" content="Shader">
+<meta property="article:tag" content="Slang">
+<meta property="article:tag" content="Neural Shading">
+<meta property="article:tag" content="SIGGRAPH Asia 2026">
+<meta property="article:tag" content="3D Gaussian Splatting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/graphics-shader-ep01-cover.webp">
+  
+  
+  
+  <title>前沿图形学与Shader｜当神经网络直接住进像素着色器：Slang 2026.12 神经材质与 SIGGRAPH Asia 2026 实时布料新解 - RouderSky</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/mac3.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"roudersky.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"WSbioSFpYCK9t2Hwn7pJixX7-gzGzoHsz","app_key":"OY2z1FU6BunzlaSUlcwRQxvZ","server_url":"https://wsbiosfp.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Rouder</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/graphics-shader-ep01-cover.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="前沿图形学与Shader｜当神经网络直接住进像素着色器：Slang 2026.12 神经材质与 SIGGRAPH Asia 2026 实时布料新解"></span>
+          
+        </div>
+
+        <!-- 随机英文句子 -->
+        <p><a id="rainbow" href=''>🌈 获取中...</a></p>
+
+        
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-21 12:30" pubdate>
+          2026年12月21日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- 随机英文句子 -->
+<script>
+  fetch('https://api.eatrice.top')
+    .then(response => response.json())
+    .then(data => {
+      var rainbow = document.getElementById('rainbow');
+      rainbow.innerHTML = data.Content;
+      rainbow.href = "https://rainbow.eatrice.top/?ID=" + data.ID;
+    })
+    .catch(console.error)
+</script>
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">前沿图形学与Shader｜当神经网络直接住进像素着色器：Slang 2026.12 神经材质与 SIGGRAPH Asia 2026 实时布料新解</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2026年12月21日 中午
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body" id="container">
+                
+                <p>如果还把“写 Shader”理解成手敲几行 PBR
+光照和凹凸法线贴图，那过去一年图形学界的变化足以让人产生明显断层。</p>
+<p>传统实时渲染有一个绕不开的算力天花板：像多层车漆、丝绸织物、次表面皮肤和绒毛边缘这种复杂材质，离线路径追踪需要上百次微表面弹射才能算准；一旦硬塞进游戏，要么糊成简陋的近似，要么显存和着色器指令双双爆炸。而
+2026
+年底两条同时汇流的新技术——<strong>直接运行在硬件加速片元管线里的神经材质（Neural
+Shading + Slang 2026.12）</strong>，以及 <strong>SIGGRAPH Asia 2026（12
+月吉隆坡）用可平铺 3D
+高斯替换传统几何曲线的实时布料绒毛模型</strong>——正在改写“好看效果”的实现套路。</p>
+<p>下面跳过基础概念，直接拆解这两项刚刚放出完整论文或开源工程的前沿渲染方案：它们到底怎么省掉天量算力，核心
+Shader 怎么跑起来，以及游戏项目离直接落地还有多远。</p>
+<hr />
+<h2
+id="一主线追踪神经网络不再是离线滤镜而是住进了实时-shader">一、主线追踪：神经网络不再是“离线滤镜”，而是住进了实时
+Shader</h2>
+<p>很长一段时间里，AI
+进游戏渲染只靠两条外围路径：要么在引擎外用大模型生成概念图和贴图，要么把网络挂在渲染最后一道做超分（DLSS/FSR）。<strong>Shader
+内部依然是纯手写数学公式。</strong></p>
+<p>开源着色器语言 <strong>Slang</strong> 团队联合业界在 GitHub
+公开了完整的 SIGGRAPH 2026 课程工程 <a
+target="_blank" rel="noopener" href="https://github.com/shader-slang/neural-shading-s26"><code>shader-slang/neural-shading-s26</code></a>（搭配
+<code>slangpy 0.43.1</code> 与 <strong>Slang
+2026.12</strong>），把一条截然不同的路走通了：<strong>直接用神经网络代替传统贴图
++ BRDF
+解析公式，在单个片元着色器里完成潜变量特征采样与微型多层感知机（MLP）推理。</strong></p>
+<h3 id="它怎么把-8-张复杂材质图压成潜纹理-微型网络">1. 它怎么把 8
+张复杂材质图压成“潜纹理 + 微型网络”？</h3>
+<p>传统高精度物理材质（例如带各向异性纤维的丝绒、多层清漆陶瓷）往往要配一堆漫反射、法线、粗糙度、高度和清漆权重贴图，采样开销极高，且很难通过传统
+Mipmap 解决远景高频闪烁。</p>
+<p><code>neural-shading-s26</code> 的做法分三步：</p>
+<ol type="1">
+<li><strong>Rusinkiewicz 参数化与潜纹理（Latent
+Texture）</strong>：不再直接存 RGB
+颜色，而是把材质表面特征压缩成一张低通道潜特征纹理；同时把入射/出射视线方向转换成
+<strong>Rusinkiewicz
+半角差异坐标系</strong>，天然对齐微表面高光的各向异性与能量分布。</li>
+<li><strong>用可微渲染在 GPU 上端到端一起训</strong>：<code>Slang</code>
+原生支持在 Shader 函数上直接加 <code>[Differentiable]</code>
+标记。训练时，前向渲染出图对比参考材质（比如 MDL
+陶瓷或天鹅绒）算损失，编译器自动生成反向传播导数核函数，通过
+<code>AtomicTensor</code>
+同时更新潜纹理像素和微型网络权重。更关键的是，它连 <strong>Mipmap
+抗锯齿降采样损失（<code>mipmap/step_05_train.slang</code>）</strong>
+都一起纳进端到端训练，直接治好了传统神经材质拉远后高频混叠的顽疾。</li>
+<li><strong>推理期走硬件 Cooperative
+Vector（协同向量）加速</strong>：在支持 Vulkan Cooperative Vector
+的现代硬件上，片元着色器里那几层小型矩阵乘法不再靠标量寄存器硬磨，而是直接交给
+GPU Tensor/矩阵计算单元流水吞吐。</li>
+</ol>
+<h3 id="看一眼真实的-slang-可微神经网络-shader-结构">2. 看一眼真实的
+Slang 可微神经网络 Shader 结构</h3>
+<p>与 PyTorch 写离线网络不同，这是可以直接编译到 Vulkan / DX12 / Metal
+渲染管线里的真实着色器代码（节选自 <a
+target="_blank" rel="noopener" href="https://github.com/shader-slang/neural-shading-s26/blob/main/network/step_05_latent_texture.slang"><code>network/step_05_latent_texture.slang</code></a>）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs slang">// Slang 原生支持 [Differentiable] 与显式反向传播导数核<br>struct NetworkParameters&amp;lt;int Inputs, int Outputs&amp;gt;<br>&#123;<br>    Tensor&amp;lt;float, 1&amp;gt; biases;<br>    Tensor&amp;lt;float, 2&amp;gt; weights;<br>    AtomicTensor&amp;lt;float, 1&amp;gt; biases_grad;<br>    AtomicTensor&amp;lt;float, 2&amp;gt; weights_grad;<br><br>    [Differentiable]<br>    float[Outputs] forward(float[Inputs] x)<br>    &#123;<br>        float[Outputs] y;<br>        [MaxIters(Outputs)]<br>        for (int row = 0; row &amp;lt; Outputs; ++row)<br>        &#123;<br>            var sum = get_bias(row);<br>            [ForceUnroll]<br>            for (int col = 0; col &amp;lt; Inputs; ++col)<br>                sum += get_weight(row, col) * x[col];<br>            y[row] = sum;<br>        &#125;<br>        return y;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+<p>这段代码的真正杀伤力不在数学本身，而在<strong>研发工作流的合并</strong>：过去
+TA 调材质、算法写 PyTorch 原型、图形程序再手译成
+HLSL，三拨人扯皮两周；现在同一个 <code>.slang</code> 文件，白天连着
+<code>slangpy</code> 和极简光追器 <code>utracer</code>
+跑训练验证，晚上改个编译目标就能直接落进引擎运行时。目前该仓库里的
+<code>mipmap/</code>、<code>network/</code> 和 <code>utracer</code>
+路径甚至已经跑通 <strong>macOS Metal</strong>，仅协同向量硬加速路径需
+Windows/Linux + NVIDIA GPU。</p>
+<hr />
+<h2
+id="二siggraph-asia-2026-效果速拆不靠百万根几何曲线怎么画出毛茸茸的实时布料">二、SIGGRAPH
+Asia 2026
+效果速拆：不靠百万根几何曲线，怎么画出“毛茸茸”的实时布料？</h2>
+<p>除了神经着色器，2026 年 12 月 1 日至 4 日刚刚落幕的 <strong>SIGGRAPH
+Asia 2026</strong>
+上，最让游戏美术和渲染程序眼睛一亮的工作来自表面细节与 3D
+高斯泼溅（3DGS）的跨界融合。</p>
+<h3 id="用可平铺-3d-高斯纹理替换掉千万根飞散绒毛">1. 用“可平铺 3D
+高斯纹理”替换掉千万根飞散绒毛</h3>
+<p>做过次世代写实角色衣装的团队都知道，真正决定布料像不像“棉麻、羊绒、毛呢”的，不是主表面褶皱，而是衣服边缘逆光透出来的那一层细小毛刺与散射微纤维——图形学里叫
+<strong>Flyaways（飞散细纤维）</strong>。</p>
+<p>以往想要这种绒毛质感，只能老实铺几万到几十万根显式贝塞尔毛发曲线（Explicit
+Curves），或者叠一层极其昂贵的体积雾。结果就是 BVH
+加速结构体积暴涨，加上发丝极细导致极其严重的走样，每像素必须堆高采样率（SPP）才能压住噪点，游戏实时帧率下根本用不起。</p>
+<p>SIGGRAPH Asia 2026 收录的论文 <strong><em>Curvature-Aware Multi-Scale
+Gaussian Appearance Model for Fabric Flyaways</em></strong>（Apoorv
+Khattar、闫令琪、Zahra Montazeri 等）换了一个极其聪明的解法：</p>
+<ul>
+<li><strong>把微小纤维存进可平铺的 3D
+纹理块里</strong>：不用几何曲线去一根根建绒毛，而是把绒毛结构编码成成千上万个微小的
+<strong>3D 高斯椭球体（3D
+Gaussians）</strong>，预存进一张可无缝平铺（Tilable）的 3D
+纹理贴图，直接叠在任意现有的曲面或织物 Shader 之上。</li>
+<li><strong>利用像素覆盖足迹自动做多尺度融合</strong>：这是高斯表示最妙的一点——当相机贴近衣领时，系统按像素投影足迹解析出根根分明的细小纤维；当角色走远、单个像素覆盖大片区域时，多尺度高斯混合分布（Gaussian
+Mixture）可以直接在数学上聚合平滑，自然融化成布料边缘那圈柔和通透的逆光晕，既省掉了百万级
+BVH，又消除了远景高频闪烁。</li>
+<li><strong>曲率感知贴合褶皱</strong>：由于结合了表面曲率修正，布料在手肘、肩部弯曲产生大曲率褶皱时，边缘绒毛的投影分布依然贴合真实变形，不会出现贴图拉伸感。</li>
+</ul>
+<h3 id="同场加映3dgs-场景的毫秒级调色防溢色方案">2. 同场加映：3DGS
+场景的毫秒级调色“防溢色”方案</h3>
+<p>随着 UE 5.9 刚刚把 <code>.ply</code> / <code>.spz</code> 3D
+高斯泼溅原生接入引擎与
+Niagara，美术拿到扫描资产后紧接着就会骂娘：<strong>传统 3DGS
+想改局部颜色太难了，改几个高斯基元的球谐系数，透明叠加（Alpha
+Blending）一混，色块全串到周围物体上。</strong></p>
+<p>同样出现在 2026 年底学界讨论里的 <strong><em>Reparametrizing 3D
+Gaussian Splatting for Real-Time Palette-based Color and Luminance
+Editing</em></strong>
+给出了工业化思路：不再硬改原生球谐系数，而是把预训练 3DGS
+的球谐重新参数化成<strong>视角相关的调色板权重（View-Dependent Palette
+Weights）</strong>，配合图像空间的稀疏性约束和独立亮度轴，在
+<strong>几十毫秒级</strong>
+内实现不串色的局部调色与色调曲线调整——调完色还能无损烘焙回普通 3DGS
+格式，现成渲染器零改动直接能看。</p>
+<hr />
+<h2
+id="三落回游戏工程今天能用哪部分哪些还要再等">三、落回游戏工程：今天能用哪部分？哪些还要再等？</h2>
+<p>追前沿最忌讳把实验室 Demo
+吹成“明天就能全项目上线”。把这几项最新突破放回实际引擎环境对照，边界其实非常清晰：</p>
+<table>
+
+<thead>
+<tr>
+<th style="text-align: left;">前沿方向</th>
+<th style="text-align: left;">本质突破点</th>
+<th style="text-align: left;">游戏工程当前真实落地进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Slang 2026.12 神经材质 +
+协同向量</strong></td>
+<td style="text-align: left;">潜纹理 + 微型 MLP
+替代传统重度多通道材质球与手写多层 BRDF</td>
+<td style="text-align: left;">开源训练/推理代码已可用；Unity 6.7 LTS
+已内置实验性神经纹理压缩（NTC），端内运行重度依赖硬件 Cooperative Vector
+支持度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3D
+高斯平铺微纤维布料</strong></td>
+<td style="text-align: left;">取消显式曲线
+BVH，靠足迹聚合天然抗锯齿渲染逆光绒毛</td>
+<td style="text-align: left;">算法与常规 Surface Shader
+兼容，适合改造成高端过场动画/主角色特写 Shader
+插件，距离全平台低端机普适还需简化混合层级</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>视角调色板 3DGS
+资产重参数化</strong></td>
+<td style="text-align: left;">解决扫描 3D
+高斯资产后期美术调色、打光不可控的死穴</td>
+<td
+style="text-align: left;">可直接用于离线资产预处理管线，调优后再按标准
+3DGS 导出进 UE 5.9 / WebGPU 运行</td>
+</tr>
+</tbody>
+</table>
+<p>如果你们团队今年已经在评估 <strong>Slang
+着色器工作流</strong>、<strong>Unity NTC</strong> 或 <strong>UE 5.9
+扫描资产管线</strong>，强烈建议把
+<code>shader-slang/neural-shading-s26</code> 拉下来亲自跑一遍
+<code>mipmap</code> 与 <code>utracer</code> 示例——它几乎就是未来三年实时
+Shader 从“手写公式”迈向“可微混合管线”的最标准样板。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%9B%BE%E5%BD%A2%E5%AD%A6%E4%B8%8EShader/" class="category-chain-item">图形学与Shader</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%89%8D%E6%B2%BF%E5%9B%BE%E5%BD%A2%E5%AD%A6/">#前沿图形学</a>
+      
+        <a href="/tags/Shader/">#Shader</a>
+      
+        <a href="/tags/Slang/">#Slang</a>
+      
+        <a href="/tags/Neural-Shading/">#Neural Shading</a>
+      
+        <a href="/tags/SIGGRAPH-Asia-2026/">#SIGGRAPH Asia 2026</a>
+      
+        <a href="/tags/3D-Gaussian-Splatting/">#3D Gaussian Splatting</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>前沿图形学与Shader｜当神经网络直接住进像素着色器：Slang 2026.12 神经材质与 SIGGRAPH Asia 2026 实时布料新解</div>
+      <div>https://roudersky.com/posts/9b4d2a17.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Rouder</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月21日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-nc"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/e1a7b309.html" title="游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代">
+                        <span class="hidden-mobile">游戏引擎周刊 第1期｜UE 5.9 开放源码与 MCP 革命：引擎正式迈入 Agent 协作时代</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+<!-- 关注公众号获取验证码解锁文章内容的功能 -->
+<script src="https://readmore.openwrite.cn/js/readmore.js" type="text/javascript"></script>
+<script>
+    const btw = new BTWPlugin();
+    btw.init({
+        id: 'container',
+        blogId: '27882-1666536373183-280',
+        name: '三年游戏人',
+        qrcode: 'https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/1.png',
+        keyword: 'more',
+    });
+</script>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a>见众生</a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
