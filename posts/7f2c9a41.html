@@ -1,0 +1,1017 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Rouder">
+  <meta name="keywords" content="GameDev">
+  
+    <meta name="description" content="从悔恨规避与感知概率错位出发，拆解掉落表三大线上暗坑、区间保底的重置锁死数学陷阱、木桶短板补偿、多次随机均值平滑与上线前 5 项压测清单。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为什么 90% 命中会连空三次？游戏概率、掉落保底与随机平滑的工程拆解">
+<meta property="og:url" content="https://roudersky.com/posts/7f2c9a41.html">
+<meta property="og:site_name" content="RouderSky">
+<meta property="og:description" content="从悔恨规避与感知概率错位出发，拆解掉落表三大线上暗坑、区间保底的重置锁死数学陷阱、木桶短板补偿、多次随机均值平滑与上线前 5 项压测清单。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-design-ep04-cover.webp">
+<meta property="article:published_time" content="2026-12-25T14:02:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T13:56:40.978Z">
+<meta property="article:author" content="Rouder">
+<meta property="article:tag" content="游戏设计">
+<meta property="article:tag" content="数值策划">
+<meta property="article:tag" content="掉落概率">
+<meta property="article:tag" content="保底机制">
+<meta property="article:tag" content="随机平滑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-design-ep04-cover.webp">
+  
+  
+  
+  <title>为什么 90% 命中会连空三次？游戏概率、掉落保底与随机平滑的工程拆解 - RouderSky</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/mac3.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"roudersky.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"WSbioSFpYCK9t2Hwn7pJixX7-gzGzoHsz","app_key":"OY2z1FU6BunzlaSUlcwRQxvZ","server_url":"https://wsbiosfp.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><style>.darkmode--activated{--body-bg-color:#282828;--content-bg-color:#333;--card-bg-color:#555;--text-color:#ccc;--blockquote-color:#bbb;--link-color:#ccc;--link-hover-color:#eee;--brand-color:#ddd;--brand-hover-color:#ddd;--table-row-odd-bg-color:#282828;--table-row-hover-bg-color:#363636;--menu-item-bg-color:#555;--btn-default-bg:#222;--btn-default-color:#ccc;--btn-default-border-color:#555;--btn-default-hover-bg:#666;--btn-default-hover-color:#ccc;--btn-default-hover-border-color:#666;--highlight-background:#282b2e;--highlight-foreground:#a9b7c6;--highlight-gutter-background:#34393d;--highlight-gutter-foreground:#9ca9b6}.darkmode--activated img{opacity:.75}.darkmode--activated img:hover{opacity:.9}.darkmode--activated code{color:#69dbdc;background:0 0}button.darkmode-toggle{z-index:9999}.darkmode-ignore,img{display:flex!important}.beian img{display:inline-block!important}</style></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Rouder</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/cpp/game-design-ep04-cover.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="为什么 90% 命中会连空三次？游戏概率、掉落保底与随机平滑的工程拆解"></span>
+          
+        </div>
+
+        <!-- 随机英文句子 -->
+        <p><a id="rainbow" href=''>🌈 获取中...</a></p>
+
+        
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-25 22:02" pubdate>
+          2026年12月25日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          35 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+<!-- 随机英文句子 -->
+<script>
+  fetch('https://api.eatrice.top')
+    .then(response => response.json())
+    .then(data => {
+      var rainbow = document.getElementById('rainbow');
+      rainbow.innerHTML = data.Content;
+      rainbow.href = "https://rainbow.eatrice.top/?ID=" + data.ID;
+    })
+    .catch(console.error)
+</script>
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">为什么 90% 命中会连空三次？游戏概率、掉落保底与随机平滑的工程拆解</h1>
+            
+              <p class="note note-info">
+                
+                  
+                    本文最后更新于：2026年12月25日 晚上
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body" id="container">
+                
+                <p>游戏上线后，客服后台最常收到的投诉往往和概率有关：“面板写着 90%
+命中，刚才连空三刀，你们绝对暗改了！”“10%
+掉率的材料刷了四十把一根毛都没见，后台是不是锁了掉率？”</p>
+<p>程序查完日志多半一脸无辜：随机数生成器没问题，全服统计跑出来严丝合缝卡在
+90.02% 和 10.01%。</p>
+<p>数值策划和程序最容易在这里踩进同一个误区，以为全服大样本数学期望准确，玩家体验就自然没问题。实际上，玩家感受不到全服均值，他们只活在自己眼前的十次出刀和二十次开箱里。把随机系统做稳，需要越过感知错觉，堵住掉落表的代码暗坑，算清保底算法的真实期望，再用短板补偿与均值平滑削掉极端非酋尾部。</p>
+<h2
+id="一全服均值准确为什么还会挨骂感知概率与数学期望的错位">一、全服均值准确为什么还会挨骂？感知概率与数学期望的错位</h2>
+<p>先算一笔很简单的账。90% 命中率在真独立随机下，单次未命中的概率是
+10%，连续空两刀的概率是 1%，连续空三刀的概率是
+0.1%。听上去千分之一很罕见，可一旦游戏日活过十万、每人每天砍一百刀，全服每天就会稳定冒出上万次“90%
+连空三刀”的惨案。每冒出一次，社区里就多一个截图骂策划暗改的帖子。</p>
+<p>更麻烦的是，人脑读取概率的方式天生自带扭曲。卡尼曼与特沃斯基做过经典的悔恨规避实验：面对“稳拿
+2,400 美元”和“数学期望更高、但有 1%
+概率颗粒无收”两个选项，<strong>82%</strong> 的人宁愿选保底的 2,400
+美元，只为躲开那 1%
+的剧痛悔恨。席德·梅尔在复盘《文明变革》时也记过一个典型现象：战斗力 3 比
+1 的对决打输了，玩家基本能接受。把双方数值同比例放大十倍，变成 30 比 10
+打输了，数学胜率丝毫未变，玩家却会当场抓狂，因为“30 打
+10”在直觉里等同于必胜。</p>
+<p>反过来，战斗里的纯均匀随机还会制造另一端的问题，也就是欧皇越级秒杀。如果把基础攻击浮动设为
+1 到 100 均匀分布，单靠几次极端高 Roll
+就能把本该打六刀的精英怪四刀带走，原本排布好的战斗节奏瞬间失控。</p>
+<p>概率工程要分两条线管。大样本均值交给商业和经济盘面，单人短周期的极端方差则必须靠算法主动修剪。</p>
+<h2
+id="二写错一行就能击穿经济掉落表里的三个经典暗坑">二、写错一行就能击穿经济：掉落表里的三个经典暗坑</h2>
+<p>谈高级保底算法之前，很多团队先倒在了最基础的掉落实现上。下面三个线上事故，几乎每家做过长线网游或卡牌的公司都撞过。</p>
+<p><strong>第一坑：逐个百分比掉落共用同一个随机数。</strong></p>
+<p>假设一个副本配置了四件独立概率掉落物：A 掉率 15%、B 掉率 20%、C 掉率
+25%、D 掉率 30%。如果程序偷懒只生成了一个 <code>1–100</code>
+的随机数，依次拿去比对四件物品的阈值，灾难立刻发生。只要摇出小于等于 15
+的数字触发了 A，后面的 B 到 D
+也会同时全部触发，四件物品绑死成“要么一起出、要么一起不出”。正确实现必须为每件物品单独采样独立随机数。另外，逐个百分比掉落只适合关卡散掉，很难精确控制道具之间的互斥组合。商城宝箱和核心礼包应改用<strong>权重掉落组（母集挂子集双表）</strong>，需要留空掉时直接在子集里配一个对应权重的空项即可。</p>
+<p><strong>第二坑：边界符号写反与浮点误差，导致静默吞掉 1%
+掉率。</strong></p>
+<p>设计文档写着“随机数小于等于配置概率即掉落”，落到公式或代码里却写成
+<code>IF(rand &lt;= p, 0, drop)</code>，在 <code>1–100</code>
+整型离散精度下，刚好相等的那一档被划进了不掉，全服掉率凭空少掉整整
+1%。同样隐蔽的还有浮点数精度误差与脏配置。静态配表里应尽量禁掉小数浮点，统一用<strong>万分位整型</strong>存储概率（填
+<code>100</code> 代表 <code>1%</code>），并靠强类型导表工具拦截“道具类型
+ID
+填错”这类低级失误。不少线上经济失血事故，根源都是某件稀有装备的类型填错、程序静默跳过掉落却没报错。</p>
+<p><strong>第三坑：朴素计数随机诱发“垫刀”套利。</strong></p>
+<p>早期很多游戏为了防止玩家脸黑，采用简单的全局计数随机，比如“强化失败九次后第十次必成”。放进网游经济里，玩家三天就能摸出套路：先拿九件廉价白装去强化把失败次数垫满，第十次立刻换上顶级神装吃掉必成，直接击穿整个装备养成经济。计数随机只适合纯单机，网游一旦涉及可交易或跨物品共享养成，必须按独立卡池或独立道具隔离保底计数器，封死垫刀路径。</p>
+<h2
+id="三区间保底的隐形超发坑每抽重摇与重置锁死">三、区间保底的隐形超发坑：每抽重摇与重置锁死</h2>
+<p>为了兼顾“不让玩家猜透第几次必出”与“兜住最差运气”，行业里常用<strong>区间进阶保底</strong>：给一个掉落母集设好下限
+<code>a</code> 和上限 <code>b</code>，每次未出高阶掉落就令累计次数
+<code>x</code> 加 1，再与区间 <code>[a, b]</code> 内的随机阈值
+<code>y</code> 比较，满足 <code>x &gt;= y</code> 即触发保底并重置
+<code>x = 0</code>。</p>
+<p>这套逻辑看着滴水不漏，却藏着一个极易被数值策划算错的数学暗坑：<strong><code>y</code>
+到底是在每次抽卡时重新随机，还是在重置 <code>x = 0</code>
+时一次性抽好存进数据库？</strong></p>
+<p>拿两组具体数字算一遍，差距立刻现形：</p>
+<ul>
+<li><strong>窄区间 <code>[2, 3]</code></strong>：第 1 次
+<code>x=1</code> 必不触发。第 2 次重抽 <code>y∈&#123;2,3&#125;</code>，触发概率
+<code>1/2</code>。若未触发，第 3 次 <code>x=3</code> 必触发（综合概率
+<code>1/2</code>）。平均触发次数
+<code>E[N] = 2×0.5 + 3×0.5 = 2.5</code>，刚好等于算术中值
+<code>(2+3)/2</code>，让人误以为“每轮重抽”没毛病。</li>
+<li><strong>拉宽到 <code>[3, 5]</code></strong>：第 3 次触发概率为
+<code>1/3</code>。第 4 次在前面失败的条件下（概率
+<code>2/3</code>），只要新摇出的 <code>y</code> 落在 <code>&#123;3, 4&#125;</code>
+就触发（条件概率 <code>2/3</code>），综合概率高达
+<code>4/9</code>。拖到第 5 次才触发的概率只剩
+<code>2/9</code>。算一下真实期望：<code>E[N] = 3×(1/3) + 4×(4/9) + 5×(2/9) = 35/9 ≈ 3.89</code>，已经明显低于算术中值
+<code>4.0</code>。</li>
+</ul>
+<p>一旦区间再拉宽（例如 <code>[5, 10]</code>
+或更长保底带），“每轮重抽”会让实际产出比策划纸面按 <code>(a+b)/2</code>
+估算的均值高出 <strong>3% 到
+15%</strong>，稀有资源不知不觉就超发了。</p>
+<p>改一行实现规则就能堵死这个漏洞。保底触发、计数器归零后，立刻从
+<code>[a, b]</code> 里抽取一次目标阈值 <code>y</code>
+并写入玩家存档锁死，直到本次 <code>x</code> 追平 <code>y</code>
+才重新抽取下一轮的
+<code>y</code>。这样无论区间多宽，长期平均期望都严格锁死在
+<code>(a+b)/2</code>。</p>
+<p>做嵌套保底定价时，更要先把最坏与均值两笔账算透。比如木箱设
+<code>[2, 3]</code> 阶产出中级箱、中级箱再设 <code>[3, 5]</code> 阶必出
+20 颗钻石，两层嵌套下来就是每 6 到 15 个木箱稳定吐出 20 钻（锁阈值版期望
+<code>2.5 × 4 = 10</code> 箱，按粗略中值算也在 10.5
+箱左右），单箱内含硬通货接近 2 钻。如果商城里卖或产出的木箱成本低于 2
+钻，工作室脚本立刻就能把钻石池刷穿。</p>
+<h2
+id="四压平极端方差木桶短板补偿与多次随机均值">四、压平极端方差：木桶短板补偿与多次随机均值</h2>
+<p>管住保底底线之后，还有两类高频体感痛点需要单独修剪：一是收集养成里的“老卡溢出、新卡死活不来”，二是战斗数值里的“攻防浮动过大”。</p>
+<p>第一类痛点，可以参考《皇室战争》式卡牌掉落背后的<strong>木桶短板补偿</strong>机制。玩家刚升上新竞技场解锁一张新卡，手头只有
+1
+张，而老卡已经攒了几百张。如果所有卡按均等权重随机，新卡要抽上好几周才能上场。短板补偿的工程算式很直白：先按卡牌品质定出当前阶段的预期持有量，计算每张卡的
+<code>空缺量 = max(预期量 - 现有量, 10)</code> 与
+<code>空缺率 = 空缺量 / 预期量</code>。再给重度短板加倍率——空缺率达到
+<code>90%</code> 以上权重乘 4，落在 <code>70%–90%</code> 区间乘
+2，其余乘
+1，最后再乘以空缺量得到动态权重。这样一来，玩家每次解锁新卡后，开前几个箱子就会密集补齐短板，迅速把新卡拉到可实战的等级，又不会让抽卡完全失去悬念。</p>
+<p>第二类痛点，出现在带攻击上下限的战斗系统里。想要既有每次跳字的变化感，又不至于让极端高
+Roll 秒掉精英怪、极端低 Roll
+刮不死残血小怪，可以引入<strong>多次随机均值平滑</strong>。做法是把单次
+<code>1–100</code> 的随机攻击，改成连续采样 3 到 5
+次取平均。这和桌游多颗骰子向均值聚拢是同一原理，比如 10 颗六面骰共有
+6,046 万余种组合，总和落在 30 到 40 的概率高达
+<strong>69%</strong>。</p>
+<p>看看千次 4 刀模拟（4 刀理论期望伤害 202）的实测对照：</p>
+<ul>
+<li>用 <strong>1 次随机</strong>算单刀伤害：4 刀意外秒杀 260
+血怪的概率高达 <strong>162/1000（16.2%）</strong>，而打死 180
+血怪的概率只有
+<strong>634/1000（63.4%）</strong>，强怪偶发暴毙、弱怪经常丝血反杀。</li>
+<li>改成 <strong>5 次随机取均值</strong>：意外秒杀 260 血怪的概率暴跌至
+<strong>8/1000（0.8%）</strong>，稳杀 180 血怪的概率则大幅拉升到
+<strong>810/1000（81.0%）</strong>。</li>
+</ul>
+<p>攻击期望一点没改，战斗节奏却瞬间从“看天吃饭”收敛到了可控区间。</p>
+<h2 id="五随机算法选型与上线前-5-项压测清单">五、随机算法选型与上线前 5
+项压测清单</h2>
+<p>不存在一套通吃所有玩法的随机公式。立项和搭表时，先把场景和对应算法对上号：</p>
+<table>
+
+<thead>
+<tr>
+<th>随机 / 保底方案</th>
+<th>核心机制</th>
+<th>解决什么体感问题</th>
+<th>常见风险与防线</th>
+<th>典型适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>独立真随机</strong></td>
+<td>每次采样互不影响</td>
+<td>保留纯粹意外与高惊喜峰值</td>
+<td>极端连黑触发“暗改”投诉；禁多物品共用同一随机数</td>
+<td>轻量单次事件、休闲娱乐彩蛋</td>
+</tr>
+<tr>
+<td><strong>权重母子集表</strong></td>
+<td>单母集 ID 挂多子集权重</td>
+<td>精准控制互斥产出与整体期望</td>
+<td>道具类型填错易致静默空掉；须加空集控空掉率</td>
+<td>副本标准掉落、开箱礼包</td>
+</tr>
+<tr>
+<td><strong>区间进阶保底（锁阈值版）</strong></td>
+<td>重置时锁死 <code>y∈[a,b]</code>，<code>x≥y</code> 必出</td>
+<td>封死极端非酋上限且防猜透精确次序</td>
+<td>严禁每抽重摇 <code>y</code>（宽区间隐性超发
+3%–15%）；禁跨池垫刀</td>
+<td>稀有装备产出、抽卡核心保底</td>
+</tr>
+<tr>
+<td><strong>木桶短板补偿</strong></td>
+<td>按 <code>空缺率</code> 分档放大缺失项权重</td>
+<td>解决新卡/新部件久抽不齐的挫败感</td>
+<td>预期量定过高会提前拉满养成线，需随阶段动态配置</td>
+<td>卡牌收集、套装碎片、多角色养成</td>
+</tr>
+<tr>
+<td><strong>多次随机均值</strong></td>
+<td>单次伤害取 3–5 次随机平均值</td>
+<td>保留伤害跳字感，削平极端高低浮动</td>
+<td>采样次数过多会退化成固定常数，一般 3–5 次即可</td>
+<td>RPG 普攻浮动、副本伤害稳定性控盘</td>
+</tr>
+</tbody>
+</table>
+<p>配置表填完、代码合入主干之后，上线前建议强制过一遍下面这 5
+项压测清单，能拦掉九成线上概率事故：</p>
+<table>
+
+<thead>
+<tr>
+<th>核验项</th>
+<th>具体检查动作</th>
+<th>验收底线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>独立采样审计</strong></td>
+<td>审查所有多物品同掉逻辑，确认每件独立概率物品各自调用独立随机数</td>
+<td>0 处多物品共用单次随机数</td>
+</tr>
+<tr>
+<td><strong>边界与整型检查</strong></td>
+<td>核查 <code>&lt;</code> 与 <code>&lt;=</code>
+判定临界点，统一用万分位整型（<code>100 = 1%</code>）替代浮点存储</td>
+<td>临界点误差 = 0，无浮点舍入漂移</td>
+</tr>
+<tr>
+<td><strong>强类型导表校验</strong></td>
+<td>导表脚本自动检查母子集引用、道具 ID 合法性与权重总和非零</td>
+<td>任何非法 ID 或空引用直接阻断打包</td>
+</tr>
+<tr>
+<td><strong>万次蒙特卡洛分位</strong></td>
+<td>对保底与掉落组跑 ≥10,000 次模拟，同时输出均值与 <strong>P5 / P50 /
+P95</strong> 分位</td>
+<td>真实均值与理论偏差 <code>&lt; 1%</code>，P95 非酋上限在容忍线内</td>
+</tr>
+<tr>
+<td><strong>反垫刀与成本倒推</strong></td>
+<td>验证不同品质道具或卡池的计数器是否隔离；按嵌套期望反算宝箱单价</td>
+<td>无法用低价值物品垫高概率；道具成本严格高于内含硬通货期望</td>
+</tr>
+</tbody>
+</table>
+<p>修剪方差不等于把随机全改成确定数。如果每一次攻击、每一个宝箱都精确得像银行利息表，游戏也就丢掉了让人心跳加速的惊喜感。<strong>把高频小波动留给真随机去制造新鲜感，把让人想卸游戏的极端非酋长尾交给保底和补偿去砍掉</strong>，才是概率工程最值钱的手艺。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/" class="category-chain-item">游戏设计</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%B8%B8%E6%88%8F%E8%AE%BE%E8%AE%A1/">#游戏设计</a>
+      
+        <a href="/tags/%E6%95%B0%E5%80%BC%E7%AD%96%E5%88%92/">#数值策划</a>
+      
+        <a href="/tags/%E6%8E%89%E8%90%BD%E6%A6%82%E7%8E%87/">#掉落概率</a>
+      
+        <a href="/tags/%E4%BF%9D%E5%BA%95%E6%9C%BA%E5%88%B6/">#保底机制</a>
+      
+        <a href="/tags/%E9%9A%8F%E6%9C%BA%E5%B9%B3%E6%BB%91/">#随机平滑</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>为什么 90% 命中会连空三次？游戏概率、掉落保底与随机平滑的工程拆解</div>
+      <div>https://roudersky.com/posts/7f2c9a41.html</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Rouder</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月25日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="NC - 非商业性使用">
+                    <i class="iconfont icon-nc"></i>
+                  </span>
+                </a>
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="SA - 相同方式共享">
+                    <i class="iconfont icon-sa"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/d4e8f31a.html" title="前沿图形学与Shader｜把百亿三角面塞进实时光追：RTX Mega Geometry 簇加速与 SIGGRAPH 2026 ReSTCV 降噪拆解">
+                        <span class="hidden-mobile">前沿图形学与Shader｜把百亿三角面塞进实时光追：RTX Mega Geometry 簇加速与 SIGGRAPH 2026 ReSTCV 降噪拆解</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+<!-- 关注公众号获取验证码解锁文章内容的功能 -->
+<script src="https://readmore.openwrite.cn/js/readmore.js" type="text/javascript"></script>
+<script>
+    const btw = new BTWPlugin();
+    btw.init({
+        id: 'container',
+        blogId: '27882-1666536373183-280',
+        name: '三年游戏人',
+        qrcode: 'https://article-pic-res.oss-cn-hangzhou.aliyuncs.com/imgs/1.png',
+        keyword: 'more',
+    });
+</script>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a>见众生</a>
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
